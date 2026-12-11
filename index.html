@@ -781,7 +781,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
   <div class="account-intro stack">
     <h3>Một góc riêng cho bạn</h3>
     <p>Đăng nhập để xem nhật ký của riêng bạn, cài giờ nhắc và chọn cách sử dụng dữ liệu khi thử kết nối UPC.</p>
-    <p>Tài khoản chỉ dùng trong trình duyệt này, với cùng tệp UMH. Mật khẩu dùng để mở dữ liệu đã mã hóa. Nếu quên mật khẩu hoặc xóa dữ liệu trình duyệt, bạn có thể mất nhật ký.</p>
+    <p>Tài khoản chỉ dùng trong trình duyệt này, với cùng tệp UMH. Mật khẩu dùng để mở dữ liệu đã mã hóa. Bạn có thể dùng mã khôi phục đã kích hoạt để đặt lại mật khẩu. Xóa dữ liệu trình duyệt cũng xóa nhật ký trên thiết bị.</p>
     <a href="#quyen-rieng-tu">Tìm hiểu về quyền riêng tư</a>
   </div>
   <div class="panel stack">
@@ -795,8 +795,36 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
       <button class="cta" id="auth-submit">Đăng nhập</button>
       <a href="#nhat-ky">Tiếp tục với tư cách khách</a>
     </form>
+<details id="recover-box">
+      <summary>Quên mật khẩu tài khoản trên máy?</summary>
+      <form id="recover-account" class="stack">
+        <p class="muted">Dùng mã bạn đã cất để đặt mật khẩu mới trên thiết bị đang lưu tài khoản.</p>
+        <label class="field">Tên đăng nhập<input id="recover-user" autocomplete="username" maxlength="40" required></label>
+        <label class="field">Mã khôi phục<input id="recover-code" type="password" maxlength="55" autocomplete="off" spellcheck="false" required></label>
+        <label class="field">Mật khẩu mới<input id="recover-next" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label class="field">Nhập lại mật khẩu mới<input id="recover-repeat" type="password" autocomplete="new-password" required></label>
+        <button class="cta">Đặt lại mật khẩu</button>
+      </form>
+    </details>
   </div>
 </div>
+<section id="cloud-auth" class="panel stack" hidden aria-labelledby="cloud-heading">
+  <h3 id="cloud-heading">Tài khoản email</h3>
+  <p class="muted">Xác thực email qua Supabase. Tài khoản trên máy và nhật ký hiện có tiếp tục dùng theo cách cũ.</p>
+  <div id="cloud-modes" class="tools" aria-label="Chọn thao tác với tài khoản email">
+    <button type="button" id="cloud-login" class="secondary" aria-pressed="true">Đăng nhập email</button>
+    <button type="button" id="cloud-register" class="secondary" aria-pressed="false">Đăng ký email</button>
+  </div>
+  <form id="cloud-form" class="stack">
+    <label class="field">Email<input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field">Mật khẩu<input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
+    <label class="field" id="cloud-confirm-row" hidden>Nhập lại mật khẩu<input id="cloud-confirm" type="password" autocomplete="new-password"></label>
+    <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý gửi địa chỉ email đến Supabase để tạo và xác thực tài khoản.</label>
+    <button class="cta" id="cloud-submit">Đăng nhập bằng email</button>
+  </form>
+  <button type="button" class="secondary" id="cloud-logout" hidden>Đăng xuất tài khoản email</button>
+  <p id="cloud-status" class="status" role="status" aria-live="polite"></p>
+</section>
 <div class="account-layout" id="member-area" hidden>
   <div class="stack account-intro">
     <div class="account-avatar" aria-hidden="true" id="monogram"></div>
@@ -806,6 +834,8 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
       <button class="secondary" data-view="reminders">Thông báo</button>
       <button class="secondary" data-view="privacy">Quyền riêng tư</button>
       <button class="secondary" data-view="security">Đổi mật khẩu</button>
+      <button class="secondary" data-view="recovery-panel">Mã khôi phục</button>
+      <button class="secondary" id="sync-nav" data-view="sync-panel" hidden>Đồng bộ đám mây</button>
     </nav>
     <button type="button" class="secondary" id="logout">Đăng xuất</button>
   </div>
@@ -843,6 +873,38 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
       <label class="field">Nhập lại mật khẩu mới<input type="password" id="confirm-pass" required autocomplete="new-password"></label>
       <button class="cta">Đổi mật khẩu</button>
     </form>
+    <section id="recovery-panel" class="stack" data-account hidden>
+      <h3>Mã khôi phục</h3>
+      <p id="recovery-state" class="muted"></p>
+      <p class="muted">Ai có mã và bản dữ liệu đã mã hóa đều có thể giải mã nhật ký. Hãy cất mã riêng. Mỗi tài khoản chỉ có một mã đang hoạt động.</p>
+      <form id="recovery-create" class="stack">
+        <label class="field">Mật khẩu hiện tại<input type="password" id="recovery-password" autocomplete="current-password" required></label>
+        <button class="cta">Tạo mã khôi phục mới</button>
+      </form>
+      <div id="recovery-confirm-box" class="stack" hidden>
+        <code id="recovery-code" style="overflow-wrap:anywhere;font-size:1.05rem"></code>
+        <form id="recovery-confirm-form" class="stack">
+          <label class="account-check"><input id="recovery-saved" type="checkbox" required>Tôi đã cất mã. Kích hoạt mã này sẽ thay mã cũ.</label>
+          <div class="tools"><button class="cta">Kích hoạt mã</button><button type="button" id="recovery-cancel" class="secondary">Hủy</button></div>
+        </form>
+      </div>
+    </section>
+    <section id="sync-panel" class="stack" data-account hidden>
+      <h3>Đồng bộ đám mây</h3>
+      <p>Đăng nhập email ở trên để kết nối. Trên thiết bị khác, mở một tài khoản trên máy, đăng nhập cùng email và nhập lại mật khẩu kho đồng bộ.</p>
+      <form id="sync-connect" class="stack">
+        <label class="field">Mật khẩu kho đồng bộ<input type="password" id="sync-password" required minlength="10" autocomplete="off"></label>
+        <p class="muted">Dùng mật khẩu riêng cho kho, tối thiểu 10 ký tự. Hãy cất mật khẩu này để mở kho trên thiết bị khác. Mã khôi phục của tài khoản trên máy chỉ dùng cho dữ liệu trên máy.</p>
+        <label class="account-check"><input type="checkbox" id="sync-consent" required>Tôi đồng ý lưu bản mã nhật ký lên Supabase. Supabase vẫn biết email và thông tin về bản mã như dung lượng và thời điểm cập nhật. UMH không gửi nhật ký cho UPC.</label>
+        <button type="submit" class="cta" id="sync-connect-button">Bật đồng bộ cho phiên này</button>
+      </form>
+      <div class="tools">
+        <button type="button" class="secondary" id="sync-now" disabled>Đồng bộ ngay</button>
+        <button type="button" class="secondary" id="sync-off" disabled>Tắt đồng bộ</button>
+        <button type="button" class="secondary" id="sync-erase">Xóa dữ liệu đám mây</button>
+      </div>
+      <p id="sync-status" role="status" aria-live="polite">Đồng bộ đang tắt trên thiết bị này.</p>
+    </section>
   </div>
 </div>
 </section>
@@ -1050,9 +1112,10 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 <p><b>Khi dùng chế độ khách</b>, người dùng chung trình duyệt có thể xem các bài của khách và dữ liệu từ bản cũ.</p>
 <p><b>Khi đăng nhập</b>, UMH mã hóa hồ sơ, cài đặt và nhật ký của tài khoản trên thiết bị. Tên đăng nhập vẫn hiển thị trong bộ nhớ trình duyệt. Hãy đăng xuất khi dùng chung máy.</p>
 <h3>Lưu trữ và chia sẻ</h3><p>Hãy dùng cùng tệp và trình duyệt để mở lại nhật ký. Đổi thiết bị, di chuyển tệp hoặc xóa dữ liệu trình duyệt có thể khiến bạn mất quyền truy cập. UMH chỉ mô phỏng gửi dữ liệu cho UPC.</p>
-<p>Bạn cần đăng nhập lại sau khi tải lại hoặc đóng trang. UMH chưa hỗ trợ đồng bộ và khôi phục mật khẩu qua email.</p>
+<p>Bạn cần đăng nhập lại sau khi tải lại hoặc đóng trang. Nếu chủ động bật đồng bộ, Supabase giữ bản mã nhật ký và thông tin như email xác thực, thời điểm cập nhật và dung lượng bản mã. Để đọc nhật ký đồng bộ trên thiết bị khác, bạn cần mật khẩu kho đồng bộ.</p>
+<p>Mã khôi phục đã kích hoạt giúp đặt lại mật khẩu tài khoản trên máy khi bản dữ liệu mã hóa vẫn còn. UMH chưa hỗ trợ đặt lại mật khẩu kho đồng bộ qua email.</p>
 <a href="#tai-khoan">Quản lý tài khoản</a>
-<h3>Xóa dữ liệu</h3><p>Vào <a href="#lich-su">Lịch sử và biểu đồ</a>, chọn ngày, bấm Xóa ở bài muốn xóa rồi xác nhận.</p><button class="secondary" id="reset" type="button">Xóa các lần thử của phiên bản cũ</button><p id="reset-status" class="status" role="status"></p></div></section>
+<h3>Xóa dữ liệu</h3><p>Vào <a href="#lich-su">Lịch sử và biểu đồ</a>, chọn ngày, bấm Xóa ở bài muốn xóa rồi xác nhận. Để xóa bản mã trên Supabase, vào <a href="#tai-khoan">Tài khoản</a> và chọn Xóa dữ liệu đám mây. Thao tác này giữ bản trên từng thiết bị.</p><button class="secondary" id="reset" type="button">Xóa các lần thử của phiên bản cũ</button><p id="reset-status" class="status" role="status"></p></div></section>
 </main>
 <footer><div class="wrap"><span>© Nhóm 5 · ULIS Mental Hub</span><nav aria-label="Hỗ trợ"><a href="#huong-dan">Hướng dẫn</a><a href="#quyen-rieng-tu">Quyền riêng tư</a><a href="#dieu-khoan">Điều khoản sử dụng</a><a href="#lien-he">Liên hệ UPC</a></nav></div></footer>
 <script>
@@ -1346,7 +1409,9 @@ function renderHistory(){
     const remove=action('Xóa',()=>removeEntry(item));
     remove.classList.add('remove');
     actions.append(action('Chỉnh sửa',()=>startWriting(item.day,item)),remove);
-    article.append(line,prose,actions);
+    article.append(line);
+    if(item.conflict)article.append(element('p','Bản chỉnh sửa từ thiết bị khác'));
+    article.append(prose,actions);
     list.append(article);
   }
   const old=byId('old-samples');
@@ -1791,6 +1856,10 @@ function route(focus=false){
   if(location.hash!=='#tai-khoan'){
     byId('auth-form').reset();
     byId('security').reset();
+    byId('recover-account').reset();
+    byId('recover-box').open=false;
+    byId('recovery-create').reset();
+    clearRecovery();
     accountMessage('');
   }
   const requested=location.hash.slice(1);
@@ -2148,25 +2217,98 @@ async function deriveKey(password,salt){
   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
+const vaultText={encode:value=>new TextEncoder().encode(value)};
+const vaultRandom=size=>crypto.getRandomValues(new Uint8Array(size));
+const vaultAad=(id,part)=>vaultText.encode(JSON.stringify(['umh-vault',2,part,id]));
+
+async function encryptPart(key,aad,bytes){
+  const iv=vaultRandom(12);
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,bytes);
+  return {iv:bytes64(iv),payload:bytes64(new Uint8Array(ciphertext))};
+}
+async function decryptPart(key,aad,part){
+  const iv=un64(part.iv);
+  if(iv.length!==12)throw Error('Invalid IV');
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad},key,un64(part.payload)));
+}
+function importDek(bytes){
+  if(bytes.length!==32)throw Error('Invalid DEK');
+  return crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['encrypt','decrypt']);
+}
+async function passwordWrap(id,password,rawDek){
+  const salt=vaultRandom(16);
+  const key=await deriveKey(password,salt);
+  return {salt:bytes64(salt),...await encryptPart(key,vaultAad(id,'password'),rawDek)};
+}
+async function getRecoveryKey(code,salt){
+  const input=await crypto.subtle.importKey('raw',code,'HKDF',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:vaultText.encode('umh-recovery-v2')},input,
+    {name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function parseRecovery(text){
+  const hex=text.trim().replace(/[\s-]/g,'').toLowerCase();
+  if(!/^[0-9a-f]{32}$/.test(hex))throw Error('Invalid recovery code');
+  return Uint8Array.from(hex.match(/../g),byte=>parseInt(byte,16));
+}
+async function openDek(id,blob,value,method){
+  if(blob.v!==2||!blob[method])throw Error('Invalid vault');
+  const wrap=blob[method],salt=un64(wrap.salt);
+  if(salt.length!==16)throw Error('Invalid salt');
+  const key=method==='password'?await deriveKey(value,salt):await getRecoveryKey(value,salt);
+  return decryptPart(key,vaultAad(id,method),wrap);
+}
+async function newVault(id,data,password){
+  const rawDek=vaultRandom(32);
+  try{
+    const secret=await importDek(rawDek);
+    const envelope={v:2,password:await passwordWrap(id,password,rawDek)};
+    const session={id,data,secret,envelope};
+    session.raw=await seal(session,data);
+    return session;
+  }finally{rawDek.fill(0);}
+}
 async function unlock(id,raw,password){
   const blob=JSON.parse(raw);
+  if(blob.v===2){
+    const rawDek=await openDek(id,blob,password,'password');
+    try{
+      const secret=await importDek(rawDek);
+      const bytes=await decryptPart(secret,vaultAad(id,'data'),blob);
+      const {iv,payload,...envelope}=blob;
+      return {id,raw,secret,envelope,data:JSON.parse(new TextDecoder().decode(bytes))};
+    }finally{rawDek.fill(0);}
+  }
+  if(blob.v!==undefined&&blob.v!==1)throw Error('Unsupported vault version');
   const salt=un64(blob.salt);
   const secret=await deriveKey(password,salt);
-  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(blob.iv),additionalData:new TextEncoder().encode(id)},secret,un64(blob.payload));
+  const bytes=await decryptPart(secret,vaultText.encode(id),blob);
   return {id,raw,salt,secret,data:JSON.parse(new TextDecoder().decode(bytes))};
 }
 async function seal(session,data){
-  const iv=crypto.getRandomValues(new Uint8Array(12));
-  const encoder=new TextEncoder();
-  const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(session.id)},session.secret,encoder.encode(JSON.stringify(data)));
-  return JSON.stringify({iv:bytes64(iv),salt:bytes64(session.salt),payload:bytes64(new Uint8Array(payload))});
+  const bytes=vaultText.encode(JSON.stringify(data));
+  if(session.envelope){
+    return JSON.stringify({...session.envelope,...await encryptPart(session.secret,vaultAad(session.id,'data'),bytes)});
+  }
+  return JSON.stringify({salt:bytes64(session.salt),...await encryptPart(session.secret,vaultText.encode(session.id),bytes)});
 }
-async function saveMember(changes,newKeys={}){
+async function upgradeVault(previous,password,isCurrent){
+  const next=await newVault(previous.id,previous.data,password);
+  const verified=await unlock(next.id,next.raw,password);
+  if(JSON.stringify(verified.data)!==JSON.stringify(previous.data))throw Error('Migration verification failed');
+  if(!isCurrent()||localStorage.getItem(previous.id)!==previous.raw)throw Error('Account changed');
+  const backup='umh-migration-backup:'+previous.id;
+  localStorage.setItem(backup,previous.raw);
+  // setItem is atomic. A failed replacement leaves the v1 account usable.
+  try{localStorage.setItem(previous.id,next.raw);}
+  finally{try{localStorage.removeItem(backup);}catch{/* The active vault remains valid. */}}
+  return next;
+}
+async function saveMember(changes,newKeys={},isCurrent=()=>true){
   const previous=member;
   if(!previous)throw Error('Phiên đã kết thúc.');
   const updated={...previous,...newKeys,data:{...previous.data,...changes}};
   updated.raw=await seal(updated,updated.data);
-  if(member!==previous||localStorage.getItem(previous.id)!==previous.raw)throw Error('Dữ liệu vừa thay đổi. Hãy mở lại tài khoản trước khi lưu.');
+  if(!isCurrent()||member!==previous||localStorage.getItem(previous.id)!==previous.raw)throw Error('Dữ liệu vừa thay đổi. Hãy mở lại tài khoản trước khi lưu.');
   localStorage.setItem(updated.id,updated.raw);
   member=updated;
 }
@@ -2175,6 +2317,7 @@ async function writeEntry(id,item){
   if(item)entries[id]=item;
   else delete entries[id];
   await saveMember({entries});
+  window.dispatchEvent(new Event('umh-local-entry'));
 }
 function setAuthMode(register){
   registering=register;
@@ -2193,6 +2336,9 @@ function switchView(id){
   document.querySelectorAll('[data-account]').forEach(panel=>panel.hidden=panel.id!==id);
   document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===id)));
   if(id!=='security')byId('security').reset();
+  clearRecovery();
+  byId('recovery-create').reset();
+  if(id==='recovery-panel')recoveryStatus();
   accountMessage('');
 }
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>switchView(button.dataset.view));
@@ -2245,7 +2391,11 @@ function beginSession(session){
 }
 function endSession(message,navigate=true){
   member=null;
-  document.querySelectorAll('[data-account]').forEach(panel=>panel.reset());
+  window.dispatchEvent(new Event('umh-local-lock'));
+  document.querySelectorAll('form[data-account]').forEach(panel=>panel.reset());
+  byId('recovery-create').reset();
+  byId('recover-account').reset();
+  clearRecovery();
   resetPrivateViews();
   setAuthMode(false);
   if(navigate)location.hash='tai-khoan';
@@ -2276,18 +2426,15 @@ accountSubmit('auth-form',async()=>{
   const raw=localStorage.getItem(id);
   const creating=registering;
   if((note.value||otherPage.value||editing||form.elements.mood.value)&&!confirm('Chuyển tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))throw Error('Đã hủy chuyển tài khoản.');
-  let session;
+  let session,migrationFailed=false,migrated=false;
   if(creating){
     const name=byId('new-name').value.trim();
     if(!name)throw Error('Hãy nhập tên hiển thị.');
     if(raw!==null)throw Error('Tên đăng nhập đã có trên thiết bị này.');
     if(password!==byId('repeat-password').value)throw Error('Hai mật khẩu chưa trùng nhau.');
-    const salt=crypto.getRandomValues(new Uint8Array(16));
-    const secret=await deriveKey(password,salt);
     const data={user,name,email:'',faculty:'',entries:{},mask:false,allowPreview:false,idle:15,
       journal:{enabled:false,time:'20:00'},care:{enabled:false,time:'15:00'}};
-    session={id,salt,secret,data};
-    session.raw=await seal(session,data);
+    session=await newVault(id,data,password);
     if(localStorage.getItem(id)!==null)throw Error('Tên đăng nhập vừa được sử dụng.');
     if(location.hash!=='#tai-khoan'||!registering)return;
     localStorage.setItem(id,session.raw);
@@ -2297,9 +2444,18 @@ accountSubmit('auth-form',async()=>{
     catch{throw Error('Tên đăng nhập hoặc mật khẩu chưa đúng trên thiết bị này.');}
     if(location.hash!=='#tai-khoan'||registering)return;
     if(localStorage.getItem(id)!==raw)throw Error('Tài khoản vừa thay đổi. Hãy đăng nhập lại.');
+    if(!session.envelope){
+      const isCurrent=()=>location.hash==='#tai-khoan'&&!registering;
+      try{session=await upgradeVault(session,password,isCurrent);migrated=true;}
+      catch{migrationFailed=true;}
+      if(!isCurrent())return;
+      if(localStorage.getItem(id)!==session.raw)throw Error('Tài khoản vừa thay đổi. Hãy đăng nhập lại.');
+    }
   }
   beginSession(session);
-  accountMessage(creating?'Đã tạo tài khoản và đăng nhập.':'Đăng nhập thành công.');
+  if(migrationFailed)accountMessage('Đã mở tài khoản cũ. UMH sẽ thử nâng cấp khi bạn đăng nhập lại. Hãy kiểm tra dung lượng lưu trữ.');
+  else if(creating||migrated)accountMessage((creating?'Đã tạo tài khoản.':'Đã nâng cấp tài khoản và giữ toàn bộ nhật ký.')+' Bạn có thể tạo mã trong mục Mã khôi phục.');
+  else accountMessage('Đăng nhập thành công.');
 });
 accountSubmit('profile',async()=>{
   const name=byId('display-name').value.trim();
@@ -2318,15 +2474,99 @@ accountSubmit('security',async()=>{
   const original=member;
   const next=byId('next-pass').value;
   if(next!==byId('confirm-pass').value)throw Error('Hai mật khẩu mới chưa trùng nhau.');
-  try{await unlock(original.id,original.raw,byId('old-pass').value);}
-  catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
-  const salt=crypto.getRandomValues(new Uint8Array(16));
-  const secret=await deriveKey(next,salt);
-  if(member!==original)throw Error('Phiên đã thay đổi. Hãy thử lại.');
-  await saveMember({},{salt,secret});
+  const old=byId('old-pass').value;
+  if(original.envelope){
+    let dek;
+    try{dek=await openDek(original.id,original.envelope,old,'password');}
+    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    try{
+      const password=await passwordWrap(original.id,next,dek);
+      if(member!==original)throw Error('Phiên đã thay đổi. Hãy thử lại.');
+      await saveMember({},{envelope:{...original.envelope,password}});
+    }finally{dek.fill(0);}
+  }else{
+    try{await unlock(original.id,original.raw,old);}
+    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    const salt=vaultRandom(16),secret=await deriveKey(next,salt);
+    if(member!==original)throw Error('Phiên đã thay đổi. Hãy thử lại.');
+    await saveMember({},{salt,secret});
+  }
   byId('security').reset();
   accountMessage('Đã đổi mật khẩu và mã hóa lại dữ liệu.');
 });
+let pendingRecovery=null;
+function clearRecovery(){
+  pendingRecovery=null;
+  byId('recovery-code').textContent='';
+  byId('recovery-confirm-box').hidden=true;
+  byId('recovery-confirm-form').reset();
+}
+function recoveryStatus(){
+  byId('recovery-state').textContent=member?.envelope?.recovery
+    ?'Tài khoản này đã có mã khôi phục.'
+    :'Tài khoản này chưa có mã khôi phục. Hãy tạo mã và cất ở nơi riêng tư.';
+}
+accountSubmit('recovery-create',async()=>{
+  const previous=member;
+  if(!previous?.envelope)throw Error('Hãy mở lại tài khoản để hoàn tất nâng cấp.');
+  const password=byId('recovery-password').value;
+  byId('recovery-create').reset();
+  clearRecovery();
+  const code=vaultRandom(16);
+  let rawDek;
+  try{
+    try{rawDek=await openDek(previous.id,previous.envelope,password,'password');}
+    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    const salt=vaultRandom(16);
+    const key=await getRecoveryKey(code,salt);
+    const wrap={salt:bytes64(salt),...await encryptPart(key,vaultAad(previous.id,'recovery'),rawDek)};
+    const currentView=byId('recovery-panel');
+    if(member!==previous||currentView.hidden||location.hash!=='#tai-khoan')return;
+    pendingRecovery={previous,wrap};
+    byId('recovery-code').textContent=Array.from(code,byte=>byte.toString(16).padStart(2,'0')).join('').match(/.{4}/g).join('-').toUpperCase();
+    byId('recovery-confirm-box').hidden=false;
+    accountMessage('Hãy cất mã rồi xác nhận để kích hoạt.');
+  }finally{code.fill(0);rawDek?.fill(0);}
+});
+accountSubmit('recovery-confirm-form',async()=>{
+  const draft=pendingRecovery;
+  if(!draft||member!==draft.previous)throw Error('Phiên đã thay đổi. Hãy tạo mã lại.');
+  if(!byId('recovery-saved').checked)throw Error('Hãy xác nhận bạn đã cất mã.');
+  await saveMember({},{envelope:{...member.envelope,recovery:draft.wrap}},()=>pendingRecovery===draft&&location.hash==='#tai-khoan');
+  clearRecovery();
+  recoveryStatus();
+  accountMessage('Đã kích hoạt mã khôi phục.');
+});
+byId('recovery-cancel').onclick=()=>{clearRecovery();accountMessage('Đã hủy tạo mã.');};
+accountSubmit('recover-account',async()=>{
+  if(member)throw Error('Hãy đăng xuất tài khoản trên máy trước khi khôi phục.');
+  if((note.value||otherPage.value||form.elements.mood.value)&&!confirm('Khôi phục tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))return;
+  const user=byId('recover-user').value.trim().toLowerCase();
+  const id='umh-account-v1:'+user;
+  const password=byId('recover-next').value;
+  if(password.length<10||password!==byId('recover-repeat').value)throw Error('Nhập hai mật khẩu mới giống nhau, tối thiểu 10 ký tự.');
+  const raw=localStorage.getItem(id);
+  let code,dek;
+  try{
+    const blob=JSON.parse(raw);
+    code=parseRecovery(byId('recover-code').value);
+    dek=await openDek(id,blob,code,'recovery');
+    const key=await importDek(dek);
+    await decryptPart(key,vaultAad(id,'data'),blob);
+    blob.password=await passwordWrap(id,password,dek);
+    if(member||location.hash!=='#tai-khoan'||!byId('recover-box').open)return;
+    if(localStorage.getItem(id)!==raw)throw Error('Account changed');
+    localStorage.setItem(id,JSON.stringify(blob));
+    byId('recover-account').reset();
+    byId('recover-box').open=false;
+    setAuthMode(false);
+    byId('username').value=user;
+    accountMessage('Đã đặt mật khẩu mới. Hãy đăng nhập lại.');
+  }catch{
+    throw Error('Không thể khôi phục tài khoản trên máy. Hãy kiểm tra tên, mã đã lưu và quyền lưu trữ của trình duyệt.');
+  }finally{code?.fill(0);dek?.fill(0);byId('recover-code').value='';}
+});
+
 function notify(journal,care,preview=false){
   byId('reminder-text').textContent=(preview?'Xem thử · ':'')+(journal&&care?'Đến giờ nghỉ và viết nhật ký.':journal?'Đến giờ ghi lại cảm xúc.':'Đến giờ nghỉ thư giãn.');
   byId('journal-link').hidden=!journal;
@@ -2376,9 +2616,36 @@ window.addEventListener('pagehide',()=>{if(member)endSession('',false);});
 window.addEventListener('pageshow',event=>{if(event.persisted)route();});
 updateIdentity();
 
+window.UMHLocalVault=Object.freeze({
+  current:()=>member,
+  async persist(expected,changes,isCurrent){
+    if(member!==expected||!isCurrent())return false;
+    await saveMember(changes,{},()=>member===expected&&isCurrent());
+    return true;
+  },
+  createCloud:(uid,password)=>newVault('umh-cloud-v2:'+uid,{cells:{}},password),
+  unlockCloud:(uid,blob,password)=>unlock('umh-cloud-v2:'+uid,JSON.stringify(blob),password),
+  async openCloud(session,blob){
+    if(blob?.v!==2)throw Error('Invalid cloud vault');
+    const bytes=await decryptPart(session.secret,vaultAad(session.id,'data'),blob);
+    const data=JSON.parse(new TextDecoder().decode(bytes));
+    if(!data.cells||typeof data.cells!=='object'||Array.isArray(data.cells))throw Error('Invalid cloud data');
+    return data;
+  },
+  async sealCloud(session,data){return JSON.parse(await seal(session,data));},
+  redraw(){
+    if(location.hash==='#lich-su')renderHistory();
+    if(location.hash==='#nhat-ky')showWrittenDate();
+  }
+});
+
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);route(true);});
 route();
 </script>
+<script src="supabase-config.js" defer></script>
+<script src="cloud-auth.js" defer></script>
+<script src="cloud-merge.js" defer></script>
+<script src="cloud-sync.js" defer></script>
 </body></html>
 
 
