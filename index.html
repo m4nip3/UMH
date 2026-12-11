@@ -569,6 +569,54 @@ footer nav{gap:2px 20px}
 }
 @media(min-width:921px){#bk-turn canvas{position:absolute;top:-72px;height:calc(100% + 144px)}}
 
+/* Sổ vải xanh, gáy chỉ và giấy ngà */
+#nhat-ky .bk-cover{
+ background:repeating-linear-gradient(32deg,#fff1 0 1px,transparent 1px 4px),repeating-linear-gradient(-32deg,#091e1914 0 1px,transparent 1px 4px),linear-gradient(90deg,#205648,#367461 40%,#174536 50%,#336854 60%,#1a5242);
+ border:1px solid #1b4f40;box-shadow:0 2px 0 #113a30,0 6px 8px #183d3020,0 20px 34px -18px #17392f5e;
+}
+.bk-cover:before{content:"";position:absolute;inset:4px;border:1px dashed #c6ce9b87;border-radius:17px;pointer-events:none}
+.bk-sheet{background-color:#fffdf5;background-image:linear-gradient(120deg,#fbebc92b,transparent 44%),radial-gradient(#a583481a .65px,transparent .9px);background-size:auto,4px 4px}
+.bk-ribbon{height:62px;width:29px;right:8%;top:-9px;z-index:1;text-align:center;padding-top:8px;font:23px/1.4 Georgia,serif;color:#ffedb5;background:linear-gradient(90deg,#98472a,#c77643 8%,#a74b29 12%,#c66b40 16%,#cd7146 82%,#af522d 86%,#e69758 89%,#a6532d)}
+.bk-write label,.bk-sheet h3,.bk-sheet legend{font-weight:600;color:#234d40}
+.bk-sheet .bk-ideas{border-top:1px solid #c5b7897a;position:relative}
+.bk-ideas:before{position:absolute;content:"✦";left:50%;top:0;transform:translate(-50%,-53%);color:#b49458;background:#fffdf5;padding:0 12px;font-size:17px}
+#bk-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#entry-form #bk-topics button{display:flex;align-items:center;justify-content:center;gap:7px;justify-self:stretch;padding:8px 4px;background:#f3f5e9a6;border:1px solid #cfd8c3;color:#365c4a;transition:background .2s,transform .2s}
+#entry-form #bk-topics button:hover{background:#e5efdf;transform:translateY(-1px)}
+#bk-topics svg{width:18px;flex:none;fill:none;stroke:#47775e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#nhat-ky .moods label .face{filter:drop-shadow(0 3px 2px #61432218)}
+.bk-help{text-align:center;color:#446658;font-size:.9rem;margin:20px auto 0}
+#nhat-ky .bk-bottom{margin-top:9px}
+#entry-form #save-entry{box-shadow:0 3px 5px #194b3221;display:inline-flex;justify-content:center;align-items:center;gap:10px}
+#entry-form #save-entry:before{content:"";width:17px;height:17px;background:currentColor;clip-path:polygon(0 0,78% 0,100% 23%,100% 100%,0 100%,0 0,16% 0,16% 42%,77% 42%,77% 0,65% 0,65% 31%,27% 31%,27% 0,0 0,0 100%,16% 100%,16% 57%,84% 57%,84% 100%,73% 100%,73% 68%,27% 68%,27% 100%,0 100%)}
+#entry-form #note{background:repeating-linear-gradient(transparent 0 31px,#ccd8cabe 31px 32px);padding-inline:7px}
+@media(min-width:921px){
+ #nhat-ky .bk-cover{padding:12px 14px 19px;border-radius:24px}
+ #bk-turn{inset:12px 14px 19px}
+ .bk-sheet{box-shadow:0 1px #c8b999,0 3px #fff9e9,0 4px #c9bfac,0 6px #f3ebd7,0 7px #9b936e,0 9px 12px #11271d40}
+ .bk-left{border-radius:12px 62% 41% 12px/12px 14px 8px 12px}
+ .bk-right{border-radius:62% 12px 12px 41%/14px 12px 12px 8px}
+ .bk-sheet:after{background:linear-gradient(to right,transparent 88%,#8c744307 93%,#8469351c 97%,#624e274a)}
+ .bk-seam{position:absolute;z-index:1;top:24px;bottom:18px;left:50%;width:8px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent 31%,#775b3438 49%,#fff7d473 60%,transparent 80%)}
+ .bk-seam:after{content:"";position:absolute;inset:8% 0;background:repeating-linear-gradient(0deg,transparent 0 43px,#7357369c 43px 45px,#fffae1bb 45px 46px,transparent 46px 60px);border-radius:20%}
+ #entry-form .bk-edge{top:18px;bottom:22px}
+ #entry-form .bk-back{left:auto;right:14px}
+ #entry-form .bk-forward{right:auto;left:14px}
+ #entry-form .bk-back:after{transform:rotate(135deg)}
+ #entry-form .bk-forward:after{transform:rotate(-45deg)}
+ #entry-form .bk-back:is(:hover,:focus-visible){background:linear-gradient(-90deg,#a58b5e3d,transparent)}
+ #entry-form .bk-forward:is(:hover,:focus-visible){background:linear-gradient(90deg,#a58b5e3d,transparent)}
+ #entry-form .bk-cover .bk-sheet{cursor:auto}
+ #entry-form .bk-cover:has(.bk-back:enabled) .bk-right,#entry-form .bk-cover:has(.bk-forward:enabled) .bk-left{cursor:grab}
+ #entry-form #note{cursor:text}
+ .bk-bar{gap:9px}
+ .bk-land{clip-path:inset(0 0 0 0 round 0 0 45% 12px / 0 0 8px 12px)}
+ .bk-right .tools{padding-top:10px;border-top:1px solid #dccdaa75}
+}
+@media(max-width:920px){.bk-help,.bk-seam{display:none}.bk-ribbon{height:41px;width:20px;font-size:16px;padding-top:6px;top:-6px}.bk-sheet legend{padding-right:17px}#nhat-ky .bk-bottom{margin-top:18px}}
+@media(max-width:470px){#bk-topics{gap:6px}#entry-form #bk-topics button{gap:4px;padding-inline:1px;font-size:.85rem}#bk-topics svg{width:15px}}
+@media(max-width:370px){#bk-topics svg{display:none}}
+
 </style>
 <body>
 <header><div class="wrap">
@@ -707,11 +755,11 @@ footer nav{gap:2px 20px}
 </div>
 <details id="bk-saved" hidden><summary id="bk-count"></summary><div id="bk-list"></div><a href="#lich-su" id="bk-read">Mở lịch sử để sửa hoặc xóa</a></details>
 <div class="bk-cover" id="bk-cover">
-<div class="bk-sheet bk-left">
-<span class="bk-ribbon" aria-hidden="true"></span>
-<fieldset><legend>Hôm nay bạn thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
-<div class="bk-ideas"><h3>Điều gì ảnh hưởng đến bạn?</h3><p>Chọn một chủ đề để thêm vào trang viết.</p>
-<div id="bk-topics"><button type="button">Học tập</button><button type="button">Bạn bè</button><button type="button">Gia đình</button><button type="button">Sức khỏe</button><button type="button">Tình cảm</button><button type="button">Bản thân</button></div></div>
+<div class="bk-seam" aria-hidden="true"></div><div class="bk-sheet bk-left">
+<span class="bk-ribbon" aria-hidden="true">✧</span>
+<fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
+<div class="bk-ideas"><h3>Điều gì tác động đến bạn?</h3><p>Chọn chủ đề để bắt đầu viết.</p>
+<div id="bk-topics"><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V19Q17 17 12 20Q7 17 3 19ZM12 6V20"/></svg>Học tập</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 19v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6m1 2q5 0 5 6"/></svg>Bạn bè</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11M5 10V21H10V15H14V21H19V10"/></svg>Gia đình</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H7L10 5 14 19 17 12H22"/></svg>Sức khỏe</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 1 12 7 16 1 26 4 20 12Z"/></svg>Tình cảm</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21Q2 20 3 10Q11 11 12 21Q13 11 21 10Q22 20 12 21ZM8 11Q8 7 12 3Q16 7 16 11"/></svg>Bản thân</button></div></div>
 <svg class="bk-land" viewBox="0 0 540 168" aria-hidden="true" preserveAspectRatio="none">
 <defs>
 <linearGradient id="bk-mist" x2="0" y2="1"><stop stop-color="#c0d6c2"/><stop offset="1" stop-color="#eef0d6"/></linearGradient>
@@ -735,14 +783,14 @@ footer nav{gap:2px 20px}
 
 </div>
 <div class="bk-sheet bk-right"><div class="bk-write"><label for="note">Trang viết của bạn</label><svg viewBox="0 0 76 48" aria-hidden="true"><path d="M5 43Q46 36 65 5M29 36L22 18M44 26L66 25" fill="none" stroke="#608569" stroke-width="1.6"/><path fill="#88a580" d="M28 34Q9 30 17 10Q29 16 28 34M41 29Q28 17 41 3Q49 16 41 29M45 26Q58 17 72 28Q56 36 45 26M52 21Q56 4 72 4Q68 17 52 21M24 38Q39 32 49 43Q34 49 24 38"/></svg></div>
-<textarea name="note" id="note" rows="7" placeholder="Điều gì khiến bạn muốn ghi nhớ hôm nay?" aria-describedby="bk-hint"></textarea>
+<textarea name="note" id="note" rows="7" placeholder="Hôm nay, mình muốn ghi lại…" aria-describedby="bk-hint"></textarea>
 <p id="bk-hint">Bạn có thể để trống nếu chỉ muốn ghi cảm xúc.</p>
 <details><summary>Thử với một ghi chú mẫu</summary>
 <label class="field">Chọn câu để thêm vào bài viết<select id="suggestion"><option value="">Chọn ghi chú mẫu</option><option>Hôm nay mình có nhiều bài phải làm.</option><option>Mình vừa hoàn thành một việc đã trì hoãn.</option><option>Mình dành thời gian nghỉ giữa các buổi học.</option></select></label></details>
 <p id="form-warning" role="alert" class="status"></p>
 <div class="tools"><button class="secondary" type="button" id="cancel-edit" hidden>Hủy chỉnh sửa</button><button class="cta" type="submit" id="save-entry">Lưu nhật ký</button></div>
 </div><div id="bk-turn" aria-hidden="true"></div></div>
-<div class="bk-bottom"><p class="muted"><span id="journal-mode">Bạn đang viết ở chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.</span> <a href="#quyen-rieng-tu">Quyền riêng tư</a></p>
+<p class="bk-help">Kéo mép phải sang trái để xem ngày trước, kéo mép trái sang phải để quay lại.</p><div class="bk-bottom"><p class="muted"><span id="journal-mode">Bạn đang viết ở chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.</span> <a href="#quyen-rieng-tu">Quyền riêng tư</a></p>
 </div>
 </form></section>
 <section id="lich-su" class="stack" hidden>
@@ -1641,14 +1689,14 @@ function turnPaper(direction){
     const t=Math.min(1,Math.max(0,(now-start)/(single?390:550)));
     if(t>=1){layer.replaceChildren();paperFrame=0;return;}
     const phase=(1-Math.cos(Math.PI*t))/2;
-    const f=direction>0?phase:1-phase;
+    const f=phase;
     const angle=f*Math.PI*(single?.56:1);
     const bend=.83*Math.sin(Math.PI*f);
-    let x=single?0:w,z=0;
+    let x=direction>0?0:w,z=0;
     layer.style.opacity=Math.min(1,t*9,(1-t)*8);
     for(let j=0;j<n;j++){
       const theta=angle+bend*(.5-j/n);
-      const dx=step*Math.cos(theta),dz=step*Math.sin(theta);
+      const dx=direction*step*Math.cos(theta),dz=step*Math.sin(theta);
       const panel=parts[j];
       const light=1-.13*Math.sin(theta)**2-.09*(1-j/n);
       panel.style.backgroundColor='rgb('+[255,251,238].map(v=>Math.round(v*light)).join(',')+')';
@@ -1759,7 +1807,7 @@ function attachMouseBook(){
     const edge=document.createElement('button');
     edge.type='button';edge.className='bk-edge '+(dir<0?'bk-back':'bk-forward');
     edge.id=dir<0?'bk-back':'bk-forward';
-    edge.title=dir<0?'Kéo sang phải hoặc bấm để về ngày trước':'Kéo sang trái hoặc bấm để đến ngày sau';
+    edge.title=dir<0?'Kéo sang trái hoặc bấm để về ngày trước':'Kéo sang phải hoặc bấm để đến ngày sau';
     edge.setAttribute('aria-label',edge.title);
     edge.onclick=()=>{if(!sheetDrag)stepBook(dir)};
     cover.append(edge);
@@ -1768,7 +1816,7 @@ function attachMouseBook(){
     if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag)return;
     const edge=e.target.closest('.bk-edge');
     if(!edge&&e.target.closest('textarea,button,label,a,details,input,select,summary,h3,legend,p,form [contenteditable]'))return;
-    const rect=deskLayer.getBoundingClientRect(),dir=e.clientX<rect.left+rect.width/2?-1:1;
+    const rect=deskLayer.getBoundingClientRect(),dir=e.clientX<rect.left+rect.width/2?1:-1;
     if(byId(dir<0?'bk-prev':'bk-next').disabled)return;
     const old=writeDay.value;
     if(!old)return;
@@ -1780,14 +1828,14 @@ function attachMouseBook(){
   });
   cover.addEventListener('pointermove',e=>{
     const d=sheetDrag;if(!d||d.id!==e.pointerId)return;
-    const dist=(d.x-e.clientX)*d.dir;
+    const dist=(e.clientX-d.x)*d.dir;
     if(!d.moved&&Math.hypot(dist,e.clientY-d.y)<5)return;
     if(!d.moved){
-      d.moved=true;prepareSheet(d.dir,d.height,d.origin,d.day);cover.classList.add('bk-grabbing');
+      d.moved=true;prepareSheet(-d.dir,d.height,d.origin,d.day);cover.classList.add('bk-grabbing');
     }
-    d.speed=(d.last-e.clientX)*d.dir/Math.max(1,e.timeStamp-d.time);
+    d.speed=(e.clientX-d.last)*d.dir/Math.max(1,e.timeStamp-d.time);
     d.last=e.clientX;d.time=e.timeStamp;
-    d.p=bound(dist/(d.width*.81));
+    d.p=Math.acos(1-2*bound(dist/(d.width*.94)))/Math.PI;
     if(deskScene&&!deskFrame)deskFrame=requestAnimationFrame(()=>{deskFrame=0;if(sheetDrag===d)paintSheet(d.p)});
   });
   cover.addEventListener('pointerup',e=>{
@@ -1798,7 +1846,7 @@ function attachMouseBook(){
     if(writeDay.value!==d.origin){clearSheet();return}
     if(!d.moved){if(d.edge)changeBookDay(d.day);return}
     if(deskFrame)cancelAnimationFrame(deskFrame);
-    const commit=d.p>.29||(d.p>.085&&e.timeStamp-d.time<100&&d.speed>.48);
+    const commit=d.p>.33||(d.p>.18&&e.timeStamp-d.time<100&&d.speed>.48);
     if(commit){writeDay.value=d.day;showWrittenDate()}
     finishSheet(d.p,commit?1:0);
   });
@@ -1817,8 +1865,8 @@ function changeBookDay(day){
   if(old&&old!==day){
     const dir=day>old?1:-1;
     stopSheet();
-    if(deskWide()){prepareSheet(dir,.68,old,day);finishSheet(0,1)}
-    else turnPaper(dir);
+    if(deskWide()){prepareSheet(-dir,.68,old,day);finishSheet(0,1)}
+    else turnPaper(-dir);
   }
 }
 function stepBook(n){changeBookDay(plusDays(writeDay.value||localDay(),n))}
@@ -1847,7 +1895,7 @@ cover.addEventListener('touchend',event=>{
   if(!bookStart)return;
   const [x,y]=bookStart;bookStart=null;
   const t=event.changedTouches[0],dx=t.clientX-x;
-  if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?-1:1);
+  if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?1:-1);
 },{passive:true});
 for(const id of ['bk-read','see-history'])byId(id).onclick=()=>{
   if(writeDay.value&&writeDay.validity.valid)selected=writeDay.value;
