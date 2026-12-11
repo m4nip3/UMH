@@ -551,6 +551,23 @@ footer nav{gap:2px 20px}
  .bk-sheet legend{margin-bottom:10px}
 }
 #entry-form #bk-topics button{justify-self:stretch} @media(min-width:1100px){#nhat-ky .moods label{padding-inline:0;font-size:.875rem}}
+#bk-turn canvas{display:block;width:100%;height:100%}
+#entry-form .bk-edge{display:none}
+@media(min-width:921px){
+ #entry-form .bk-edge{display:flex;align-items:center;justify-content:center;position:absolute;top:8px;bottom:13px;width:clamp(24px,2.35vw,34px);z-index:1;background:transparent;color:#486752;border:0;padding:0;cursor:grab;border-radius:10px}
+ #entry-form .bk-back{left:9px}
+ #entry-form .bk-forward{right:9px}
+ #entry-form .bk-edge:disabled{display:none}
+ #entry-form .bk-edge:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(135deg);opacity:.68}
+ #entry-form .bk-forward:after{transform:rotate(-45deg)}
+ #entry-form .bk-edge:hover,#entry-form .bk-edge:focus-visible{background:linear-gradient(90deg,#9a896533,transparent)}
+ #entry-form .bk-forward:hover,#entry-form .bk-forward:focus-visible{background:linear-gradient(-90deg,#9a896533,transparent)}
+ .bk-cover:has(.bk-back:enabled) .bk-left,.bk-cover:has(.bk-forward:enabled) .bk-right{cursor:grab}
+ .bk-sheet :is(p,h3,legend,.bk-write label){cursor:text}
+ #entry-form .bk-grabbing,#entry-form .bk-grabbing *{cursor:grabbing!important;user-select:none}
+ #bk-turn{overflow:visible;z-index:4}
+}
+@media(min-width:921px){#bk-turn canvas{position:absolute;top:-72px;height:calc(100% + 144px)}}
 
 </style>
 <body>
@@ -1643,12 +1660,166 @@ function turnPaper(direction){
   }
   frame(start);
 }
+let sheetDrag=null,deskFrame=0,deskScene=null;
+const deskLayer=byId('bk-turn');
+const deskWide=()=>window.matchMedia?.('(min-width:921px)').matches;
+const quietPaper=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const bound=v=>Math.min(1,Math.max(0,v));
+function clearSheet(){
+  if(deskFrame)cancelAnimationFrame(deskFrame);
+  deskFrame=0;deskScene=null;
+  deskLayer.replaceChildren();deskLayer.style.opacity='';
+  cover.classList.remove('bk-grabbing');
+}
+function prepareSheet(dir,y,from,to){
+  clearSheet();
+  if(quietPaper()||!window.requestAnimationFrame)return;
+  const width=deskLayer.clientWidth,height=deskLayer.clientHeight;
+  if(!width||!height)return;
+  const canvas=document.createElement('canvas'),density=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.ceil(width*density);canvas.height=Math.ceil((height+144)*density);
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  deskLayer.append(canvas);
+  ctx.scale(density,density);ctx.translate(0,72);
+  deskScene={ctx,w:width/2,h:height,dir,y,from,to};
+}
+function paintSheet(progress){
+  if(!deskScene)return;
+  const {ctx:c,w,h,dir,y,from,to}=deskScene;
+  const p=bound(progress),lift=Math.sin(p*Math.PI);
+  c.clearRect(0,-72,w*2,h+144);
+  if(p<=0||p>=1)return;
+  c.save();
+  c.canvas.style.opacity=Math.min(1,p*14,(1-p)*12);
+  c.translate(w,0);c.scale(dir,1);
+  // Project a curved sheet from the spine, changing the bend with the grab height.
+  const strips=96,points=[];
+  let x=0,z=0;
+  for(let j=0;j<=strips;j++){
+    const u=j/strips;
+    if(j){
+      const a=Math.PI*p+lift*(1.62*(u-.48)+.2*Math.sin(Math.PI*u));
+      x+=w/strips*Math.cos(a);z+=w/strips*Math.sin(a);
+    }
+    const stretch=1+.105*z/w,slant=(y-.5)*lift*u*u*48;
+    points.push({x:x*stretch,top:-(stretch-1)*h*y+slant,bottom:h+(stretch-1)*h*(1-y)+slant,z});
+  }
+  const end=points[strips];
+  function path(a,b,dx=0){
+    c.beginPath();c.moveTo(a.x+dx,a.top);c.lineTo(b.x+dx,b.top);c.lineTo(b.x+dx,b.bottom);c.lineTo(a.x+dx,a.bottom);c.closePath();
+  }
+  const lo=Math.min(0,...points.map(q=>q.x)),hi=Math.max(0,...points.map(q=>q.x));
+  c.save();c.shadowColor='rgba(47,38,17,.38)';c.shadowBlur=12+28*lift;c.shadowOffsetX=dir*lift*16;
+  c.fillStyle='rgba(67,53,21,.16)';c.fillRect(lo,1,hi-lo,h-2);c.restore();
+  const shade=c.createLinearGradient(-w,0,w,0);
+  shade.addColorStop(0,'rgba(58,40,14,0)');shade.addColorStop(.5,'rgba(58,40,14,'+(.12*lift)+')');shade.addColorStop(1,'rgba(58,40,14,0)');
+  c.fillStyle=shade;c.fillRect(-w,0,2*w,h);
+  const order=points.slice(1).map((q,i)=>i).sort((a,b)=>points[a].z-points[b].z);
+  for(const i of order){
+    const a=points[i],b=points[i+1],side=Math.sign(b.x-a.x)||1;
+    const light=1-.115*(1-Math.abs(b.x-a.x)*strips/w)-.095*Math.exp(-i/8)+.045*lift*Math.cos(i/strips*5+p*4);
+    const edge={...b,x:b.x+side*.85};
+    path(a,edge);c.fillStyle='rgb('+[255,251,239].map(v=>Math.round(v*light)).join(',')+')';c.fill();
+    if(i>6&&i<strips-5){
+      c.strokeStyle='rgba(95,121,100,.22)';c.lineWidth=.85;c.beginPath();
+      for(let k=78;k<h-35;k+=32){
+        c.moveTo(a.x,a.top+k/h*(a.bottom-a.top));c.lineTo(edge.x,b.top+k/h*(b.bottom-b.top));
+      }c.stroke();
+    }
+  }
+  c.strokeStyle='rgba(119,97,52,.42)';c.lineWidth=1.2;
+  c.beginPath();c.moveTo(end.x,end.top);c.lineTo(end.x,end.bottom);c.stroke();
+  if(Math.abs(end.x)>w*.35){
+    c.save();c.scale(dir*Math.abs(end.x)/w,1);
+    c.fillStyle='#597463';c.font='italic 17px Georgia,serif';c.textAlign='center';
+    c.fillText(upcDate(p<.5?from:to),Math.sign(end.x)*dir*w*.5,47);c.restore();
+  }
+  c.restore();
+}
+function finishSheet(start,target,done){
+  if(!deskScene){clearSheet();done?.();return}
+  const began=performance.now(),duration=190+490*Math.abs(target-start);
+  const tick=now=>{
+    const t=bound((now-began)/duration);
+    const eased=start===0?t*t*(3-2*t):1-Math.pow(1-t,3);
+    paintSheet(start+(target-start)*eased);
+    if(t<1)deskFrame=requestAnimationFrame(tick);
+    else{clearSheet();done?.()}
+  };
+  deskFrame=requestAnimationFrame(tick);
+}
+function stopSheet(){
+  const active=sheetDrag;sheetDrag=null;
+  if(active&&cover.hasPointerCapture?.(active.id))cover.releasePointerCapture(active.id);
+  clearSheet();
+}
+function attachMouseBook(){
+  for(const dir of [-1,1]){
+    const edge=document.createElement('button');
+    edge.type='button';edge.className='bk-edge '+(dir<0?'bk-back':'bk-forward');
+    edge.id=dir<0?'bk-back':'bk-forward';
+    edge.title=dir<0?'Kéo sang phải hoặc bấm để về ngày trước':'Kéo sang trái hoặc bấm để đến ngày sau';
+    edge.setAttribute('aria-label',edge.title);
+    edge.onclick=()=>{if(!sheetDrag)stepBook(dir)};
+    cover.append(edge);
+  }
+  cover.addEventListener('pointerdown',e=>{
+    if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag)return;
+    const edge=e.target.closest('.bk-edge');
+    if(!edge&&e.target.closest('textarea,button,label,a,details,input,select,summary,h3,legend,p,form [contenteditable]'))return;
+    const rect=deskLayer.getBoundingClientRect(),dir=e.clientX<rect.left+rect.width/2?-1:1;
+    if(byId(dir<0?'bk-prev':'bk-next').disabled)return;
+    const old=writeDay.value;
+    if(!old)return;
+    e.preventDefault();
+    stopSheet();
+    sheetDrag={id:e.pointerId,dir,x:e.clientX,y:e.clientY,edge:!!edge,origin:old,day:plusDays(old,dir),height:bound((e.clientY-rect.top)/rect.height),width:rect.width,p:0,last:e.clientX,time:e.timeStamp,speed:0,moved:false};
+    cover.setPointerCapture(e.pointerId);
+    cover.classList.add('bk-grabbing');
+  });
+  cover.addEventListener('pointermove',e=>{
+    const d=sheetDrag;if(!d||d.id!==e.pointerId)return;
+    const dist=(d.x-e.clientX)*d.dir;
+    if(!d.moved&&Math.hypot(dist,e.clientY-d.y)<5)return;
+    if(!d.moved){
+      d.moved=true;prepareSheet(d.dir,d.height,d.origin,d.day);cover.classList.add('bk-grabbing');
+    }
+    d.speed=(d.last-e.clientX)*d.dir/Math.max(1,e.timeStamp-d.time);
+    d.last=e.clientX;d.time=e.timeStamp;
+    d.p=bound(dist/(d.width*.81));
+    if(deskScene&&!deskFrame)deskFrame=requestAnimationFrame(()=>{deskFrame=0;if(sheetDrag===d)paintSheet(d.p)});
+  });
+  cover.addEventListener('pointerup',e=>{
+    const d=sheetDrag;if(!d||e.pointerId!==d.id)return;
+    sheetDrag=null;
+    if(cover.hasPointerCapture(e.pointerId))cover.releasePointerCapture(e.pointerId);
+    cover.classList.remove('bk-grabbing');
+    if(writeDay.value!==d.origin){clearSheet();return}
+    if(!d.moved){if(d.edge)changeBookDay(d.day);return}
+    if(deskFrame)cancelAnimationFrame(deskFrame);
+    const commit=d.p>.29||(d.p>.085&&e.timeStamp-d.time<100&&d.speed>.48);
+    if(commit){writeDay.value=d.day;showWrittenDate()}
+    finishSheet(d.p,commit?1:0);
+  });
+  for(const name of ['pointercancel','lostpointercapture'])cover.addEventListener(name,e=>{if(sheetDrag?.id===e.pointerId)stopSheet()});
+  for(const name of ['blur','resize','hashchange'])window.addEventListener(name,stopSheet);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetDrag)stopSheet()});
+}
+
+
+
 function changeBookDay(day){
   const old=writeDay.dataset.day;
   if(!day||day>localDay()||day<'0001-01-01'||day.length!==10){writeDay.value=old||localDay();showWrittenDate();return;}
   writeDay.value=day;
   showWrittenDate();
-  if(old&&old!==day)turnPaper(day>old?1:-1);
+  if(old&&old!==day){
+    const dir=day>old?1:-1;
+    stopSheet();
+    if(deskWide()){prepareSheet(dir,.68,old,day);finishSheet(0,1)}
+    else turnPaper(dir);
+  }
 }
 function stepBook(n){changeBookDay(plusDays(writeDay.value||localDay(),n))}
 byId('bk-prev').onclick=()=>stepBook(-1);
@@ -1664,6 +1835,7 @@ byId('bk-topics').onclick=e=>{
 };
 let bookStart=null;
 const cover=byId('bk-cover');
+attachMouseBook();
 cover.addEventListener('touchstart',event=>{
   bookStart=null;
   if(event.touches.length!==1||document.activeElement===note||event.target.closest('textarea,input,button,select,label,details,a'))return;
@@ -1687,6 +1859,8 @@ function showWrittenDate(){
   byId('written-date').textContent=day?dayFormat.format(toDate(day)):'Chọn ngày';
   byId('bk-prev').disabled=!day||day<='0001-01-01';
   byId('bk-next').disabled=!day||day>=localDay();
+  byId('bk-back').disabled=byId('bk-prev').disabled;
+  byId('bk-forward').disabled=byId('bk-next').disabled;
   const entries=day?records().filter(r=>r.day===day):[];
   byId('bk-saved').hidden=!entries.length;
   byId('bk-count').textContent='Đọc lại '+entries.length+' bài đã lưu ngày '+(day?upcDate(day):'');
