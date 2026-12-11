@@ -777,6 +777,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 <section id="tai-khoan" class="stack" hidden>
 <h2>Tài khoản cá nhân</h2>
 <p id="account-status" role="status" aria-live="polite"></p>
+<details id="legacy-account" open><summary>Tài khoản cũ hoặc tài khoản chỉ lưu trên máy</summary>
 <div id="auth-area" class="account-layout">
   <div class="account-intro stack">
     <h3>Một góc riêng cho bạn</h3>
@@ -807,20 +808,21 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
       </form>
     </details>
   </div>
-</div>
+</div></details>
 <section id="cloud-auth" class="panel stack" hidden aria-labelledby="cloud-heading">
-  <h3 id="cloud-heading">Tài khoản email</h3>
-  <p class="muted">Xác thực email qua Supabase. Tài khoản trên máy và nhật ký hiện có tiếp tục dùng theo cách cũ.</p>
+  <h3 id="cloud-heading">Tài khoản UMH</h3>
+  <p class="muted">Dùng cùng email và mật khẩu UMH trên máy tính và điện thoại để mở nhật ký đã đồng bộ. Supabase xác thực email và lưu bản mã nhật ký.</p>
   <div id="cloud-modes" class="tools" aria-label="Chọn thao tác với tài khoản email">
-    <button type="button" id="cloud-login" class="secondary" aria-pressed="true">Đăng nhập email</button>
-    <button type="button" id="cloud-register" class="secondary" aria-pressed="false">Đăng ký email</button>
+    <button type="button" id="cloud-login" class="secondary" aria-pressed="true">Đăng nhập</button>
+    <button type="button" id="cloud-register" class="secondary" aria-pressed="false">Đăng ký</button>
   </div>
   <form id="cloud-form" class="stack">
     <label class="field">Email<input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="field">Mật khẩu<input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
     <label class="field" id="cloud-confirm-row" hidden>Nhập lại mật khẩu<input id="cloud-confirm" type="password" autocomplete="new-password"></label>
-    <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý gửi địa chỉ email đến Supabase để tạo và xác thực tài khoản.</label>
-    <button class="cta" id="cloud-submit">Đăng nhập bằng email</button>
+    <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.</label>
+    <button class="cta" id="cloud-submit">Đăng nhập UMH</button>
+    <a href="#nhat-ky">Dùng thử với tư cách khách</a>
   </form>
   <button type="button" class="secondary" id="cloud-logout" hidden>Đăng xuất tài khoản email</button>
   <p id="cloud-status" class="status" role="status" aria-live="polite"></p>
@@ -891,12 +893,12 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
     </section>
     <section id="sync-panel" class="stack" data-account hidden>
       <h3>Đồng bộ đám mây</h3>
-      <p>Đăng nhập email ở trên để kết nối. Trên thiết bị khác, mở một tài khoản trên máy, đăng nhập cùng email và nhập lại mật khẩu kho đồng bộ.</p>
+      <p>Đăng nhập cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.</p>
       <form id="sync-connect" class="stack">
-        <label class="field">Mật khẩu kho đồng bộ<input type="password" id="sync-password" required minlength="10" autocomplete="off"></label>
-        <p class="muted">Dùng mật khẩu riêng cho kho, tối thiểu 10 ký tự. Hãy cất mật khẩu này để mở kho trên thiết bị khác. Mã khôi phục của tài khoản trên máy chỉ dùng cho dữ liệu trên máy.</p>
-        <label class="account-check"><input type="checkbox" id="sync-consent" required>Tôi đồng ý lưu bản mã nhật ký lên Supabase. Supabase vẫn biết email và thông tin về bản mã như dung lượng và thời điểm cập nhật. UMH không gửi nhật ký cho UPC.</label>
-        <button type="submit" class="cta" id="sync-connect-button">Bật đồng bộ cho phiên này</button>
+        <label class="field">Mật khẩu tài khoản UMH<input type="password" id="sync-password" required minlength="10" autocomplete="current-password"></label>
+        <label class="field" id="sync-legacy-label" hidden>Mật khẩu kho S3 cũ (chỉ nhập khi chuyển kho cũ)<input type="password" id="sync-legacy-password" autocomplete="off"></label>
+        <label class="account-check"><input type="checkbox" id="sync-consent" required>Tôi đồng ý bật đồng bộ bản mã nhật ký cho tài khoản này.</label>
+        <button type="submit" class="cta" id="sync-connect-button">Mở hoặc bật lại đồng bộ</button>
       </form>
       <div class="tools">
         <button type="button" class="secondary" id="sync-now" disabled>Đồng bộ ngay</button>
@@ -904,6 +906,15 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
         <button type="button" class="secondary" id="sync-erase">Xóa dữ liệu đám mây</button>
       </div>
       <p id="sync-status" role="status" aria-live="polite">Đồng bộ đang tắt trên thiết bị này.</p>
+      <details id="import-legacy">
+        <summary>Chép nhật ký từ tài khoản trên máy</summary>
+        <form id="import-legacy-form" class="stack">
+          <p class="muted">Nhập thông tin tài khoản cũ trên trình duyệt này. Bản cũ vẫn được giữ.</p>
+          <label class="field">Tên đăng nhập cũ<input id="import-username" autocomplete="off" required></label>
+          <label class="field">Mật khẩu cũ<input id="import-password" type="password" autocomplete="off" required></label>
+          <button class="secondary">Chép nhật ký cũ</button>
+        </form>
+      </details>
     </section>
   </div>
 </div>
@@ -1112,7 +1123,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 <p><b>Khi dùng chế độ khách</b>, người dùng chung trình duyệt có thể xem các bài của khách và dữ liệu từ bản cũ.</p>
 <p><b>Khi đăng nhập</b>, UMH mã hóa hồ sơ, cài đặt và nhật ký của tài khoản trên thiết bị. Tên đăng nhập vẫn hiển thị trong bộ nhớ trình duyệt. Hãy đăng xuất khi dùng chung máy.</p>
 <h3>Lưu trữ và chia sẻ</h3><p>Hãy dùng cùng tệp và trình duyệt để mở lại nhật ký. Đổi thiết bị, di chuyển tệp hoặc xóa dữ liệu trình duyệt có thể khiến bạn mất quyền truy cập. UMH chỉ mô phỏng gửi dữ liệu cho UPC.</p>
-<p>Bạn cần đăng nhập lại sau khi tải lại hoặc đóng trang. Nếu chủ động bật đồng bộ, Supabase giữ bản mã nhật ký và thông tin như email xác thực, thời điểm cập nhật và dung lượng bản mã. Để đọc nhật ký đồng bộ trên thiết bị khác, bạn cần mật khẩu kho đồng bộ.</p>
+<p>Bạn cần đăng nhập lại sau khi tải lại hoặc đóng trang. Khi chọn tài khoản UMH đồng bộ, Supabase giữ bản mã nhật ký và thông tin như email xác thực, thời điểm cập nhật và dung lượng bản mã. Dùng cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.</p>
 <p>Mã khôi phục đã kích hoạt giúp đặt lại mật khẩu tài khoản trên máy khi bản dữ liệu mã hóa vẫn còn. UMH chưa hỗ trợ đặt lại mật khẩu kho đồng bộ qua email.</p>
 <a href="#tai-khoan">Quản lý tài khoản</a>
 <h3>Xóa dữ liệu</h3><p>Vào <a href="#lich-su">Lịch sử và biểu đồ</a>, chọn ngày, bấm Xóa ở bài muốn xóa rồi xác nhận. Để xóa bản mã trên Supabase, vào <a href="#tai-khoan">Tài khoản</a> và chọn Xóa dữ liệu đám mây. Thao tác này giữ bản trên từng thiết bị.</p><button class="secondary" id="reset" type="button">Xóa các lần thử của phiên bản cũ</button><p id="reset-status" class="status" role="status"></p></div></section>
@@ -2351,6 +2362,9 @@ function updateIdentity(){
   byId('member-id').textContent=data?'@'+data.user:'';
   byId('journal-mode').textContent=data?'Nhật ký tài khoản được mã hóa và lưu trên thiết bị này.':'Chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.';
   byId('reset').hidden=!!data;
+  for(const view of ['security','recovery-panel']){
+    document.querySelector('[data-view="'+view+'"]').hidden=!!member?.unified;
+  }
 }
 function updateTimes(){
   for(const kind of ['journal','care'])byId(kind+'-time').disabled=!byId(kind+'-enabled').checked;
@@ -2365,6 +2379,7 @@ function resetPrivateViews(){
   byId('reminder-bar').hidden=true;
   byId('member-area').hidden=!member;
   byId('auth-area').hidden=!!member;
+  byId('legacy-account').hidden=!!member;
   updateIdentity();
   clearInterval(reminderTimer);
   lastReminder='';
@@ -2388,6 +2403,7 @@ function beginSession(session){
   switchView('profile');
   lastActivity=Date.now();
   reminderTimer=setInterval(checkSession,10000);
+  window.dispatchEvent(new Event('umh-local-open'));
 }
 function endSession(message,navigate=true){
   member=null;
@@ -2395,6 +2411,8 @@ function endSession(message,navigate=true){
   document.querySelectorAll('form[data-account]').forEach(panel=>panel.reset());
   byId('recovery-create').reset();
   byId('recover-account').reset();
+  byId('import-legacy-form').reset();
+  byId('import-legacy').open=false;
   clearRecovery();
   resetPrivateViews();
   setAuthMode(false);
@@ -2616,8 +2634,77 @@ window.addEventListener('pagehide',()=>{if(member)endSession('',false);});
 window.addEventListener('pageshow',event=>{if(event.persisted)route();});
 updateIdentity();
 
+async function unifiedLocator(email){
+  const value=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('umh-unified:'+email));
+  return 'umh-login-v2:'+bytes64(new Uint8Array(value));
+}
+function canOpenUnified(){
+  const hasDraft=note.value||otherPage.value||editing||form.elements.mood.value;
+  return !hasDraft||confirm('Đổi tài khoản sẽ bỏ phần nhật ký chưa lưu. Tiếp tục?');
+}
+accountSubmit('import-legacy-form',async()=>{
+  const previous=member;
+  if(!previous?.unified)throw Error('Hãy đăng nhập bằng tài khoản UMH trước.');
+  const user=byId('import-username').value.trim().toLowerCase();
+  const id='umh-account-v1:'+user;
+  const raw=localStorage.getItem(id);
+  const password=byId('import-password').value;
+  byId('import-password').value='';
+  let old;
+  try{old=await unlock(id,raw,password);}
+  catch{throw Error('Không mở được tài khoản cũ trên trình duyệt này. Kiểm tra tên và mật khẩu.');}
+  if(member!==previous||location.hash!=='#tai-khoan')return;
+  const entries=new Map(Object.entries(previous.data.entries));
+  const matches=(a,b)=>a&&['day','time','note','mood','breakAt'].every(key=>a[key]===b[key]);
+  let count=0;
+  for(const [key,item] of Object.entries(old.data.entries)){
+    if(matches(entries.get(key),item))continue;
+    // A differing copy keeps its own stable ID so repeated imports don't duplicate it.
+    const digest=await crypto.subtle.digest('SHA-256',vaultText.encode(JSON.stringify([id,key,item])));
+    const copyKey=entries.has(key)?'umh-import:'+bytes64(new Uint8Array(digest)):key;
+    if(matches(entries.get(copyKey),item))continue;
+    if(entries.has(copyKey))continue;
+    entries.set(copyKey,item);
+    count++;
+  }
+  if(member!==previous||location.hash!=='#tai-khoan')return;
+  if(count)await saveMember({entries:Object.fromEntries(entries)},{},()=>location.hash==='#tai-khoan');
+  window.dispatchEvent(new Event('umh-local-entry'));
+  byId('import-legacy-form').reset();
+  accountMessage(count?'Đã chép '+count+' bài. Bản cũ vẫn còn trên máy.':'Các bài trong tài khoản cũ đã có trong tài khoản UMH.');
+});
+
 window.UMHLocalVault=Object.freeze({
   current:()=>member,
+  async verifyPassword(account,password){
+    if(!account?.unified)return false;
+    try{await unlock(account.id,account.raw,password);}
+    catch{return false;}
+    return member===account;
+  },
+  async openUnified(uid,email,password,isCurrent){
+    if(!canOpenUnified())throw Error('Canceled');
+    const id='umh-unified-v2:'+uid;
+    const previous=member,raw=localStorage.getItem(id);
+    const seed={user:'UMH',name:'Tài khoản UMH',email,faculty:'',entries:{},mask:false,allowPreview:false,idle:15,
+      journal:{enabled:false,time:'20:00'},care:{enabled:false,time:'15:00'}};
+    const session=raw?await unlock(id,raw,password):await newVault(id,seed,password);
+    const locator=await unifiedLocator(email);
+    if(!isCurrent()||member!==previous||localStorage.getItem(id)!==raw)throw Error('Account changed');
+    if(!raw)localStorage.setItem(id,session.raw);
+    try{localStorage.setItem(locator,id);}catch{/* Online login is still available. */}
+    beginSession({...session,unified:true});
+  },
+  async openOffline(email,password,isCurrent){
+    if(!canOpenUnified())throw Error('Canceled');
+    const previous=member,id=localStorage.getItem(await unifiedLocator(email));
+    if(!id?.startsWith('umh-unified-v2:'))throw Error('No offline copy');
+    const raw=localStorage.getItem(id);
+    const session=await unlock(id,raw,password);
+    if(!isCurrent()||member!==previous||localStorage.getItem(id)!==raw)return;
+    beginSession({...session,unified:true});
+    accountMessage('Đã mở bản lưu trên máy. Đăng nhập lại khi có mạng để đồng bộ.');
+  },
   async persist(expected,changes,isCurrent){
     if(member!==expected||!isCurrent())return false;
     await saveMember(changes,{},()=>member===expected&&isCurrent());
@@ -2625,6 +2712,13 @@ window.UMHLocalVault=Object.freeze({
   },
   createCloud:(uid,password)=>newVault('umh-cloud-v2:'+uid,{cells:{}},password),
   unlockCloud:(uid,blob,password)=>unlock('umh-cloud-v2:'+uid,JSON.stringify(blob),password),
+  async rewrapCloud(session,oldPassword,newPassword){
+    const dek=await openDek(session.id,session.envelope,oldPassword,'password');
+    try{
+      const password=await passwordWrap(session.id,newPassword,dek);
+      return {...session,envelope:{...session.envelope,password}};
+    }finally{dek.fill(0);}
+  },
   async openCloud(session,blob){
     if(blob?.v!==2)throw Error('Invalid cloud vault');
     const bytes=await decryptPart(session.secret,vaultAad(session.id,'data'),blob);

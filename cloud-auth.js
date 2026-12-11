@@ -13,6 +13,9 @@
       project.search || project.hash || !/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey)) return;
 
   panel.hidden = false;
+  const legacy = byId('legacy-account');
+  legacy.before(panel);
+  legacy.open = false;
   const feedback = message => { status.textContent = message; };
   const storageKey = 'umh-cloud-auth:' + project.hostname;
   const verifierKey = storageKey + '-code-verifier';
@@ -80,6 +83,7 @@
     form.hidden = active;
     byId('cloud-modes').hidden = active;
     byId('cloud-logout').hidden = !active;
+    panel.hidden = active && !!window.UMHLocalVault?.current()?.unified;
     window.dispatchEvent(new Event('umh-email-session'));
   }
   function setMode(register) {
@@ -91,7 +95,7 @@
     byId('cloud-password').autocomplete = register ? 'new-password' : 'current-password';
     byId('cloud-confirm-row').hidden = !register;
     byId('cloud-confirm').required = register;
-    byId('cloud-submit').textContent = register ? 'Tạo tài khoản bằng email' : 'Đăng nhập bằng email';
+    byId('cloud-submit').textContent = register ? 'Tạo tài khoản UMH' : 'Đăng nhập UMH';
     byId('cloud-password').value = '';
     byId('cloud-confirm').value = '';
     byId('cloud-consent').checked = false;
@@ -122,6 +126,14 @@
     showSignedIn(true);
     feedback('Đã xác thực tài khoản email. Nhật ký vẫn lưu trên thiết bị này.');
   }
+  async function openUnified(session, email, password, isCurrent) {
+    const local = window.UMHLocalVault;
+    await local.openUnified(session.user.id, email, password, isCurrent);
+    if (!isCurrent()) return;
+    form.reset();
+    acceptSession();
+    await window.UMHSync?.open(password);
+  }
   async function signOut() {
     try {
       const result = await client?.auth.signOut({ scope: 'local' });
@@ -144,6 +156,10 @@
   });
   window.addEventListener('umh-local-lock', () => {
     if (signedIn) void signOut().catch(() => {});
+    else showSignedIn(false);
+  });
+  window.addEventListener('umh-local-open', () => {
+    if (window.UMHLocalVault?.current()?.unified) panel.hidden = true;
   });
 
   form.addEventListener('submit', event => {
@@ -164,7 +180,12 @@
     byId('cloud-password').value = '';
     byId('cloud-confirm').value = '';
     void run(async () => {
-      if (!crypto.subtle || navigator.onLine === false) throw new Error();
+      if (!crypto.subtle) throw new Error();
+      if (!registering && navigator.onLine === false) {
+        await window.UMHLocalVault.openOffline(email, password, () => onAccount() && revision === routeRevision);
+        form.reset();
+        return;
+      }
       const authSecret = await deriveAuthSecret(email, password);
       if (!onAccount() || revision !== routeRevision) { feedback(''); return; }
       const { auth } = await getClient();
@@ -184,8 +205,13 @@
         return;
       }
       if (!result.data.session) throw new Error();
-      form.reset();
-      acceptSession();
+      try {
+        await openUnified(result.data.session, email, password, () => onAccount() && revision === routeRevision);
+        if (!onAccount() || revision !== routeRevision) await signOut();
+      } catch {
+        await signOut().catch(() => {});
+        throw new Error();
+      }
     });
   });
 
@@ -217,7 +243,10 @@
       const { data, error } = await auth.exchangeCodeForSession(code);
       if (error || !data.session) throw new Error();
       if (!onAccount() || routeRevision !== revision) { await signOut(); return; }
-      acceptSession();
+      // The PKCE callback has no password with which to unlock the encrypted vault.
+      await auth.signOut({ scope: 'local' });
+      setMode(false);
+      feedback('Đã xác nhận email. Hãy đăng nhập UMH để mở nhật ký.');
     });
   }
 })();
