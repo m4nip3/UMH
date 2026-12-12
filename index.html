@@ -466,8 +466,8 @@ footer nav{gap:2px 20px}
 #form-warning:empty{display:none}
 .bk-bottom{margin:23px auto 0;justify-content:center;flex-wrap:wrap;text-align:center}
 #bk-turn{position:absolute;inset:8px 9px 13px;pointer-events:none;perspective:1700px;z-index:2;overflow:hidden;border-radius:13px}
-#bk-turn i{position:absolute;inset:0 0 0 50%;transform-origin:left center;background:linear-gradient(90deg,#cec4a7,#fffdf2 10%,#fbf7e8 72%,#e3dac0 97%,#fffdf3);border-radius:3px 16px 16px 3px;box-shadow:5px 4px 14px #594f342f}
-#bk-turn i:after{content:"";position:absolute;inset:12% 9%;background:repeating-linear-gradient(transparent 0 31px,#dedac8 31px 32px)}
+
+
 @media(max-width:920px){
 .bk-head{flex-direction:column;gap:10px}
 #nhat-ky{max-width:660px;margin-inline:auto}
@@ -483,7 +483,7 @@ footer nav{gap:2px 20px}
 .bk-date{font-size:.94rem;padding:3px}
 .bk-write svg{width:52px}
 #bk-turn{inset:6px 6px 11px}
-#bk-turn i{left:0}
+
 #entry-form #save-entry{flex:1}
 }
 @media(max-width:540px){
@@ -515,8 +515,8 @@ footer nav{gap:2px 20px}
 .bk-head h2{font-size:clamp(1.8rem,3.2vw,2.55rem)}
 .bk-sheet legend,.bk-sheet h3,.bk-write label{font-size:clamp(1.45rem,2.15vw,1.75rem)}
 #bk-turn{perspective:none}
-#bk-turn i{border-radius:0;transform-origin:0 50%;box-shadow:none;left:0;right:auto;top:0;bottom:0;background:#fffaf0}
-#bk-turn i:after{inset:13% 0;background:repeating-linear-gradient(transparent 0 31px,#d7d4c1 31px 32px)}
+
+
 #entry-form #bk-saved{margin:0 auto 15px;width:min(100%,660px);border:1px solid #d1dfd3;border-radius:16px;padding:4px 16px;background:#fff}
 @media(max-width:650px){
  .bk-sheet legend,.bk-sheet h3,.bk-write label{font-size:1.3rem}
@@ -535,7 +535,7 @@ footer nav{gap:2px 20px}
  .bk-sheet legend{margin-bottom:10px}
 }
 #entry-form #bk-topics button{justify-self:stretch} @media(min-width:1100px){#nhat-ky .moods label{padding-inline:0;font-size:.875rem}}
-#bk-turn canvas{display:block;width:100%;height:100%}
+
 #entry-form .bk-edge{display:none}
 @media(min-width:921px){
  #entry-form .bk-edge{display:flex;align-items:center;justify-content:center;position:absolute;top:8px;bottom:13px;width:clamp(24px,2.35vw,34px);z-index:1;background:transparent;color:#486752;border:0;padding:0;cursor:grab;border-radius:10px}
@@ -551,7 +551,7 @@ footer nav{gap:2px 20px}
  #entry-form .bk-grabbing,#entry-form .bk-grabbing *{cursor:grabbing!important;user-select:none}
  #bk-turn{overflow:visible;z-index:4}
 }
-@media(min-width:921px){#bk-turn canvas{position:absolute;top:-72px;height:calc(100% + 144px)}}
+
 
 /* Sổ vải xanh, gáy chỉ và giấy ngà */
 #nhat-ky .bk-cover{
@@ -834,7 +834,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   line-height:var(--line-h);
 }
 #nhat-ky #entry-form .leaf textarea,
-#nhat-ky #entry-form .leaf textarea:is(:focus,:not(:placeholder-shown)),#bk-turn i:after{
+#nhat-ky #entry-form .leaf textarea:is(:focus,:not(:placeholder-shown)){
   background:repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),#9b80534d calc(var(--line-h) - 1px) var(--line-h));
   background-attachment:local;
 }
@@ -850,6 +850,94 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   #bk-cover:not(.show-right) .leaf-2,#bk-cover.show-right .leaf-1{display:none}
   #entry-form .leaf{padding:20px 23px 12px}
   #entry-form #bk-saved button,.bk-faces button{width:auto}
+}
+
+/* ThreeUI Sketchbook: lớp bóng dưới sổ và chuỗi sống giấy 3D.
+   Các mặt dùng giấy CSS để nhường chỗ cho trình soạn nhật ký UMH. */
+#nhat-ky #sk-desk{padding-block:18px 28px;perspective:1750px;perspective-origin:50% 46%}
+#nhat-ky #bk-cover{
+  --page-paper:#fbf6eb;--page-ink:#473b30;--shade:0;
+  width:min(100%,var(--book-w,1050px));border-radius:20px;
+}
+#bk-cover::before,#bk-cover::after{display:none}
+.sk-cast{position:absolute;pointer-events:none;z-index:-1}
+.sk-cast.ambient{
+  inset:27% 5% -9%;
+  background:radial-gradient(50% 50% at 50% 58%,#3a2c1a57 0%,#3a2c1a30 40%,#3a2c1a00 74%);
+  filter:blur(26px);opacity:calc(1 - var(--shade,0) * .42);
+}
+.sk-cast.contact{
+  inset:56% 9% -5%;
+  background:radial-gradient(50% 44% at 50% 55%,#2c200e66 0%,#2c200e2b 48%,#2c200e00 78%);
+  filter:blur(11px);opacity:calc(1 - var(--shade,0) * .5);
+}
+.sk-cast.hair{
+  inset:65% 12% -4%;
+  background:radial-gradient(50% 52% at 50% 58%,#281c0a57 0%,#281c0a00 76%);
+  filter:blur(4px);opacity:calc(1 - var(--shade,0) * .62);
+}
+#entry-form .leaf{
+  padding:24px clamp(19px,3.5vw,46px) 14px;
+  border:1px solid #d9cfbb;border-right:0;border-radius:20px 2px 1px 19px;
+  background:var(--grain),linear-gradient(90deg,#f8f3e8 0%,#fffbf2 7%,var(--page-paper) 86%,#e8deca);
+  box-shadow:inset 2px 0 #fffaf0,0 2px #f4ead7,0 3px #d5c9b1;
+}
+#entry-form .leaf-2{
+  border-right:1px solid #d9cfbb;border-left:0;border-radius:2px 20px 19px 1px;
+  background:var(--grain),linear-gradient(90deg,#e7ddc8,#fcf8ee 10%,#fffbf2 90%,#f6eddb);
+  box-shadow:inset -2px 0 #fffaf0,0 2px #f4ead7,0 3px #d5c9b1;
+}
+#entry-form .leaf label{font:400 1.32rem/1.15 var(--heading-font);color:var(--page-ink);text-shadow:none}
+#entry-form .face-date{margin:5px 0 10px;color:#685a48}
+#entry-form .leaf .folio{align-self:flex-start;color:#6e5c47}
+#entry-form .leaf-2 .folio{align-self:flex-end}
+#nhat-ky #bk-turn{inset:0;overflow:visible;perspective:1750px;perspective-origin:50% 46%;border-radius:0}
+.sk-curl{
+  position:absolute;top:0;height:100%;width:var(--sheet-width);
+  transform-style:preserve-3d;z-index:6;
+}
+.sk-curl.from-right{left:50%;transform-origin:left center;transform:rotateY(calc(-1 * var(--tt,0deg)))}
+.sk-curl.from-left{right:50%;transform-origin:right center;transform:rotateY(var(--tt,0deg))}
+.sk-strip{position:absolute;top:0;height:100%;width:calc(var(--sheet-width) / var(--strips));transform-style:preserve-3d}
+.sk-curl.from-right .sk-strip{transform-origin:left center}
+.sk-curl.from-left .sk-strip{transform-origin:right center}
+.sk-curl.from-right>.sk-strip{left:0}
+.sk-curl.from-left>.sk-strip{right:0}
+.sk-curl.from-right .sk-strip .sk-strip{left:100%;transform:rotateY(var(--td,0deg))}
+.sk-curl.from-left .sk-strip .sk-strip{right:100%;transform:rotateY(calc(-1 * var(--td,0deg)))}
+.sk-curl-face{
+  position:absolute;inset:0 -.65px 0 0;
+  backface-visibility:hidden;
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),#a2885840 calc(var(--line-h) - 1px) var(--line-h))
+    center 68px / 100% calc(100% - 99px) no-repeat,var(--grain),var(--page-paper);
+}
+.sk-curl-face.back{transform:rotateY(180deg)}
+.sk-curl-shadow,.sk-curl-light{position:absolute;inset:0;pointer-events:none}
+.sk-curl.from-right .front .sk-curl-shadow,.sk-curl.from-left .back .sk-curl-shadow{
+  background:linear-gradient(90deg,rgba(58,43,20,var(--a1,0)),rgba(58,43,20,var(--a2,0)));
+}
+.sk-curl.from-right .back .sk-curl-shadow,.sk-curl.from-left .front .sk-curl-shadow{
+  background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)));
+}
+.sk-curl-light{background:#fffaf0;opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20)}
+.sk-curl.from-left .sk-strip.edge .front,.sk-curl.from-right .sk-strip.edge .back{border-radius:15px 0 0 15px}
+.sk-curl.from-right .sk-strip.edge .front,.sk-curl.from-left .sk-strip.edge .back{border-radius:0 15px 15px 0}
+#nhat-ky .bk-faces{gap:12px}
+#nhat-ky .bk-faces .secondary{background:var(--paper);border-color:#ccbda2}
+#nhat-ky .bk-faces .secondary:disabled{opacity:.5;cursor:default}
+#nhat-ky #entry-form .bk-edge::after{
+  width:14px;height:14px;border:solid currentColor;border-width:2px 2px 0 0;
+  clip-path:none;background:none;transform:rotate(45deg);
+}
+#nhat-ky #entry-form .bk-back::after{transform:rotate(225deg)}
+#lich-su .week-day-link{cursor:pointer}
+#lich-su .week-day-link:focus-visible text,#lich-su .week-day-link:hover text{text-decoration:underline}
+@media(max-width:650px){
+  #nhat-ky #sk-desk{padding:10px 7px 20px;overflow:clip}
+  #entry-form .leaf,#entry-form .leaf-2{border-radius:13px;border:1px solid #d9cfbb}
+  .sk-curl.from-left{right:0}
+  .sk-curl.from-right{left:0}
 }
 
 /* Các mục ngoài trang viết dùng cùng một khổ giấy và kiểu mục lục. */
@@ -1133,14 +1221,15 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 </div>
 <div class="tools" id="bk-saved" hidden><label for="bk-list">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit">Sửa</button><button type="button" class="secondary" id="bk-delete">Xóa</button><button type="button" class="secondary" id="bk-write-more">Viết thêm</button></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
-<div class="leaf leaf-1"><label for="note">Trang trái</label><p class="face-date"></p><textarea id="note" name="note" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">1</span></div>
-<div class="leaf leaf-2"><label for="note-right">Trang phải</label><p class="face-date"></p><textarea id="note-right" name="note-right" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">2</span></div>
+<div class="sk-cast ambient" aria-hidden="true"></div><div class="sk-cast contact" aria-hidden="true"></div><div class="sk-cast hair" aria-hidden="true"></div>
+<div class="leaf leaf-1"><label for="note">Trang trái</label><p class="face-date"></p><textarea id="note" name="note" dir="ltr" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">1</span></div>
+<div class="leaf leaf-2"><label for="note-right">Trang phải</label><p class="face-date"></p><textarea id="note-right" name="note-right" dir="ltr" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">2</span></div>
 <div id="bk-turn" aria-hidden="true"></div></div></div>
 <div class="sk-tools" role="group" aria-label="Công cụ xem sổ">
 <button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
 <button type="button" id="zoom-reset" aria-label="Đặt lại kích thước">100%</button>
 <button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-</div><p class="sk-guide">Khi viết đầy, sổ tự mở mặt kế tiếp trong cùng bài. Dùng nút ngày ở trên để xem ngày khác.</p>
+</div><p class="sk-guide">Viết từ mặt trái sang mặt phải. Sang ngày sau bằng nút ngày hoặc kéo mép trái sang phải.</p>
 <div class="tools bk-faces" aria-label="Lật mặt giấy trong bài"><button type="button" class="secondary" id="face-prev">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next">Mặt sau</button></div>
 <p id="book-feedback" class="status" role="status"></p>
 <div class="sk-extra"><fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
@@ -1440,8 +1529,7 @@ function showFace(index,focus=false){
     if(narrowBook())activePage.scrollIntoView?.({block:'nearest'});
     if(changedSpread||(changedFace&&narrowBook())){
       stopSheet();
-      if(deskWide()){prepareSheet(direction,.52);finishSheet(0,1);}
-      else turnPaper(direction);
+      playBookTurn(-direction,360);
     }
   }
 }
@@ -1489,7 +1577,7 @@ for(const page of faceInputs){
 }
 function setBookScale(i){
   scaleIndex=Math.max(0,Math.min(4,i));const amount=[80,90,100,110,120][scaleIndex];
-  byId('sk-desk').style.setProperty('--book-w',amount*9.6+'px');
+  byId('sk-desk').style.setProperty('--book-w',amount*10.5+'px');
   desk.style.setProperty('--write-size',amount*.19+'px');
   byId('zoom-reset').textContent=amount+'%';
   byId('zoom-less').disabled=!scaleIndex;
@@ -1499,6 +1587,7 @@ function setBookScale(i){
 window.addEventListener('resize',()=>{
   if(lastBookWidth===window.innerWidth)return;
   lastBookWidth=window.innerWidth;
+  cancelBookTurn(true);
   fitBookToScreen();
 });
 byId('zoom-more').onclick=()=>setBookScale(scaleIndex+1);
@@ -1578,8 +1667,9 @@ function initDraft(day,item=null,forceWrite=false){
 }
 function startWriting(day,item=null){
   if((editing||hasBookDraft()||form.elements.mood.value)&&!confirm('Bỏ phần đang viết để mở bài khác?'))return;
+  cancelBookTurn();
   initDraft(day,item,true);
-  location.hash='nhat-ky';
+  location.hash=bookHash(day);
 }
 function element(name,text){
   const node=document.createElement(name);
@@ -1634,7 +1724,7 @@ function calendarView(days){
   while(first.getMonth()===month){
     const day=localDay(first);
     const count=days.get(day)?.length||0;
-    const cell=action(first.getDate(),()=>selectDay(day));
+    const cell=action(first.getDate(),()=>openBookDay(day));
     cell.className=count?'written':'';
     cell.disabled=day>today;
     cell.setAttribute('aria-label',dayFormat.format(first)+' · '+count+' bài');
@@ -1659,18 +1749,23 @@ function showWeek(days){
     const label=shortDayFormat.format(date);
     const x=72+i*76;
     const latest=days.get(day)?.[0];
-    chart+='<text x="'+x+'" y="222" text-anchor="middle" font-weight="'+(day===selected?750:400)+'">'+label+'</text>';
-    if(!latest){previous=null;continue;}
+    const dateLabel='<text x="'+x+'" y="222" text-anchor="middle" font-weight="'+(day===selected?750:400)+'">'+label+'</text>';
+    const href=validBookDay(day)?bookHash(day):'';
+    const wrap=content=>href?'<a class="week-day-link" href="'+href+'" aria-label="'+dayFormat.format(date)+'">'+
+      '<rect x="'+(x-33)+'" y="20" width="66" height="213" fill="transparent"/>'+content+'</a>':content;
+    let point='';
+    if(!latest){chart+=wrap(dateLabel);previous=null;continue;}
     const y=189-(latest.mood-1)*40;
     if(previous)chart+='<line x1="'+previous.x+'" y1="'+previous.y+'" x2="'+x+'" y2="'+y+'" stroke="#205746" stroke-width="3"/>';
     const title=label+' · '+moods[latest.mood-1];
     descriptions.push(title);
-    chart+='<circle cx="'+x+'" cy="'+y+'" r="9" stroke="#205746" stroke-width="2" fill="'+faceColors[latest.mood-1]+'"><title>'+title+'</title></circle>';
+    point='<circle cx="'+x+'" cy="'+y+'" r="9" stroke="#205746" stroke-width="2" fill="'+faceColors[latest.mood-1]+'"><title>'+title+'</title></circle>';
+    chart+=wrap(point+dateLabel);
     previous={x,y};
   }
   byId('week-dates').textContent=upcDate(monday)+' – '+upcDate(plusDays(monday,6));
   if(!descriptions.length){byId('plot').innerHTML='<p class="week-empty">Tuần này chưa có nhật ký. Chọn ngày thuộc tuần khác hoặc viết nhật ký để xem biểu đồ.</p>';return;}
-  byId('plot').innerHTML='<svg viewBox="0 0 590 240" role="img" font-size="19" fill="#27493d" aria-label="'+(descriptions.join(', ')||'Tuần này chưa có bài viết')+'">'+chart+'</svg>';
+  byId('plot').innerHTML='<svg viewBox="0 0 590 240" role="group" font-size="19" fill="#27493d" aria-label="'+(descriptions.join(', ')||'Tuần này chưa có bài viết')+'">'+chart+'</svg>';
 }
 async function removeEntry(item){
   if(!confirm('Xóa bài viết này khỏi nhật ký? Thao tác này không thể hoàn tác.'))return;
@@ -2168,7 +2263,7 @@ function route(focus=false){
     clearRecovery();
     accountMessage('');
   }
-  const requested=location.hash.slice(1);
+  const requested=isBookRoute()?'nhat-ky':location.hash.slice(1);
   const anchor=['huong-dan','lien-he'].includes(requested)?document.getElementById(requested):null;
   const item=exercises.find(entry=>entry.id===requested);
   stopClock();
@@ -2183,8 +2278,17 @@ function route(focus=false){
   if(current==='tai-khoan')accountButton.setAttribute('aria-current','page');
   else accountButton.removeAttribute('aria-current');
   if(current==='nhat-ky'){
-    showWrittenDate();
-    if(openingBook)fitBookToScreen();
+    const day=location.hash.slice('#nhat-ky/'.length);
+    if(location.hash.startsWith('#nhat-ky/')){
+      changeBookDay(validBookDay(day)?day:localDay(),{updateHash:false,animate:focus});
+      if(!validBookDay(day))setBookHash(localDay(),true);
+    }else{
+      cancelBookTurn(true);
+      showWrittenDate();
+    }
+    if(openingBook&&!bookTarget)fitBookToScreen();
+  }else{
+    cancelBookTurn(true);
   }
   if(current==='lich-su'){
     renderHistory();
@@ -2209,7 +2313,8 @@ byId('suggestion').onchange=event=>{
   event.target.value='';
 };
 /*
- * Sketchbook strip curvature adapted from ThreeUI, Copyright (c) 2026 Meng To.
+ * Sketchbook shadows and page curl adapted from ThreeUI, Copyright (c) 2026 Meng To.
+ * https://github.com/MengTo/threeui/blob/main/public/landing-pages/meng-to-sketchbook.html
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -2229,116 +2334,75 @@ byId('suggestion').onchange=event=>{
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-let paperFrame;
-function turnPaper(direction){
-  const layer=byId('bk-turn');
-  if(paperFrame)cancelAnimationFrame(paperFrame);
-  layer.replaceChildren();
-  if(!window.requestAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
-  const single=narrowBook();
-  const w=layer.clientWidth/(single?1:2),n=single?22:38,step=w/n;
-  const parts=Array.from({length:n},()=>{
-    const panel=document.createElement('i');
-    panel.style.width=step+1+'px';layer.append(panel);return panel;
-  });
-  const start=performance.now();
-  function frame(now){
-    const t=Math.min(1,Math.max(0,(now-start)/(single?390:550)));
-    if(t>=1){layer.replaceChildren();paperFrame=0;return;}
-    const phase=(1-Math.cos(Math.PI*t))/2;
-    const f=phase;
-    // Sketchbook's curl starts and ends flat, with curvature distributed across the strips.
-    // https://github.com/MengTo/threeui/blob/main/public/landing-pages/meng-to-sketchbook.html
-    const angle=f*Math.PI*(single?.56:1);
-    const beta=.83*Math.sin(Math.PI*f);
-    const firstAngle=angle+beta;
-    const angleStep=2*beta/n;
-    let x=direction>0?0:w,z=0;
-    layer.style.opacity=Math.min(1,t*9,(1-t)*8);
-    for(let j=0;j<n;j++){
-      const theta=firstAngle-j*angleStep;
-      const dx=direction*step*Math.cos(theta),dz=step*Math.sin(theta);
-      const panel=parts[j];
-      const light=1-.13*Math.sin(theta)**2-.09*(1-j/n);
-      panel.style.backgroundColor='rgb('+[255,251,238].map(v=>Math.round(v*light)).join(',')+')';
-      panel.style.zIndex=Math.round(z+500);
-      panel.style.transform='matrix('+[dx/step,0,0,1+.12*z/w,x,0].join(',')+')';
-      x+=dx;z+=dz;
-    }
-    paperFrame=requestAnimationFrame(frame);
-  }
-  frame(start);
-}
-let sheetDrag=null,deskFrame=0,deskScene=null;
+let sheetDrag=null,deskFrame=0,deskScene=null,bookTarget=null,bookSequence=0,skipEdgeClick=false;
 const deskLayer=byId('bk-turn');
 const deskWide=()=>window.matchMedia?.('(min-width:921px)').matches;
 const quietPaper=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const bound=v=>Math.min(1,Math.max(0,v));
+const curlStrips=18;
+const peakCurl=.60;
+
 function clearSheet(){
   if(deskFrame)cancelAnimationFrame(deskFrame);
   deskFrame=0;deskScene=null;
-  deskLayer.replaceChildren();deskLayer.style.opacity='';
+  deskLayer.replaceChildren();
+  cover.style.setProperty('--shade','0');
   cover.classList.remove('bk-grabbing');
 }
-function prepareSheet(dir,y){
+function prepareSheet(direction){
   clearSheet();
-  if(quietPaper()||!window.requestAnimationFrame)return;
-  const width=deskLayer.clientWidth,height=deskLayer.clientHeight;
-  if(!width||!height)return;
-  const canvas=document.createElement('canvas'),density=Math.min(2,window.devicePixelRatio||1);
-  canvas.width=Math.ceil(width*density);canvas.height=Math.ceil((height+144)*density);
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  deskLayer.append(canvas);
-  ctx.scale(density,density);ctx.translate(0,72);
-  deskScene={ctx,w:width/2,h:height,dir,y};
+  if(quietPaper()||!window.requestAnimationFrame||!deskLayer.clientWidth)return;
+  const curl=element('div','');
+  curl.className='sk-curl '+(direction>0?'from-right':'from-left');
+  curl.style.setProperty('--sheet-width',deskLayer.clientWidth/(narrowBook()?1:2)+'px');
+  curl.style.setProperty('--strips',curlStrips);
+  const strips=[];
+  let host=curl;
+  // ThreeUI buildCurl: each strip is hinged to the previous one and has two faces.
+  for(let i=0;i<curlStrips;i++){
+    const strip=element('div','');
+    strip.className=i===curlStrips-1?'sk-strip edge':'sk-strip';
+    for(const side of ['front','back']){
+      const face=element('div','');
+      face.className='sk-curl-face '+side;
+      for(const effect of ['shadow','light']){
+        const layer=element('div','');
+        layer.className='sk-curl-'+effect;
+        face.append(layer);
+      }
+      strip.append(face);
+    }
+    host.append(strip);
+    host=strip;
+    strips.push(strip);
+  }
+  deskLayer.append(curl);
+  deskScene={curl,strips};
 }
 function paintSheet(progress){
   if(!deskScene)return;
-  const {ctx:c,w,h,dir,y}=deskScene;
-  const p=bound(progress),lift=Math.sin(p*Math.PI);
-  c.clearRect(0,-72,w*2,h+144);
-  if(p<=0||p>=1)return;
-  c.save();
-  c.canvas.style.opacity=Math.min(1,p*14,(1-p)*12);
-  c.translate(w,0);c.scale(dir,1);
-  // Project a curved sheet from the spine, changing the bend with the grab height.
-  const strips=96,points=[];
-  let x=0,z=0;
-  for(let j=0;j<=strips;j++){
-    const u=j/strips;
-    if(j){
-      const a=Math.PI*p+lift*(1.62*(u-.48)+.2*Math.sin(Math.PI*u));
-      x+=w/strips*Math.cos(a);z+=w/strips*Math.sin(a);
-    }
-    const stretch=1+.105*z/w,slant=(y-.5)*lift*u*u*48;
-    points.push({x:x*stretch,top:-(stretch-1)*h*y+slant,bottom:h+(stretch-1)*h*(1-y)+slant,z});
-  }
-  const end=points[strips];
-  function path(a,b,dx=0){
-    c.beginPath();c.moveTo(a.x+dx,a.top);c.lineTo(b.x+dx,b.top);c.lineTo(b.x+dx,b.bottom);c.lineTo(a.x+dx,a.bottom);c.closePath();
-  }
-  const lo=Math.min(0,...points.map(q=>q.x)),hi=Math.max(0,...points.map(q=>q.x));
-  c.save();c.shadowColor='rgba(47,38,17,.38)';c.shadowBlur=12+28*lift;c.shadowOffsetX=dir*lift*16;
-  c.fillStyle='rgba(67,53,21,.16)';c.fillRect(lo,1,hi-lo,h-2);c.restore();
-  const shade=c.createLinearGradient(-w,0,w,0);
-  shade.addColorStop(0,'rgba(58,40,14,0)');shade.addColorStop(.5,'rgba(58,40,14,'+(.12*lift)+')');shade.addColorStop(1,'rgba(58,40,14,0)');
-  c.fillStyle=shade;c.fillRect(-w,0,2*w,h);
-  const order=points.slice(1).map((q,i)=>i).sort((a,b)=>points[a].z-points[b].z);
-  for(const i of order){
-    const a=points[i],b=points[i+1],side=Math.sign(b.x-a.x)||1;
-    const light=1-.115*(1-Math.abs(b.x-a.x)*strips/w)-.095*Math.exp(-i/8)+.045*lift*Math.cos(i/strips*5+p*4);
-    const edge={...b,x:b.x+side*.85};
-    path(a,edge);c.fillStyle='rgb('+[255,251,239].map(v=>Math.round(v*light)).join(',')+')';c.fill();
-  }
-  c.strokeStyle='rgba(119,97,52,.42)';c.lineWidth=1.2;
-  c.beginPath();c.moveTo(end.x,end.top);c.lineTo(end.x,end.bottom);c.stroke();
-
-  c.restore();
+  // ThreeUI applyTurn: distribute the bend and calculate lighting at both edges.
+  const {curl,strips}=deskScene;
+  const angle=Math.PI*bound(progress);
+  const wave=Math.sin(angle);
+  const beta=peakCurl*wave;
+  const total=angle+beta;
+  const increment=2*beta/strips.length;
+  const degrees=180/Math.PI;
+  curl.style.setProperty('--tt',(total*degrees).toFixed(2)+'deg');
+  curl.style.setProperty('--td',(increment*degrees).toFixed(3)+'deg');
+  cover.style.setProperty('--shade',wave.toFixed(3));
+  strips.forEach((strip,index)=>{
+    const near=Math.abs(Math.cos(total-index*increment));
+    const far=Math.abs(Math.cos(total-(index+1)*increment));
+    strip.style.setProperty('--lit',near.toFixed(3));
+    strip.style.setProperty('--a1',((1-near)*.62).toFixed(3));
+    strip.style.setProperty('--a2',((1-far)*.62).toFixed(3));
+  });
 }
-function finishSheet(start,target,done){
+function finishSheet(start,target,done,duration=160+320*Math.abs(target-start)){
   if(!deskScene){clearSheet();done?.();return}
-  const began=performance.now(),duration=190+490*Math.abs(target-start);
+  const began=performance.now();
   const tick=now=>{
     const t=bound((now-began)/duration);
     const eased=start===0?t*t*(3-2*t):1-Math.pow(1-t,3);
@@ -2360,11 +2424,11 @@ function attachMouseBook(){
     edge.id=dir<0?'bk-back':'bk-forward';
     edge.title=dir<0?'Kéo sang trái hoặc bấm để về ngày trước':'Kéo sang phải hoặc bấm để đến ngày sau';
     edge.setAttribute('aria-label',edge.title);
-    edge.onclick=()=>{if(!sheetDrag)stepBook(dir)};
+    edge.onclick=()=>{if(!sheetDrag&&!skipEdgeClick)stepBook(dir)};
     cover.append(edge);
   }
   cover.addEventListener('pointerdown',e=>{
-    if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag)return;
+    if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag||bookTarget)return;
     const edge=e.target.closest('.bk-edge');
     if(!edge&&e.target.closest('textarea,button,label,a,details,input,select,summary,h3,legend,p,form [contenteditable]'))return;
     const rect=deskLayer.getBoundingClientRect(),dir=e.clientX<rect.left+rect.width/2?1:-1;
@@ -2373,7 +2437,7 @@ function attachMouseBook(){
     if(!old)return;
     e.preventDefault();
     stopSheet();
-    sheetDrag={id:e.pointerId,dir,x:e.clientX,y:e.clientY,edge:!!edge,origin:old,day:plusDays(old,dir),height:bound((e.clientY-rect.top)/rect.height),width:rect.width,p:0,last:e.clientX,time:e.timeStamp,speed:0,moved:false};
+    sheetDrag={id:e.pointerId,dir,x:e.clientX,y:e.clientY,edge:!!edge,origin:old,day:plusDays(old,dir),width:rect.width,p:0,last:e.clientX,time:e.timeStamp,speed:0,moved:false};
     cover.setPointerCapture(e.pointerId);
     cover.classList.add('bk-grabbing');
   });
@@ -2382,7 +2446,7 @@ function attachMouseBook(){
     const dist=(e.clientX-d.x)*d.dir;
     if(!d.moved&&Math.hypot(dist,e.clientY-d.y)<5)return;
     if(!d.moved){
-      d.moved=true;prepareSheet(-d.dir,d.height);cover.classList.add('bk-grabbing');
+      d.moved=true;prepareSheet(-d.dir);cover.classList.add('bk-grabbing');
     }
     d.speed=(e.clientX-d.last)*d.dir/Math.max(1,e.timeStamp-d.time);
     d.last=e.clientX;d.time=e.timeStamp;
@@ -2395,32 +2459,115 @@ function attachMouseBook(){
     if(cover.hasPointerCapture(e.pointerId))cover.releasePointerCapture(e.pointerId);
     cover.classList.remove('bk-grabbing');
     if(writeDay.value!==d.origin){clearSheet();return}
-    if(!d.moved){if(d.edge)changeBookDay(d.day);return}
+    if(!d.moved){
+      if(d.edge){
+        skipEdgeClick=true;
+        setTimeout(()=>{skipEdgeClick=false;},0);
+        changeBookDay(d.day);
+      }
+      return;
+    }
     if(deskFrame)cancelAnimationFrame(deskFrame);
     const commit=d.p>.33||(d.p>.18&&e.timeStamp-d.time<100&&d.speed>.48);
-    if(commit){writeDay.value=d.day;showWrittenDate()}
-    finishSheet(d.p,commit?1:0);
+    skipEdgeClick=true;
+    setTimeout(()=>{skipEdgeClick=false;},0);
+    if(commit)changeBookDay(d.day,{dragProgress:d.p});
+    else finishSheet(d.p,0);
   });
   for(const name of ['pointercancel','lostpointercapture'])cover.addEventListener(name,e=>{if(sheetDrag?.id===e.pointerId)stopSheet()});
-  for(const name of ['blur','resize','hashchange'])window.addEventListener(name,stopSheet);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetDrag)stopSheet()});
+  window.addEventListener('blur',()=>cancelBookTurn(true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sheetDrag||bookTarget))cancelBookTurn(true);});
 }
 
-
-
-function changeBookDay(day){
-  const old=writeDay.dataset.day;
-  if(!day||day>localDay()||day<'0001-01-01'||day.length!==10){writeDay.value=old||localDay();showWrittenDate();return;}
-  writeDay.value=day;
-  showWrittenDate();
-  if(old&&old!==day){
-    const dir=day>old?1:-1;
-    stopSheet();
-    if(deskWide()){prepareSheet(-dir,.68);finishSheet(0,1)}
-    else turnPaper(-dir);
+function isBookRoute(){
+  return location.hash==='#nhat-ky'||location.hash.startsWith('#nhat-ky/');
+}
+function validBookDay(day){
+  return /^\d{4}-\d{2}-\d{2}$/.test(day)&&day>='0001-01-01'&&day<=localDay()&&localDay(toDate(day))===day;
+}
+function bookHash(day){return '#nhat-ky/'+day;}
+function setBookHash(day,replace=false){
+  const hash=bookHash(day);
+  if(location.hash!==hash)history[replace?'replaceState':'pushState'](null,'',hash);
+}
+function openBookDay(day){
+  if(validBookDay(day))location.hash=bookHash(day);
+}
+function setBookTurning(turning){
+  cover.toggleAttribute('inert',turning);
+  cover.setAttribute('aria-busy',String(turning));
+  byId('written-date').setAttribute('aria-live',turning?'off':'polite');
+  updateBookDateButtons(bookTarget||writeDay.value);
+  for(const control of [byId('bk-saved'),form.querySelector('.sk-extra'),form.querySelector('.bk-faces'),form.querySelector('.sk-tools')]){
+    control.toggleAttribute('inert',turning);
   }
 }
-function stepBook(n){changeBookDay(plusDays(writeDay.value||localDay(),n))}
+function displayBookDay(day){
+  writeDay.value=day;
+  showWrittenDate();
+}
+function cancelBookTurn(settle=false){
+  const destination=bookTarget;
+  bookTarget=null;
+  bookSequence++;
+  stopSheet();
+  setBookTurning(false);
+  if(settle&&destination){
+    selected=destination;
+    displayBookDay(destination);
+  }
+}
+function daysToTurn(from,to){
+  const distance=Math.round((Date.parse(to)-Date.parse(from))/86400000);
+  const count=Math.abs(distance);
+  const direction=Math.sign(distance);
+  const steps=count<=10?Array.from({length:count},(_,i)=>i+1)
+    :[...new Set([1,2,3,...Array.from({length:8},(_,i)=>Math.round(4+(count-7)*i/7)),count-2,count-1,count])];
+  return steps.map((step,index)=>({
+    day:plusDays(from,step*direction),
+    duration:count===1?330:count<=10?(index===0||step===count?240:170):index<2||index>=steps.length-2?245:75
+  }));
+}
+function playBookTurn(direction,duration,done){
+  prepareSheet(-direction);
+  finishSheet(0,1,done,duration);
+}
+function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null}={}){
+  const old=writeDay.dataset.day;
+  if(!validBookDay(day)){displayBookDay(old||localDay());return;}
+  if(dragProgress===null)cancelBookTurn();
+  if(updateHash&&isBookRoute())setBookHash(day);
+  if(!animate||!old||old===day||quietPaper()||!window.requestAnimationFrame){
+    selected=day;
+    displayBookDay(day);
+    return;
+  }
+  bookTarget=day;
+  const sequence=++bookSequence;
+  const direction=day>old?1:-1;
+  const steps=daysToTurn(old,day);
+  writeDay.value=old;
+  setBookTurning(true);
+  function completeStep(index){
+    if(sequence!==bookSequence)return;
+    const step=steps[index];
+    if(index===steps.length-1){
+      bookTarget=null;
+      selected=day;
+      setBookTurning(false);
+      displayBookDay(day);
+      return;
+    }
+    displayBookDay(step.day);
+    playBookTurn(direction,steps[index+1].duration,()=>completeStep(index+1));
+  }
+  if(dragProgress!==null)finishSheet(dragProgress,1,()=>completeStep(0));
+  else playBookTurn(direction,steps[0].duration,()=>completeStep(0));
+}
+function stepBook(n){
+  const day=plusDays(bookTarget||writeDay.value||localDay(),n);
+  if(validBookDay(day))changeBookDay(day);
+}
 byId('bk-prev').onclick=()=>stepBook(-1);
 byId('bk-next').onclick=()=>stepBook(1);
 byId('bk-topics').onclick=e=>{
@@ -2445,8 +2592,16 @@ cover.addEventListener('touchend',event=>{
   const t=event.changedTouches[0],dx=t.clientX-x;
   if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?1:-1);
 },{passive:true});
+document.addEventListener('keydown',event=>{
+  if(!isBookRoute()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.target.closest?.('textarea,input,select,[contenteditable]'))return;
+  const direction={ArrowLeft:-1,ArrowRight:1}[event.key];
+  if(!direction)return;
+  event.preventDefault();
+  stepBook(direction);
+});
 byId('see-history').onclick=()=>{
-  if(writeDay.value&&writeDay.validity.valid)selected=writeDay.value;
+  selected=bookTarget||writeDay.value||localDay();
 };
 
 function showWrittenDate(){
@@ -2454,10 +2609,7 @@ function showWrittenDate(){
   if(day!==writeDay.dataset.day&&!hasBookDraft()&&!editing)writingMore=false;
   writeDay.max=localDay();
   byId('written-date').textContent=day?dayFormat.format(toDate(day)):'Chọn ngày';
-  byId('bk-prev').disabled=!day||day<='0001-01-01';
-  byId('bk-next').disabled=!day||day>=localDay();
-  byId('bk-back').disabled=byId('bk-prev').disabled;
-  byId('bk-forward').disabled=byId('bk-next').disabled;
+  updateBookDateButtons(bookTarget||day);
   const entries=day?records().filter(r=>r.day===day):[];
   const list=byId('bk-list');
   if(!editing&&!writingMore&&!hasBookDraft()){
@@ -2479,6 +2631,10 @@ function showWrittenDate(){
     list.value=readingEntry.id;
   }else list.replaceChildren();
   if(day&&writeDay.validity.valid)writeDay.dataset.day=day;
+}
+function updateBookDateButtons(day){
+  byId('bk-back').disabled=byId('bk-prev').disabled=!day||day<='0001-01-01';
+  byId('bk-forward').disabled=byId('bk-next').disabled=!day||day>=localDay();
 }
 byId('bk-list').onchange=event=>{
   const entry=records().find(item=>item.id===event.target.value&&item.day===writeDay.value);
@@ -2520,7 +2676,7 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   const day=writeDay.value;
   const mood=Number(form.elements.mood.value);
-  if(readingEntry||!day||day>localDay()||day<'0001-01-01'||!moods[mood-1])return;
+  if(bookTarget||readingEntry||!validBookDay(day)||!moods[mood-1])return;
   const item={day,mood,...bookText(),time:editing?.time??Date.now()};
   const warning=byId('form-warning');
   try{
@@ -2537,6 +2693,7 @@ form.addEventListener('submit',async event=>{
   }
   const message=editing?'Đã cập nhật bài viết.':'Đã lưu nhật ký.';
   selected=day;
+  if(isBookRoute())setBookHash(day,true);
   initDraft(day);
   byId('book-feedback').textContent=message;
 });
@@ -3107,7 +3264,7 @@ window.UMHLocalVault=Object.freeze({
   async sealCloud(session,data){return JSON.parse(await seal(session,data));},
   redraw(){
     if(location.hash==='#lich-su')renderHistory();
-    if(location.hash==='#nhat-ky')showWrittenDate();
+    if(isBookRoute()&&!bookTarget)showWrittenDate();
   }
 });
 
