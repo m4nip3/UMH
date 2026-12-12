@@ -548,7 +548,6 @@ footer nav{gap:2px 20px}
  #entry-form .bk-forward:hover,#entry-form .bk-forward:focus-visible{background:linear-gradient(-90deg,#9a896533,transparent)}
  .bk-cover:has(.bk-back:enabled) .bk-left,.bk-cover:has(.bk-forward:enabled) .bk-right{cursor:grab}
  .bk-sheet :is(p,h3,legend,.bk-write label){cursor:text}
- #entry-form .bk-grabbing,#entry-form .bk-grabbing *{cursor:grabbing!important;user-select:none}
  #bk-turn{overflow:visible;z-index:4}
 }
 
@@ -635,6 +634,8 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
 #entry-form .sk-tools button:disabled{opacity:.33}
 #entry-form #zoom-reset{font:500 .875rem system-ui;width:55px}
 .sk-tools svg{fill:none;stroke:currentColor;stroke-width:1.6;width:21px;height:21px;stroke-linecap:round}
+#book-sound[aria-pressed=true] .sk-muted-line,#book-sound[aria-pressed=false] .sk-sound-waves{display:none}
+.sk-reader-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sk-guide{text-align:center;font-size:.92rem;color:#635847;margin:12px auto 20px}
 .sk-guide-mobile{display:none}
 .sk-extra{margin:0 auto;width:min(100%,880px);display:grid;grid-template-columns:1.05fr 1fr;gap:18px 32px;padding:24px 28px;background:#fffaf19e;border:1px solid #76592e29;border-radius:22px}
@@ -663,7 +664,9 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
 }
 @media(max-width:650px){
  #nhat-ky #bk-cover{display:grid;grid-template-columns:1fr;aspect-ratio:auto;gap:10px;max-width:420px}
- #nhat-ky #entry-form .bk-edge{display:none}
+ #nhat-ky #entry-form .bk-edge{width:18px;justify-content:center}
+ #nhat-ky #entry-form .bk-back{left:-3px}
+ #nhat-ky #entry-form .bk-forward{right:-3px}
  #sk-desk{padding:0 0 4px}
  #nhat-ky .bk-date{font-size:.96rem}
  .leaf{aspect-ratio:1.2;padding:6% 8% 4%}
@@ -683,6 +686,8 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
 #sk-desk{overflow:visible}
 body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 #nhat-ky #entry-form .leaf textarea{user-select:text;-webkit-user-select:text}
+#nhat-ky #entry-form .leaf textarea:read-only{touch-action:pan-y pinch-zoom}
+#nhat-ky #entry-form .bk-grabbing,#nhat-ky #entry-form .bk-grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 #nhat-ky .bk-bottom a{color:#654626}
 @media(max-width:650px){#nhat-ky #entry-form .leaf textarea{font-size:max(16px,var(--write-size,18px))}}
 
@@ -920,7 +925,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 #entry-form .face-mood svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #entry-form .leaf .folio{font:italic .79rem/1.25 var(--body-font);align-self:flex-start;color:#745b45;margin-top:9px;min-height:1.25em}
 #entry-form .leaf-2 .folio{align-self:flex-end}
-#nhat-ky #bk-turn{inset:0;overflow:visible;perspective:1750px;perspective-origin:50% 46%;border-radius:0}
+#nhat-ky #bk-turn{inset:0;overflow:visible;perspective:1750px;perspective-origin:50% var(--turn-eye,46%);border-radius:0}
 .sk-curl{
   position:absolute;top:0;height:100%;width:var(--sheet-width);
   transform-style:preserve-3d;z-index:6;
@@ -942,6 +947,17 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 .sk-page-paper{position:absolute;inset:0;box-sizing:border-box}
 .sk-page-ink{inset:0;background-repeat:no-repeat}
 .sk-under-page{overflow:hidden}
+.sk-shadow-mask{position:absolute;inset:0;overflow:hidden;border-radius:15px;pointer-events:none}
+.sk-turn-shadow{
+  position:absolute;inset:3% 21% 4%;
+  background:radial-gradient(ellipse at 50% 50%,#3f281ac0 0%,#6a482a65 36%,transparent 72%);
+  opacity:0;will-change:opacity,transform;
+}
+.sk-strip.edge::after{
+  content:"";position:absolute;inset:0 -1px 0 auto;width:2px;
+  background:linear-gradient(#f5e4c5,#c6a880 72%,#9b7759);transform:rotateY(90deg);opacity:var(--edge-glint,0);
+}
+.sk-curl.from-left .sk-strip.edge::after{inset:0 auto 0 -1px}
 #bk-turn.sk-texture-pending{visibility:hidden}
 .sk-texture-bank{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}
 #nhat-ky #entry-form .sk-texture-bank .leaf{display:flex;aspect-ratio:auto}
@@ -953,7 +969,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 .sk-curl.from-right .back .sk-curl-shadow,.sk-curl.from-left .front .sk-curl-shadow{
   background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)));
 }
-.sk-curl-light{background:#fffaf0;opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20)}
+.sk-curl-light{background:linear-gradient(155deg,#fffdf5,#efdbb6);opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .18)}
 #nhat-ky .bk-faces{gap:12px}
 #nhat-ky .bk-faces .secondary{background:var(--paper);border-color:#ccbda2}
 #nhat-ky .bk-faces .secondary:disabled{opacity:.5;cursor:default}
@@ -983,6 +999,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   .sk-board::after{border-radius:14px}
   .sk-spine{display:none}
   .sk-ribbon{left:auto;right:12%;width:19px}
+  #nhat-ky #entry-form .bk-edge::after{width:7px;height:7px;border-width:1px 1px 0 0}
   .sk-curl.from-left{right:0}
   .sk-curl.from-right{left:0}
 }
@@ -1278,10 +1295,11 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <form id="entry-form">
 <div class="bk-bar">
 <button type="button" class="bk-arrow" id="bk-prev" aria-label="Ngày trước" title="Ngày trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-<label class="bk-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="written-date" aria-live="polite"></span><input name="day" id="write-day" type="date" aria-label="Ngày viết" min="0001-01-01" required></label>
+<label class="bk-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="written-date"></span><input name="day" id="write-day" type="date" aria-label="Ngày viết" min="0001-01-01" required></label>
 <button type="button" class="bk-arrow" id="bk-next" aria-label="Ngày sau" title="Ngày sau"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 <button class="secondary" type="button" id="today-write">Hôm nay</button>
 </div>
+<span class="sk-reader-status" id="book-day-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
 <div class="tools" id="bk-saved" hidden><label for="bk-list">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit">Sửa</button><button type="button" class="secondary" id="bk-delete">Xóa</button><button type="button" class="secondary" id="bk-write-more">Viết thêm</button></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
 <div class="sk-cast ambient" aria-hidden="true"></div><div class="sk-cast contact" aria-hidden="true"></div><div class="sk-cast hair" aria-hidden="true"></div>
@@ -1310,7 +1328,8 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
 <button type="button" id="zoom-reset" aria-label="Đặt lại kích thước">100%</button>
 <button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-</div><p class="sk-guide"><span class="sk-guide-desktop">Kéo trang trái sang phải để xem ngày cũ, kéo trang phải sang trái để đến ngày mới hơn. Giữ Alt khi kéo trên vùng chữ đang soạn hoặc đang chọn.</span><span class="sk-guide-mobile">Vuốt mép trang sang phải để xem ngày cũ, sang trái để đến ngày mới hơn.</span></p>
+<button type="button" id="book-sound" aria-pressed="false" title="Âm thanh lật giấy" aria-label="Âm thanh lật giấy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sk-sound-waves" d="M16 9q3 3 0 6m2-8q5 5 0 10"/><path class="sk-muted-line" d="m16 10 4 4m0-4-4 4"/></svg></button>
+</div><p class="sk-guide"><span class="sk-guide-desktop">Kéo trang trái sang phải để xem ngày cũ, kéo trang phải sang trái để đến ngày mới hơn. Giữ Alt khi kéo trên vùng chữ đang soạn hoặc đang chọn.</span><span class="sk-guide-mobile">Kéo sang phải để xem ngày cũ, kéo sang trái để đến ngày mới hơn. Khi đang viết, kéo ở mép giấy.</span></p>
 <div class="tools bk-faces" aria-label="Lật mặt giấy trong bài"><button type="button" class="secondary" id="face-prev">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next">Mặt sau</button></div>
 <p id="book-feedback" class="status" role="status"></p>
 <div class="sk-extra"><fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
@@ -2462,6 +2481,7 @@ function route(focus=false){
   }else{
     cancelBookTurn(true);
     clearBookTextures();
+    closeBookAudio();
   }
   if(current==='lich-su'){
     renderHistory();
@@ -2509,18 +2529,70 @@ byId('suggestion').onchange=event=>{
  */
 let sheetDrag=null,deskFrame=0,deskScene=null,bookTarget=null,bookSequence=0,skipEdgeClick=false;
 const deskLayer=byId('bk-turn');
-const deskWide=()=>window.matchMedia?.('(min-width:921px)').matches;
 const quietPaper=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const canAnimatePaper=()=>!!window.requestAnimationFrame&&!quietPaper()&&!(navigator.deviceMemory>0&&navigator.deviceMemory<=2);
 const bound=v=>Math.min(1,Math.max(0,v));
 const curlStrips=18;
-const peakCurl=.60;
 const bookTextures=new Map();
 const bookTextureBudget=28*1024*1024;
 const bookGraphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-let bookFontsReady=!document.fonts,bookWarmJob=null;
+let bookFontsReady=!document.fonts,bookWarmJob=null,bookTextureCanvas=null;
+
+const PaperAudio=window.AudioContext||window.webkitAudioContext;
+const bookSoundKey='umh-book-sound-v1';
+const bookSound=byId('book-sound');
+let bookSoundOn=false,bookAudio=null,paperNoise=null,lastPaperSound=-Infinity;
+try{bookSoundOn=localStorage.getItem(bookSoundKey)==='on';}catch{/* The preference can still be changed for this visit. */}
+bookSound.hidden=!PaperAudio;
+bookSound.setAttribute('aria-pressed',String(bookSoundOn));
+function closeBookAudio(){
+  if(bookAudio)bookAudio.close().catch(()=>{});
+  bookAudio=null;paperNoise=null;
+}
+function unlockBookAudio(){
+  if(!PaperAudio||!bookSoundOn||!canAnimatePaper())return null;
+  if(!bookAudio&&navigator.userActivation&&!navigator.userActivation.isActive)return null;
+  try{
+    bookAudio??=new PaperAudio();
+    if(bookAudio.state==='suspended'&&(!navigator.userActivation||navigator.userActivation.isActive))bookAudio.resume().catch(()=>{});
+    return bookAudio;
+  }catch{return null;}
+}
+function playBookSound(){
+  if(!deskScene||performance.now()-lastPaperSound<130)return;
+  const audio=unlockBookAudio();
+  if(!audio||audio.state!=='running')return;
+  try{
+    if(!paperNoise){
+      const count=Math.round(audio.sampleRate*.17);
+      paperNoise=audio.createBuffer(1,count,audio.sampleRate);
+      const samples=paperNoise.getChannelData(0);
+      let smooth=0;
+      for(let i=0;i<count;i++){
+        const phase=i/count,noise=Math.random()*2-1;
+        smooth=.82*smooth+.18*noise;
+        samples[i]=(noise-smooth)*Math.min(1,phase*8)*Math.pow(1-phase,1.65);
+      }
+    }
+    const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();
+    source.buffer=paperNoise;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.65;volume.gain.value=.24;
+    source.connect(filter).connect(volume).connect(audio.destination);
+    source.onended=()=>{source.disconnect();filter.disconnect();volume.disconnect();};
+    source.start();lastPaperSound=performance.now();
+  }catch{/* Audio is optional. */}
+}
+bookSound.onclick=()=>{
+  bookSoundOn=!bookSoundOn;
+  bookSound.setAttribute('aria-pressed',String(bookSoundOn));
+  try{localStorage.setItem(bookSoundKey,bookSoundOn?'on':'off');}catch{/* Keep the setting for this visit. */}
+  if(bookSoundOn)unlockBookAudio();
+  else closeBookAudio();
+};
+window.addEventListener('pagehide',closeBookAudio);
 
 function clearBookTextures(){
   bookTextures.clear();
+  bookTextureCanvas=null;
   if(bookWarmJob!==null){
     if(window.cancelIdleCallback)window.cancelIdleCallback(bookWarmJob);
     else window.clearTimeout(bookWarmJob);
@@ -2615,10 +2687,10 @@ function paintBookMood(ctx,stamp,origin){
 function renderSpreadTexture(spread,geometry,ratio){
   const {widths,height}=geometry;
   const width=widths[0]+widths[1];
-  const canvas=document.createElement('canvas');
+  const canvas=bookTextureCanvas??=document.createElement('canvas');
   canvas.width=Math.ceil(width*ratio);canvas.height=Math.ceil(height*ratio);
   const ctx=canvas.getContext('2d');
-  if(!ctx)return null;
+  if(!ctx){canvas.width=canvas.height=0;return null;}
   const bank=element('div','');
   bank.className='sk-texture-bank';bank.inert=true;bank.setAttribute('aria-hidden','true');
   cover.append(bank);
@@ -2698,7 +2770,7 @@ function storedBookTexture(day,geometry,ratio,entry=null){
 }
 function bookTextureRatio(){return Math.min(2,window.devicePixelRatio||1);}
 function warmBookTextures(){
-  if(bookWarmJob!==null||!bookFontsReady||quietPaper()||!isBookRoute()||bookTarget||sheetDrag)return;
+  if(bookWarmJob!==null||!bookFontsReady||!canAnimatePaper()||!isBookRoute()||bookTarget||sheetDrag)return;
   const day=writeDay.value;
   const warm=()=>{
     bookWarmJob=null;
@@ -2739,12 +2811,13 @@ function clearSheet(){
   deskLayer.classList.remove('sk-texture-pending');
   deskLayer.style.removeProperty('--sk-front-ink');
   deskLayer.style.removeProperty('--sk-back-ink');
+  deskLayer.style.removeProperty('--turn-eye');
   cover.style.setProperty('--shade','0');
   cover.classList.remove('bk-grabbing');
 }
 function prepareSheet(direction,{source=null,targetDay=null,ratio=bookTextureRatio()}={}){
   clearSheet();
-  if(!bookFontsReady||quietPaper()||!window.requestAnimationFrame)return;
+  if(!bookFontsReady||!canAnimatePaper())return;
   const geometry=getBookGeometry();
   if(!geometry)return;
   let front,back;
@@ -2763,6 +2836,8 @@ function prepareSheet(direction,{source=null,targetDay=null,ratio=bookTextureRat
   under.className='sk-under-page';
   Object.assign(under.style,{left:(!geometry.single&&turningSide?geometry.widths[0]:0)+'px',width:width+'px',height:geometry.height+'px'});
   appendBookPage(under,back,underPage,'back');
+  const shadowMask=element('div',''),shadow=element('div','');
+  shadowMask.className='sk-shadow-mask';shadow.className='sk-turn-shadow';shadowMask.append(shadow);
   const curl=element('div','');
   curl.className='sk-curl '+(direction>0?'from-right':'from-left');
   curl.style[direction>0?'left':'right']=(geometry.single?0:geometry.widths[1-turningSide])+'px';
@@ -2793,42 +2868,69 @@ function prepareSheet(direction,{source=null,targetDay=null,ratio=bookTextureRat
   deskLayer.style.setProperty('--sk-front-ink',`url(${front.url})`);
   deskLayer.style.setProperty('--sk-back-ink',`url(${back.url})`);
   deskLayer.classList.add('sk-texture-pending');
-  deskLayer.append(under,curl);
-  const scene=deskScene={curl,strips};
+  deskLayer.append(under,shadowMask,curl);
+  const scene=deskScene={curl,strips,shadow,direction,width,single:geometry.single};
   Promise.all([front.ready,back.ready]).then(ready=>{
     if(deskScene===scene&&ready.every(Boolean))deskLayer.classList.remove('sk-texture-pending');
   });
 }
-function paintSheet(progress){
+function paintSheet(progress,lift=.5){
   if(!deskScene)return;
   // ThreeUI applyTurn: distribute the bend and calculate lighting at both edges.
-  const {curl,strips}=deskScene;
+  const {curl,strips,shadow,direction,width,single}=deskScene;
   const angle=Math.PI*bound(progress);
   const wave=Math.sin(angle);
-  const beta=peakCurl*wave;
+  const beta=(.52+.26*Math.abs(lift-.5))*wave;
   const total=angle+beta;
   const increment=2*beta/strips.length;
   const degrees=180/Math.PI;
+  const shadowX=direction*width*Math.cos(angle)*(single ? .31 : .59);
+  const shadowY=(lift-.5)*34*wave;
+  const edgeAngle=total-curlStrips*increment;
   curl.style.setProperty('--tt',(total*degrees).toFixed(2)+'deg');
   curl.style.setProperty('--td',(increment*degrees).toFixed(3)+'deg');
+  curl.style.setProperty('--edge-glint',(wave*Math.pow(Math.abs(Math.sin(edgeAngle)),4)).toFixed(3));
+  deskLayer.style.setProperty('--turn-eye',(46+(lift-.5)*17*wave).toFixed(2)+'%');
+  shadow.style.transform=`translate3d(${shadowX.toFixed(2)}px,${shadowY.toFixed(2)}px,0) scaleX(${(.58+wave*.36).toFixed(3)})`;
+  shadow.style.opacity=(wave*(.29+.18*Math.abs(lift-.5))).toFixed(3);
   cover.style.setProperty('--shade',wave.toFixed(3));
   strips.forEach((strip,index)=>{
     const near=Math.abs(Math.cos(total-index*increment));
     const far=Math.abs(Math.cos(total-(index+1)*increment));
-    strip.style.setProperty('--lit',near.toFixed(3));
-    strip.style.setProperty('--a1',((1-near)*.62).toFixed(3));
-    strip.style.setProperty('--a2',((1-far)*.62).toFixed(3));
+    strip.style.setProperty('--lit',(near*(.86+.14*(1-lift))).toFixed(3));
+    strip.style.setProperty('--a1',((1-near)*.54).toFixed(3));
+    strip.style.setProperty('--a2',((1-far)*.54).toFixed(3));
   });
 }
-function finishSheet(start,target,done,duration=160+320*Math.abs(target-start)){
-  if(!deskScene){clearSheet();done?.();return}
+function finishSheet(start,target,done,duration=330,release=null){
+  if(!deskScene||!canAnimatePaper()){clearSheet();done?.();return;}
+  if(deskFrame)cancelAnimationFrame(deskFrame);
+  const remaining=Math.abs(target-start);
+  if(remaining<.002){clearSheet();done?.();return;}
+  const velocity=release?.velocity||0;
+  const lift=release?.lift??.5;
+  let settle=t=>start+(target-start)*t*t*(3-2*t);
+  if(release&&target===1){
+    duration=Math.max(120,Math.min(410,140+remaining/(.0025+Math.max(0,velocity)*.75)));
+    const slope=Math.min(2.8,Math.max(0,velocity)*duration/remaining);
+    // A cubic curve preserves the release speed and reaches the next page at rest.
+    settle=t=>start+remaining*(t*t*(3-2*t)+slope*t*(1-t)*(1-t));
+  }else if(target===0){
+    duration=300+Math.min(80,start*165);
+    const springSpeed=(velocity*1000+13*start)/18;
+    settle=t=>{
+      const seconds=t*duration/1000;
+      const motion=Math.exp(-13*seconds)*(start*Math.cos(18*seconds)+springSpeed*Math.sin(18*seconds));
+      return motion>=0?motion:-motion*.36;
+    };
+  }
+  paintSheet(start,lift);
   const began=performance.now();
   const tick=now=>{
     const t=bound((now-began)/duration);
-    const eased=start===0?t*t*(3-2*t):1-Math.pow(1-t,3);
-    paintSheet(start+(target-start)*eased);
+    paintSheet(t<1?settle(t):target,.5+(lift-.5)*(1-t));
     if(t<1)deskFrame=requestAnimationFrame(tick);
-    else{clearSheet();done?.()}
+    else{clearSheet();done?.();}
   };
   deskFrame=requestAnimationFrame(tick);
 }
@@ -2837,7 +2939,24 @@ function stopSheet(){
   if(active&&cover.hasPointerCapture?.(active.id))cover.releasePointerCapture(active.id);
   clearSheet();
 }
-function attachMouseBook(){
+function captureBookPointer(id){
+  if(!cover.hasPointerCapture(id)){
+    try{cover.setPointerCapture(id);}catch{/* The browser may have already canceled this pointer. */}
+  }
+}
+function measureBookDrag(d,event){
+  const elapsed=event.timeStamp-d.time;
+  if(elapsed>0&&event.clientX!==d.last){
+    const sample=Math.max(-4,Math.min(4,(d.last-event.clientX)*d.dir/elapsed));
+    d.speed=elapsed>90?sample:.64*sample+.36*d.speed;
+    d.last=event.clientX;d.time=event.timeStamp;
+  }
+  const distance=(d.x-event.clientX)*d.dir;
+  d.p=Math.acos(1-2*bound(distance/d.travel))/Math.PI;
+  d.lift=bound(d.grabY+(event.clientY-d.y)*.28/d.height);
+  return distance;
+}
+function attachBookGestures(){
   for(const dir of [-1,1]){
     const edge=document.createElement('button');
     edge.type='button';edge.className='bk-edge '+(dir<0?'bk-back':'bk-forward');
@@ -2848,36 +2967,49 @@ function attachMouseBook(){
     cover.append(edge);
   }
   cover.addEventListener('pointerdown',e=>{
-    if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag||bookTarget)return;
+    if(!e.isPrimary){if(e.pointerType==='touch'&&sheetDrag)stopSheet();return;}
+    if(e.button!==0||sheetDrag||bookTarget)return;
     const edge=e.target.closest('.bk-edge');
     if(!edge&&e.target.closest('button,a,details,input,select,summary,[contenteditable]'))return;
     const input=e.target.closest('textarea');
-    if(input?.value&&!e.altKey&&(!input.readOnly||document.activeElement===input))return;
+    const mouse=e.pointerType==='mouse';
+    if(input&&!e.altKey){
+      const selecting=document.activeElement===input&&input.selectionStart!==input.selectionEnd;
+      if((mouse&&input.value&&(!input.readOnly||document.activeElement===input))||(!mouse&&(!input.readOnly||selecting)))return;
+    }
     const rect=deskLayer.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const single=narrowBook();
     const fromLeft=edge?edge.id==='bk-back':e.clientX<rect.left+rect.width/2;
-    const dir=fromLeft?-1:1;
-    if(byId(dir<0?'bk-prev':'bk-next').disabled)return;
+    const dir=single&&!edge?0:fromLeft?-1:1;
     const old=writeDay.value;
-    if(!old)return;
-    if(!input||e.altKey)e.preventDefault();
+    if(!old||(dir&&!validBookDay(plusDays(old,dir))))return;
+    const grabbed=mouse&&(!input||e.altKey);
+    if(grabbed)e.preventDefault();
     stopSheet();
-    sheetDrag={id:e.pointerId,dir,x:e.clientX,y:e.clientY,edge:!!edge,origin:old,day:plusDays(old,dir),width:rect.width,p:0,last:e.clientX,time:e.timeStamp,speed:0,moved:false};
-    if(!input||e.altKey)cover.setPointerCapture(e.pointerId);
+    skipEdgeClick=false;
+    const grabY=bound((e.clientY-rect.top)/rect.height);
+    sheetDrag={id:e.pointerId,dir,x:e.clientX,y:e.clientY,edge:!!edge,grabbed,origin:old,day:null,
+      travel:rect.width*(single ? .83 : .94),height:rect.height,p:0,last:e.clientX,time:e.timeStamp,speed:0,grabY,lift:grabY,moved:false};
+    if(grabbed)captureBookPointer(e.pointerId);
   });
   cover.addEventListener('pointermove',e=>{
     const d=sheetDrag;if(!d||d.id!==e.pointerId)return;
-    const dist=(d.x-e.clientX)*d.dir;
-    if(!d.moved&&(Math.abs(dist)<5||Math.abs(dist)<Math.abs(e.clientY-d.y)))return;
     if(!d.moved){
+      const dx=e.clientX-d.x,dy=Math.abs(e.clientY-d.y);
+      if(dy>=8&&dy>Math.abs(dx)*1.2){stopSheet();return;}
+      if(Math.abs(dx)<8||Math.abs(dx)<dy*1.25)return;
+      if(!d.dir)d.dir=dx>0?-1:1;
+      if(-dx*d.dir<=0)return;
+      d.day=plusDays(d.origin,d.dir);
+      if(!validBookDay(d.day)){stopSheet();return;}
       d.moved=true;
-      if(!cover.hasPointerCapture(e.pointerId))cover.setPointerCapture(e.pointerId);
+      captureBookPointer(e.pointerId);
+      measureBookDrag(d,e);
       prepareSheet(d.dir,{targetDay:d.day});
       cover.classList.add('bk-grabbing');
-    }
-    d.speed=(d.last-e.clientX)*d.dir/Math.max(1,e.timeStamp-d.time);
-    d.last=e.clientX;d.time=e.timeStamp;
-    d.p=Math.acos(1-2*bound(dist/(d.width*.94)))/Math.PI;
-    if(deskScene&&!deskFrame)deskFrame=requestAnimationFrame(()=>{deskFrame=0;if(sheetDrag===d)paintSheet(d.p)});
+    }else measureBookDrag(d,e);
+    if(deskScene&&!deskFrame)deskFrame=requestAnimationFrame(()=>{deskFrame=0;if(sheetDrag===d)paintSheet(d.p,d.lift);});
   });
   cover.addEventListener('pointerleave',e=>{
     if(sheetDrag?.id===e.pointerId&&!cover.hasPointerCapture(e.pointerId))stopSheet();
@@ -2889,21 +3021,27 @@ function attachMouseBook(){
     cover.classList.remove('bk-grabbing');
     if(writeDay.value!==d.origin){clearSheet();return}
     if(!d.moved){
-      if(d.edge){
+      if(d.edge&&d.grabbed){
         skipEdgeClick=true;
         setTimeout(()=>{skipEdgeClick=false;},0);
-        changeBookDay(d.day);
+        stepBook(d.dir);
       }
       return;
     }
-    if(deskFrame)cancelAnimationFrame(deskFrame);
-    const commit=d.p>.33||(d.p>.18&&e.timeStamp-d.time<100&&d.speed>.48);
+    const distance=measureBookDrag(d,e);
+    const speed=e.timeStamp-d.time<95?d.speed:0;
+    const velocity=Math.max(-.007,Math.min(.007,2*speed/(Math.PI*d.travel*Math.max(.22,Math.sin(Math.PI*d.p)))));
+    const release={velocity,lift:d.lift};
+    const commit=distance>=d.travel*.08&&distance+speed*90>=d.travel*.25;
     skipEdgeClick=true;
     setTimeout(()=>{skipEdgeClick=false;},0);
-    if(commit)changeBookDay(d.day,{dragProgress:d.p});
-    else finishSheet(d.p,0);
+    if(commit)changeBookDay(d.day,{dragProgress:d.p,release});
+    else finishSheet(d.p,0,undefined,undefined,release);
   });
-  for(const name of ['pointercancel','lostpointercapture'])cover.addEventListener(name,e=>{if(sheetDrag?.id===e.pointerId)stopSheet()});
+  cover.addEventListener('pointercancel',e=>{if(sheetDrag?.id===e.pointerId)stopSheet();});
+  cover.addEventListener('lostpointercapture',e=>{
+    if(e.target===cover&&sheetDrag?.id===e.pointerId)stopSheet();
+  });
   window.addEventListener('blur',()=>cancelBookTurn(true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sheetDrag||bookTarget))cancelBookTurn(true);});
 }
@@ -2925,7 +3063,6 @@ function openBookDay(day){
 function setBookTurning(turning){
   cover.toggleAttribute('inert',turning);
   cover.setAttribute('aria-busy',String(turning));
-  byId('written-date').setAttribute('aria-live',turning?'off':'polite');
   updateBookDateButtons(bookTarget||writeDay.value);
   for(const control of [byId('bk-saved'),form.querySelector('.sk-extra'),form.querySelector('.bk-faces'),form.querySelector('.sk-tools')]){
     control.toggleAttribute('inert',turning);
@@ -2952,30 +3089,33 @@ function daysToTurn(from,to){
   const direction=Math.sign(distance);
   const steps=count<=10?Array.from({length:count},(_,i)=>i+1)
     :[...new Set([1,2,3,...Array.from({length:8},(_,i)=>Math.round(4+(count-7)*i/7)),count-2,count-1,count])];
+  const fastest=count<=10?138:78;
   return steps.map((step,index)=>({
     day:plusDays(from,step*direction),
-    duration:count===1?330:count<=10?(index===0||step===count?240:170):index<2||index>=steps.length-2?245:75
+    duration:count===1?340:Math.round(fastest+(260-fastest)*Math.pow(Math.abs(2*index/(steps.length-1)-1),1.7))
   }));
 }
 function playBookTurn(direction,duration,done,options){
   prepareSheet(direction,options);
+  playBookSound();
   finishSheet(0,1,done,duration);
 }
-function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null}={}){
+function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null,release=null}={}){
   const old=writeDay.dataset.day;
   if(!validBookDay(day)){displayBookDay(old||localDay());return;}
   if(old&&old!==day&&!readingEntry&&(hasBookDraft()||editing||form.elements.mood.value)){
     writeDay.value=old;
     if(!updateHash&&isBookRoute())setBookHash(old,true);
     if(dragProgress===null)cancelBookTurn();
-    else finishSheet(dragProgress,0);
+    else finishSheet(dragProgress,0,undefined,undefined,release);
     byId('book-feedback').textContent='Hãy lưu phần đang viết trước khi chuyển ngày.';
     return;
   }
   if(old!==day)byId('book-feedback').textContent='';
   if(dragProgress===null)cancelBookTurn();
   if(updateHash&&isBookRoute())setBookHash(day);
-  if(!animate||!old||old===day||quietPaper()||!window.requestAnimationFrame){
+  if(!animate||!old||old===day||!canAnimatePaper()){
+    clearSheet();
     selected=day;
     displayBookDay(day);
     return;
@@ -3000,8 +3140,10 @@ function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null}={}){
     const next=steps[index+1];
     playBookTurn(direction,next.duration,()=>completeStep(index+1),{targetDay:next.day,ratio:next.duration<200?1:bookTextureRatio()});
   }
-  if(dragProgress!==null)finishSheet(dragProgress,1,()=>completeStep(0));
-  else playBookTurn(direction,steps[0].duration,()=>completeStep(0),{targetDay:steps[0].day});
+  if(dragProgress!==null){
+    playBookSound();
+    finishSheet(dragProgress,1,()=>completeStep(0),undefined,release);
+  }else playBookTurn(direction,steps[0].duration,()=>completeStep(0),{targetDay:steps[0].day});
 }
 function stepBook(n){
   const day=plusDays(bookTarget||writeDay.value||localDay(),n);
@@ -3015,22 +3157,8 @@ byId('bk-topics').onclick=e=>{
   const prefix=button.textContent+': ';
   appendToPage(prefix);
 };
-let bookStart=null;
 const cover=byId('bk-cover');
-attachMouseBook();
-cover.addEventListener('touchstart',event=>{
-  bookStart=null;
-  if(event.touches.length!==1||[note,otherPage].includes(document.activeElement)||event.target.closest('textarea,input,button,select,label,details,a'))return;
-  const touch=event.touches[0];
-  bookStart=[touch.clientX,touch.clientY];
-},{passive:true});
-cover.addEventListener('touchcancel',()=>{bookStart=null;});
-cover.addEventListener('touchend',event=>{
-  if(!bookStart)return;
-  const [x,y]=bookStart;bookStart=null;
-  const t=event.changedTouches[0],dx=t.clientX-x;
-  if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?-1:1);
-},{passive:true});
+attachBookGestures();
 document.addEventListener('keydown',event=>{
   if(!isBookRoute()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
   if(event.target.closest?.('textarea,input,select,[contenteditable]'))return;
@@ -3047,7 +3175,12 @@ function showWrittenDate(){
   const day=writeDay.value;
   if(day!==writeDay.dataset.day&&!hasBookDraft()&&!editing)writingMore=false;
   writeDay.max=localDay();
-  byId('written-date').textContent=day?dayFormat.format(toDate(day)):'Chọn ngày';
+  const formatted=day?dayFormat.format(toDate(day)):'Chọn ngày';
+  byId('written-date').textContent=formatted;
+  if(day&&!bookTarget){
+    const announcement=byId('book-day-announcement'),message='Đang xem '+formatted;
+    if(announcement.textContent!==message)announcement.textContent=message;
+  }
   updateBookDateButtons(bookTarget||day);
   const allEntries=day?records():[];
   const entries=allEntries.filter(r=>r.day===day);
