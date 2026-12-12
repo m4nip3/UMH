@@ -262,6 +262,11 @@ header .account{font-size:.85rem;padding:7px 10px}
 .account-intro{background:linear-gradient(130deg,#dff0e8,#e6ecf9);border-radius:22px;padding:clamp(20px,3vw,34px);overflow-wrap:anywhere}
 .account-intro h3{font-size:1.5rem;line-height:1.25}
 .account-avatar{width:64px;height:64px;display:grid;place-items:center;background:#205746;color:white;font-size:1.55rem;border-radius:50%}
+#member-id{color:var(--muted);font-size:.92rem}
+.settings-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0}
+.settings-details div,.settings-preview{min-width:0;padding:12px 14px;background:#f1f6f3;border-radius:12px}
+.settings-details dt{color:var(--muted);font-size:.88rem}
+.settings-details dd{margin:4px 0 0;overflow-wrap:anywhere;font-weight:600}
 #member-nav{gap:7px;padding-block:8px}
 #member-nav button{width:100%;justify-content:start;border-radius:12px}
 #tai-khoan [aria-pressed=true]{color:white;background:var(--deep)}
@@ -775,7 +780,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 <address><div><b>Email tham vấn</b><a href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></div><div><b>Địa điểm</b>Tầng 4, giảng đường B2, Trường Đại học Ngoại ngữ – ĐHQGHN</div><div><b>Facebook</b><a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer">Nhắn tin cho UPC</a></div></address></section>
 </section>
 <section id="tai-khoan" class="stack" hidden>
-<h2>Tài khoản cá nhân</h2>
+<h2 id="account-heading">Tài khoản cá nhân</h2>
 <p id="account-status" role="status" aria-live="polite"></p>
 <details id="legacy-account" open><summary>Tài khoản cũ hoặc tài khoản chỉ lưu trên máy</summary>
 <div id="auth-area" class="account-layout">
@@ -820,7 +825,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
     <label class="field">Email<input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="field">Mật khẩu<input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
     <label class="field" id="cloud-confirm-row" hidden>Nhập lại mật khẩu<input id="cloud-confirm" type="password" autocomplete="new-password"></label>
-    <p id="cloud-email-help" class="muted" hidden>Bản thử gửi thư xác nhận đến email thuộc tổ chức UMH Lab. Nếu email đã xác nhận, chọn Đăng nhập.</p>
+    <p id="cloud-email-help" class="muted" hidden>Sau khi tạo tài khoản, mở thư xác nhận rồi quay lại đăng nhập UMH.</p>
     <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.</label>
     <button class="cta" id="cloud-submit">Đăng nhập UMH</button>
     <a href="#nhat-ky">Dùng thử với tư cách khách</a>
@@ -833,7 +838,8 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
     <div class="account-avatar" aria-hidden="true" id="monogram"></div>
     <h3 id="member-title"></h3><p id="member-id"></p>
     <nav id="member-nav" class="stack" aria-label="Cài đặt tài khoản">
-      <button class="secondary" data-view="profile">Thông tin cá nhân</button>
+      <button class="secondary" data-view="profile">Hồ sơ</button>
+      <button class="secondary" data-view="preferences">Ngôn ngữ ngày tháng</button>
       <button class="secondary" data-view="reminders">Thông báo</button>
       <button class="secondary" data-view="privacy">Quyền riêng tư</button>
       <button class="secondary" data-view="security">Đổi mật khẩu</button>
@@ -844,12 +850,28 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
   </div>
   <div class="panel stack">
     <form class="stack" id="profile" data-account>
-      <h3>Thông tin cá nhân</h3>
+      <h3>Thông tin tài khoản</h3>
+      <dl class="settings-details">
+        <div><dt id="profile-login-label">Tên đăng nhập</dt><dd id="profile-login"></dd></div>
+        <div><dt>Loại tài khoản</dt><dd id="profile-type"></dd></div>
+      </dl>
       <label class="field">Tên hiển thị<input id="display-name" required maxlength="60" autocomplete="nickname"></label>
-      <label class="field">Email (tùy chọn)<input id="profile-email" type="email" autocomplete="email" maxlength="180"></label>
+      <label class="field">Email liên hệ (tùy chọn)<input id="profile-email" type="email" autocomplete="email" maxlength="180"></label>
       <label class="field">Khoa hoặc ngành học (tùy chọn)<input id="faculty" maxlength="120"></label>
-      <p class="muted">Email chỉ lưu trong hồ sơ. Dùng tên đăng nhập để mở tài khoản.</p>
+      <p class="muted">Hồ sơ này được lưu trên thiết bị. Email liên hệ chỉ dùng trong hồ sơ.</p>
       <button class="cta">Lưu thông tin</button>
+    </form>
+    <form class="stack" id="preferences" data-account hidden>
+      <h3>Ngôn ngữ ngày tháng</h3>
+      <label class="field">Định dạng ngày và giờ
+        <select id="dates-locale">
+          <option value="vi-VN">Tiếng Việt</option>
+          <option value="en-US" lang="en">English (US)</option>
+        </select>
+      </label>
+      <p class="settings-preview"><span class="muted">Xem trước</span><br><strong id="dates-preview"></strong></p>
+      <p class="muted">Áp dụng cho ngày giờ trong nhật ký, lịch sử và bản xem trước UPC trên thiết bị này. Các mục trên website hiển thị bằng tiếng Việt.</p>
+      <button class="cta">Lưu tùy chọn</button>
     </form>
     <form class="stack" id="reminders" data-account hidden>
       <h3>Nhắc nhở hằng ngày</h3>
@@ -1237,9 +1259,22 @@ function plusDays(day,count){
   date.setDate(date.getDate()+count);
   return localDay(date);
 }
-const dateFormat=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short'});
-const clock=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit'});
-const dayFormat=new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dateLocales={
+  'vi-VN':['T2','T3','T4','T5','T6','T7','CN'],
+  'en-US':['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+};
+let dateFormat,clock,dayFormat,monthFormat,shortDayFormat,upcDateLabel,calendarLabels;
+function formatDates(locale){
+  const language=Object.hasOwn(dateLocales,locale)?locale:'vi-VN';
+  dateFormat=new Intl.DateTimeFormat(language,{dateStyle:'short',timeStyle:'short'});
+  clock=new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit'});
+  dayFormat=new Intl.DateTimeFormat(language,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  monthFormat=new Intl.DateTimeFormat(language,{month:'long',year:'numeric'});
+  shortDayFormat=new Intl.DateTimeFormat(language,{day:'numeric',month:'numeric'});
+  upcDateLabel=new Intl.DateTimeFormat(language,{day:'2-digit',month:'2-digit',year:'numeric'});
+  calendarLabels=dateLocales[language];
+}
+formatDates('vi-VN');
 const prefix='umh-personal-v1:';
 let selected=localDay();
 let editing=null;
@@ -1330,14 +1365,14 @@ function calendarView(days){
   const first=toDate(selected);
   first.setDate(1);
   const today=localDay();
-  byId('month-label').textContent='Tháng '+(first.getMonth()+1)+' / '+first.getFullYear();
+  byId('month-label').textContent=monthFormat.format(first);
   byId('next-month').disabled=selected.slice(0,7)>=today.slice(0,7);
   byId('prev-month').disabled=selected.slice(0,7)==='0001-01';
   readDay.max=today;
   readDay.value=selected;
   const calendar=byId('calendar');
   calendar.replaceChildren();
-  for(const label of ['T2','T3','T4','T5','T6','T7','CN'])calendar.append(element('span',label));
+  for(const label of calendarLabels)calendar.append(element('span',label));
   const offset=(first.getDay()+6)%7;
   for(let i=0;i<offset;i++)calendar.append(element('span',''));
   const month=first.getMonth();
@@ -1366,7 +1401,7 @@ function showWeek(days){
   for(let i=0;i<7;i++){
     const day=plusDays(monday,i);
     const date=toDate(day);
-    const label=date.getDate()+'/'+(date.getMonth()+1);
+    const label=shortDayFormat.format(date);
     const x=72+i*76;
     const latest=days.get(day)?.[0];
     chart+='<text x="'+x+'" y="222" text-anchor="middle" font-weight="'+(day===selected?750:400)+'">'+label+'</text>';
@@ -1662,7 +1697,6 @@ byId('restart').onclick=resetPractice;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseCare();});
 window.addEventListener('pagehide',pauseCare);
 
-const upcDateLabel=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
 const upcDays=new Map();
 const chosenNotes=new Set();
 const chosenDates=new Set();
@@ -2361,11 +2395,16 @@ function switchView(id){
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>switchView(button.dataset.view));
 function updateIdentity(){
   const data=member?.data;
+  const unified=!!member?.unified;
+  byId('account-heading').textContent=data?'Cài đặt tài khoản':'Tài khoản cá nhân';
   accountButton.textContent=data?(data.mask?'Tài khoản':data.name):'Đăng nhập';
-  accountButton.setAttribute('aria-label',data&&!data.mask?'Tài khoản của '+data.name:accountButton.textContent);
+  accountButton.setAttribute('aria-label',data?(data.mask?'Cài đặt tài khoản':'Cài đặt tài khoản của '+data.name):accountButton.textContent);
   byId('member-title').textContent=data?.name||'';
   byId('monogram').textContent=data?Array.from(data.name)[0].toUpperCase():'';
-  byId('member-id').textContent=data?'@'+data.user:'';
+  byId('member-id').textContent=data?(unified?'Tài khoản email UMH':'Tài khoản trên máy'):'';
+  byId('profile-login-label').textContent=unified?'Email đăng nhập':'Tên đăng nhập';
+  byId('profile-login').textContent=(unified?member.loginEmail:data?.user)||'';
+  byId('profile-type').textContent=byId('member-id').textContent;
   byId('journal-mode').textContent=data?'Nhật ký tài khoản được mã hóa và lưu trên thiết bị này.':'Chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.';
   byId('reset').hidden=!!data;
   for(const view of ['security','recovery-panel']){
@@ -2393,8 +2432,11 @@ function resetPrivateViews(){
 function beginSession(session){
   member=session;
   authForm.reset();
-  resetPrivateViews();
   const d=session.data;
+  byId('dates-locale').value=Object.hasOwn(dateLocales,d.datesLocale)?d.datesLocale:'vi-VN';
+  formatDates(byId('dates-locale').value);
+  showDatePreview();
+  resetPrivateViews();
   byId('display-name').value=d.name;
   byId('profile-email').value=d.email;
   byId('faculty').value=d.faculty;
@@ -2420,6 +2462,7 @@ function endSession(message,navigate=true){
   byId('import-legacy-form').reset();
   byId('import-legacy').open=false;
   clearRecovery();
+  formatDates('vi-VN');
   resetPrivateViews();
   setAuthMode(false);
   if(navigate)location.hash='tai-khoan';
@@ -2487,6 +2530,23 @@ accountSubmit('profile',async()=>{
   await saveMember({name,email:byId('profile-email').value.trim(),faculty:byId('faculty').value.trim()});
   updateIdentity();
   accountMessage('Đã lưu hồ sơ.');
+});
+function showDatePreview(){
+  const locale=byId('dates-locale').value;
+  const sample=new Date();
+  const preview=byId('dates-preview');
+  preview.lang=locale;
+  preview.textContent=new Intl.DateTimeFormat(locale,{dateStyle:'full',timeStyle:'short'}).format(sample);
+}
+byId('dates-locale').onchange=showDatePreview;
+accountSubmit('preferences',async()=>{
+  const datesLocale=byId('dates-locale').value;
+  if(!Object.hasOwn(dateLocales,datesLocale))throw Error('Hãy chọn định dạng ngày và giờ.');
+  await saveMember({datesLocale});
+  formatDates(datesLocale);
+  showWrittenDate();
+  renderHistory();
+  accountMessage('Đã lưu định dạng ngày và giờ.');
 });
 accountSubmit('privacy',async()=>{
   await saveMember({mask:byId('mask-name').checked,allowPreview:byId('allow-preview').checked,idle:Number(byId('idle-minutes').value)});
@@ -2699,7 +2759,7 @@ window.UMHLocalVault=Object.freeze({
     if(!isCurrent()||member!==previous||localStorage.getItem(id)!==raw)throw Error('Account changed');
     if(!raw)localStorage.setItem(id,session.raw);
     try{localStorage.setItem(locator,id);}catch{/* Online login is still available. */}
-    beginSession({...session,unified:true});
+    beginSession({...session,unified:true,loginEmail:email});
   },
   async openOffline(email,password,isCurrent){
     if(!canOpenUnified())throw Error('Canceled');
@@ -2708,7 +2768,7 @@ window.UMHLocalVault=Object.freeze({
     const raw=localStorage.getItem(id);
     const session=await unlock(id,raw,password);
     if(!isCurrent()||member!==previous||localStorage.getItem(id)!==raw)return;
-    beginSession({...session,unified:true});
+    beginSession({...session,unified:true,loginEmail:email});
     accountMessage('Đã mở bản lưu trên máy. Đăng nhập lại khi có mạng để đồng bộ.');
   },
   async persist(expected,changes,isCurrent){
