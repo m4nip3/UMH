@@ -104,6 +104,30 @@
   byId('cloud-login').onclick = () => { if (!busy) setMode(false); };
   byId('cloud-register').onclick = () => { if (!busy) setMode(true); };
 
+  function authFeedback(error) {
+    if (navigator.onLine === false) return 'Bạn đang ngoại tuyến. Bạn vẫn có thể dùng chế độ khách hoặc tài khoản trên máy.';
+    switch (error?.code) {
+      case 'email_address_not_authorized':
+        return 'Email này chưa được máy chủ gửi thư cho phép. Để thử UMH, hãy dùng email thuộc tổ chức UMH Lab.';
+      case 'over_email_send_rate_limit':
+      case 'over_request_rate_limit':
+        return 'Supabase đang giới hạn số lần gửi hoặc thử đăng nhập. Hãy đợi rồi thử lại.';
+      case 'email_not_confirmed':
+        return 'Hãy mở thư xác nhận UMH rồi quay lại đăng nhập.';
+      case 'invalid_credentials':
+        return 'Email hoặc mật khẩu UMH chưa đúng. Nếu chưa có tài khoản, chọn Đăng ký.';
+      case 'signup_disabled':
+        return 'Đăng ký đang bị tắt trong dự án Supabase.';
+      case 'email_address_invalid':
+        return 'Địa chỉ email chưa hợp lệ. Hãy kiểm tra và nhập lại.';
+      case 'otp_expired':
+        return 'Liên kết xác nhận đã hết hạn hoặc đã dùng. Nếu đã xác nhận email, chọn Đăng nhập.';
+      case 'umh_missing_verifier':
+        return 'UMH không mở được phiên từ liên kết này. Nếu bạn đã xác nhận email, hãy đăng nhập bằng email và mật khẩu vừa đặt.';
+      default:
+        return 'Chưa thể xác thực qua email. Kiểm tra kết nối, thông tin đăng nhập và xác nhận email trước khi thử lại.';
+    }
+  }
   async function run(action) {
     if (busy) return;
     busy = true;
@@ -111,11 +135,8 @@
     byId('cloud-logout').disabled = true;
     feedback('Đang xử lý…');
     try { await action(); }
-    catch {
-      feedback(navigator.onLine === false
-        ? 'Bạn đang ngoại tuyến. Bạn vẫn có thể dùng chế độ khách hoặc tài khoản trên máy.'
-        : 'Chưa thể xác thực qua email. Kiểm tra kết nối, thông tin đăng nhập và xác nhận email trước khi thử lại.');
-    } finally {
+    catch (error) { feedback(authFeedback(error)); }
+    finally {
       busy = false;
       byId('cloud-submit').disabled = false;
       byId('cloud-logout').disabled = false;
@@ -201,7 +222,8 @@
         return;
       }
       if (registering && !result.data.session) {
-        feedback('Hãy mở liên kết xác nhận trong email bằng trình duyệt đã đăng ký.');
+        setMode(false);
+        feedback('Nếu đây là tài khoản mới, hãy mở liên kết xác nhận trong email bằng trình duyệt đã đăng ký. Nếu email đã xác nhận, hãy đăng nhập bằng mật khẩu đã đặt.');
         return;
       }
       if (!result.data.session) throw new Error();
@@ -231,17 +253,21 @@
   });
   const url = new URL(location.href);
   const code = url.searchParams.get('code');
-  if (code || url.searchParams.has('error_code')) {
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  const callbackError = url.searchParams.get('error_code') || fragment.get('error_code');
+  if (code || callbackError) {
     url.hash = 'tai-khoan';
     for (const key of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(key);
     history.replaceState(history.state, '', url);
     window.dispatchEvent(new Event('hashchange'));
     void run(async () => {
       const revision = routeRevision;
-      if (!code || !storage.getItem(verifierKey)) throw new Error();
+      if (callbackError) throw { code: callbackError };
+      if (!code || !storage.getItem(verifierKey)) throw { code: 'umh_missing_verifier' };
       const { auth } = await getClient();
       const { data, error } = await auth.exchangeCodeForSession(code);
-      if (error || !data.session) throw new Error();
+      if (error) throw error;
+      if (!data.session) throw new Error();
       if (!onAccount() || routeRevision !== revision) { await signOut(); return; }
       // The PKCE callback has no password with which to unlock the encrypted vault.
       await auth.signOut({ scope: 'local' });
