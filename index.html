@@ -816,8 +816,8 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   #sk-desk{padding-bottom:10px}
 }
 
-/* Dòng kẻ cuộn cùng phần chữ trong lúc trình duyệt xử lý thao tác nhập. */
-#entry-form{--line-h:27px;--face-lines:24;--book-rule-color:#9b80534d}
+/* Dòng kẻ và lề giấy dùng chung kích thước với ảnh của tờ đang lật. */
+#entry-form{--line-h:27px;--face-lines:18;--book-rule-color:#92784c42;--book-margin-color:#b7685e48;--book-rule-inset:19px}
 #nhat-ky #bk-cover{aspect-ratio:auto;min-height:0}
 #entry-form .leaf{
   padding:25px clamp(18px,4vw,45px) 14px;
@@ -825,12 +825,14 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 }
 #entry-form .leaf-2{background-image:var(--grain),linear-gradient(90deg,#eae0cb,#fffaf0 9%,#fbf5e8)}
 #nhat-ky #entry-form .leaf textarea{
-  flex:none;height:calc(var(--face-lines) * var(--line-h));padding:0 3px;overflow:hidden;
+  flex:none;height:calc(var(--face-lines) * var(--line-h));padding:0 5px 0 calc(var(--book-rule-inset) + 9px);overflow:hidden;
   line-height:var(--line-h);
 }
 #nhat-ky #entry-form .leaf textarea,
 #nhat-ky #entry-form .leaf textarea:is(:focus,:not(:placeholder-shown)){
-  background:repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),var(--book-rule-color) calc(var(--line-h) - 1px) var(--line-h));
+  background:
+    linear-gradient(90deg,transparent var(--book-rule-inset),var(--book-margin-color) var(--book-rule-inset) calc(var(--book-rule-inset) + 1px),transparent calc(var(--book-rule-inset) + 1px)),
+    repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),var(--book-rule-color) calc(var(--line-h) - 1px) var(--line-h));
   background-attachment:local;
 }
 #entry-form .folio{opacity:1}
@@ -840,7 +842,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 .bk-faces{justify-content:center;margin:12px auto 20px}
 #book-feedback{text-align:center}
 @media(max-width:650px){
-  #entry-form{--line-h:24px;--face-lines:18}
+  #entry-form{--line-h:24px;--face-lines:14;--book-rule-inset:14px}
   #nhat-ky #bk-cover{grid-template-columns:minmax(0,1fr)}
   #bk-cover:not(.show-right) .leaf-2,#bk-cover.show-right .leaf-1{display:none}
   #entry-form .leaf{padding:20px 23px 12px}
@@ -849,14 +851,14 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 
 /* ThreeUI Sketchbook: lớp bóng dưới sổ và chuỗi sống giấy 3D.
    Các mặt dùng giấy CSS để nhường chỗ cho trình soạn nhật ký UMH. */
-#nhat-ky #sk-desk{padding-block:18px 28px;perspective:1750px;perspective-origin:50% 46%}
+#nhat-ky #sk-desk{padding-block:18px 38px;perspective:1750px;perspective-origin:50% 46%}
 #nhat-ky #bk-cover{
-  --page-paper:#fbf6eb;--page-ink:#473b30;--shade:0;
+  --page-paper:#fbf3e3;--page-ink:#403025;--shade:0;--book-stack-left:2px;--book-stack-right:2px;
   width:min(100%,var(--book-w,1050px));border-radius:20px;
   touch-action:pan-y pinch-zoom;
 }
 #bk-cover::before,#bk-cover::after{display:none}
-.sk-cast{position:absolute;pointer-events:none;z-index:-1}
+.sk-cast{position:absolute;pointer-events:none;z-index:-5}
 .sk-cast.ambient{
   inset:27% 5% -9%;
   background:radial-gradient(50% 50% at 50% 58%,#3a2c1a57 0%,#3a2c1a30 40%,#3a2c1a00 74%);
@@ -872,20 +874,51 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   background:radial-gradient(50% 52% at 50% 58%,#281c0a57 0%,#281c0a00 76%);
   filter:blur(4px);opacity:calc(1 - var(--shade,0) * .62);
 }
+.sk-binding{position:absolute;inset:0;pointer-events:none}
+.sk-board,.sk-stack,.sk-spine,.sk-ribbon{position:absolute;display:block}
+.sk-board{
+  inset:-6px -9px -12px;z-index:-3;border:1px solid #513526;border-radius:24px 24px 23px 23px;
+  background:repeating-linear-gradient(115deg,#fce8c314 0 1px,transparent 1px 4px),linear-gradient(90deg,#6b4533,#905c3f 19%,#764d37 48%,#5a3d2f 50%,#87593e 58%,#6c4735 98%);
+  box-shadow:inset 0 1px 0 #ecd3a76e,inset 0 -3px 5px #2b1c1a61,0 2px 1px #43301f8c;
+}
+.sk-board::after{content:"";position:absolute;inset:3px 4px 4px;border:1px dashed #ead1a789;border-radius:20px}
+.sk-stack{
+  top:2px;z-index:-2;border:1px solid #a889635e;
+  background:repeating-linear-gradient(0deg,#b69b783b 0 1px,#f6e9d0 1px 3px,#dbc9a8 3px 4px);
+  box-shadow:inset 0 -1px 1px #694b305c,0 2px 3px #3925153b;
+}
+.sk-stack-left{left:calc(-1 * var(--book-stack-left) / 2);right:50%;bottom:calc(-1 * var(--book-stack-left));border-radius:19px 1px 5px 18px}
+.sk-stack-right{left:50%;right:calc(-1 * var(--book-stack-right) / 2);bottom:calc(-1 * var(--book-stack-right));border-radius:1px 19px 18px 5px}
+.sk-spine{
+  inset:4px auto 2px calc(50% - 9px);width:18px;z-index:1;border-radius:45%;
+  background:linear-gradient(90deg,transparent 2%,#59412c32 33%,#37231950 48%,#fff0d35e 58%,#fff9ea00 98%);
+}
+.sk-spine::after{
+  content:"";position:absolute;inset:9% 7px 11%;width:6px;border-radius:48%;transform:rotate(.3deg);
+  background:repeating-linear-gradient(7deg,transparent 0 27px,#6a4a2c8a 28px 30px,#ffe6bfa6 31px 32px,transparent 33px 47px);
+}
+.sk-ribbon{
+  z-index:-1;bottom:-30px;left:calc(50% + 7px);width:23px;height:39px;transform:rotate(-8deg);
+  background:repeating-linear-gradient(45deg,#fbc99e23 0 1px,transparent 1px 3px),linear-gradient(90deg,#652f28,#aa5b45 19%,#a45440 80%,#703429);
+  filter:drop-shadow(1px 3px 2px #5d3d2b62);clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);
+}
 #entry-form .leaf{
-  padding:24px clamp(19px,3.5vw,46px) 14px;
-  border:1px solid #d9cfbb;border-right:0;border-radius:20px 2px 1px 19px;
-  background:var(--grain),linear-gradient(90deg,#f8f3e8 0%,#fffbf2 7%,var(--page-paper) 86%,#e8deca);
-  box-shadow:inset 2px 0 #fffaf0,0 2px #f4ead7,0 3px #d5c9b1;
+  padding:23px clamp(17px,3.3vw,43px) 14px;
+  border:1px solid #ccbb9f;border-right:0;border-radius:16px 3px 2px 15px;
+  background:var(--grain),linear-gradient(174deg,#fffcf379,transparent 43%,#a2734626),linear-gradient(90deg,#eee0c7,#fdf7ea 7%,var(--page-paper) 84%,#e1cead);
+  box-shadow:inset 2px 0 #fffbec,0 1px 1px #7b5b3829;
 }
 #entry-form .leaf-2{
-  border-right:1px solid #d9cfbb;border-left:0;border-radius:2px 20px 19px 1px;
-  background:var(--grain),linear-gradient(90deg,#e7ddc8,#fcf8ee 10%,#fffbf2 90%,#f6eddb);
-  box-shadow:inset -2px 0 #fffaf0,0 2px #f4ead7,0 3px #d5c9b1;
+  border-right:1px solid #ccbb9f;border-left:0;border-radius:3px 16px 15px 2px;
+  background:var(--grain),linear-gradient(186deg,#fffcf379,transparent 43%,#a2734626),linear-gradient(90deg,#dfcbab,#f9efdd 9%,#fff8e9 18%,#fcf4e4 89%,#efe0c6);
+  box-shadow:inset -2px 0 #fffbec,0 1px 1px #7b5b3829;
 }
-#entry-form .leaf label{font:400 1.32rem/1.15 var(--heading-font);color:var(--page-ink);text-shadow:none}
-#entry-form .face-date{margin:5px 0 10px;color:#685a48}
-#entry-form .leaf .folio{align-self:flex-start;color:#6e5c47}
+#entry-form .sk-page-heading{display:grid;grid-template-rows:15px 31px 19px;gap:3px;margin-bottom:9px;min-width:0}
+#entry-form .leaf label{font:600 .74rem/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#795d46;text-shadow:none}
+#entry-form .face-date{font:600 clamp(.9rem,1.64vw,1.41rem)/1.25 var(--body-font);margin:0;color:var(--page-ink);align-self:center}
+#entry-form .face-mood{display:flex;align-items:center;gap:6px;margin:0;font:italic 500 .83rem/1 var(--body-font);color:#74543e}
+#entry-form .face-mood svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#entry-form .leaf .folio{font:italic .79rem/1.25 var(--body-font);align-self:flex-start;color:#745b45;margin-top:9px;min-height:1.25em}
 #entry-form .leaf-2 .folio{align-self:flex-end}
 #nhat-ky #bk-turn{inset:0;overflow:visible;perspective:1750px;perspective-origin:50% 46%;border-radius:0}
 .sk-curl{
@@ -929,11 +962,27 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   clip-path:none;background:none;transform:rotate(45deg);
 }
 #nhat-ky #entry-form .bk-back::after{transform:rotate(225deg)}
+@media(hover:hover) and (pointer:fine){
+  #nhat-ky #entry-form .bk-edge:enabled::before{
+    content:"";position:absolute;bottom:6px;width:25px;height:28px;pointer-events:none;
+    background:linear-gradient(135deg,#80563860,#fffbefa8 55%,#f6e6c6);
+    clip-path:polygon(0 0,100% 100%,47% 90%);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
+  }
+  #nhat-ky #entry-form .bk-back:enabled::before{right:0}
+  #nhat-ky #entry-form .bk-forward:enabled::before{left:0;scale:-1 1}
+  #nhat-ky #entry-form .bk-cover:not(.bk-grabbing):not([inert]) .bk-edge:enabled:is(:hover,:focus-visible)::before{opacity:.92;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){#nhat-ky #entry-form .bk-edge::before{transition:none}}
 #lich-su .week-day-link{cursor:pointer}
 #lich-su .week-day-link:focus-visible text,#lich-su .week-day-link:hover text{text-decoration:underline}
 @media(max-width:650px){
-  #nhat-ky #sk-desk{padding:10px 7px 20px;overflow:clip}
-  #entry-form .leaf,#entry-form .leaf-2{border-radius:13px;border:1px solid #d9cfbb}
+  #nhat-ky #sk-desk{padding:10px 9px 36px;overflow:clip}
+  #entry-form .leaf,#entry-form .leaf-2{border-radius:13px;border:1px solid #ccbb9f;padding:19px 17px 13px}
+  #entry-form .sk-page-heading{grid-template-rows:14px 26px 18px;margin-bottom:6px}
+  .sk-board{inset:-4px -5px -10px;border-radius:17px}
+  .sk-board::after{border-radius:14px}
+  .sk-spine{display:none}
+  .sk-ribbon{left:auto;right:12%;width:19px}
   .sk-curl.from-left{right:0}
   .sk-curl.from-right{left:0}
 }
@@ -1236,8 +1285,26 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <div class="tools" id="bk-saved" hidden><label for="bk-list">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit">Sửa</button><button type="button" class="secondary" id="bk-delete">Xóa</button><button type="button" class="secondary" id="bk-write-more">Viết thêm</button></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
 <div class="sk-cast ambient" aria-hidden="true"></div><div class="sk-cast contact" aria-hidden="true"></div><div class="sk-cast hair" aria-hidden="true"></div>
-<div class="leaf leaf-1"><label for="note">Trang trái</label><p class="face-date"></p><textarea id="note" name="note" dir="ltr" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">1</span></div>
-<div class="leaf leaf-2"><label for="note-right">Trang phải</label><p class="face-date"></p><textarea id="note-right" name="note-right" dir="ltr" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">2</span></div>
+<div class="sk-binding" aria-hidden="true">
+  <span class="sk-board"></span><span class="sk-stack sk-stack-left"></span><span class="sk-stack sk-stack-right"></span>
+  <span class="sk-spine"></span><span class="sk-ribbon"></span>
+</div>
+<div class="leaf leaf-1">
+  <div class="sk-page-heading">
+    <label for="note">Trang trái</label><p class="face-date"></p>
+    <p class="face-mood" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></p>
+  </div>
+  <textarea id="note" name="note" dir="ltr" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea>
+  <span class="folio" aria-hidden="true"></span>
+</div>
+<div class="leaf leaf-2">
+  <div class="sk-page-heading">
+    <label for="note-right">Trang phải</label><p class="face-date"></p>
+    <p class="face-mood" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></p>
+  </div>
+  <textarea id="note-right" name="note-right" dir="ltr" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea>
+  <span class="folio" aria-hidden="true"></span>
+</div>
 <div id="bk-turn" aria-hidden="true"></div></div></div>
 <div class="sk-tools" role="group" aria-label="Công cụ xem sổ">
 <button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
@@ -1484,6 +1551,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <script>
 'use strict';
 const moods=['Rất buồn','Hơi buồn','Bình thường','Khá vui','Rất vui'];
+const bookMoodMouths=['M7 16q5-5 10 0','M8 15q4-3 8 0','M8 14h8','M8 13q4 5 8 0','M7 12h10q-1 5-5 5t-5-5z'];
 const faceColors=['#5b557d','#485f80','#715219','#3d6b57','#285644'];
 function drawFace(index){
   const face=element('span','');
@@ -1515,7 +1583,7 @@ let lastBookWidth=window.innerWidth;
 function pageMeasure(){
   const visible=faceInputs.find(input=>input.clientWidth)||note;
   if(!visible.clientWidth){
-    const rows=narrowBook()?18:24;
+    const rows=Number(getComputedStyle(form).getPropertyValue('--face-lines'))||(narrowBook()?14:18);
     return text=>text.split('\n').reduce((sum,line)=>sum+Math.max(1,Math.ceil(Array.from(line).length/48)),0)<=rows;
   }
   const probe=document.createElement('textarea');
@@ -1602,7 +1670,6 @@ function showFace(index,focus=false){
     if(input.value!==value)input.value=value;
     input.readOnly=!!readingEntry;
     input.scrollTop=0;
-    input.nextElementSibling.textContent=String(first+offset+1);
   });
   activePage=faceInputs[index%2];
   byId('face-number').textContent='Mặt '+(index+1);
@@ -2463,10 +2530,11 @@ function clearBookTextures(){
 function readLiveBookPages(){
   return {
     shown:narrowBook()?faceIndex%2:0,
-    pages:faceInputs.map(input=>({
-      text:input.value,scroll:input.scrollTop,
-      caption:input.previousElementSibling.textContent,folio:input.nextElementSibling.textContent
-    }))
+    pages:faceInputs.map(input=>{
+      const heading=input.previousElementSibling;
+      return {text:input.value,scroll:input.scrollTop,date:heading.querySelector('.face-date').textContent,
+        mood:Number(heading.dataset.mood),folio:input.nextElementSibling.textContent};
+    })
   };
 }
 function getBookGeometry(){
@@ -2530,6 +2598,20 @@ function paintBookText(ctx,bank,control,value,origin,scroll=0){
     flush();
   }finally{ctx.restore();mirror.remove();}
 }
+function paintBookMood(ctx,stamp,origin){
+  if(typeof Path2D!=='function')return;
+  const rect=stamp.getBoundingClientRect();
+  const style=getComputedStyle(stamp);
+  ctx.save();
+  ctx.translate(rect.left-origin.left,rect.top-origin.top);
+  ctx.scale(rect.width/24,rect.height/24);
+  ctx.strokeStyle=style.stroke;
+  ctx.lineWidth=parseFloat(style.strokeWidth);
+  ctx.lineCap=style.strokeLinecap;
+  ctx.lineJoin=style.strokeLinejoin;
+  ctx.stroke(new Path2D(stamp.firstElementChild.getAttribute('d')));
+  ctx.restore();
+}
 function renderSpreadTexture(spread,geometry,ratio){
   const {widths,height}=geometry;
   const width=widths[0]+widths[1];
@@ -2544,9 +2626,11 @@ function renderSpreadTexture(spread,geometry,ratio){
     ctx.scale(canvas.width/width,canvas.height/height);
     const paper=spread.pages.map((page,index)=>{
       const leaf=faceInputs[index].parentElement.cloneNode(true);
-      const [title,caption,input,folio]=leaf.children;
+      const [heading,input,folio]=leaf.children;
+      const [title,date,feeling]=heading.children;
       title.removeAttribute('for');input.removeAttribute('id');input.removeAttribute('name');
-      caption.textContent=page.caption;input.value=page.text;folio.textContent=page.folio;
+      setBookPageHeading(heading,page.date,page.mood);
+      input.value=page.text;folio.textContent=page.folio;
       Object.assign(leaf.style,{width:widths[index]+'px',height:height+'px'});
       bank.append(leaf);
       const origin=leaf.getBoundingClientRect();
@@ -2554,16 +2638,23 @@ function renderSpreadTexture(spread,geometry,ratio){
       const inputStyle=getComputedStyle(input);
       const lineHeight=parseFloat(inputStyle.lineHeight);
       const ink=inputStyle.getPropertyValue('--book-rule-color').trim();
+      const margin=parseFloat(inputStyle.getPropertyValue('--book-rule-inset'));
       ctx.save();
       ctx.translate(index?widths[0]:0,0);
+      const x=inputRect.left-origin.left,y=inputRect.top-origin.top;
       if(lineHeight>0&&ink){
-        const x=inputRect.left-origin.left,y=inputRect.top-origin.top;
         const shift=page.scroll%lineHeight;
         ctx.fillStyle=ink;
         for(let row=lineHeight-shift;row<=inputRect.height+.01;row+=lineHeight)ctx.fillRect(x,y+row-1,inputRect.width,1);
       }
+      ctx.fillStyle=inputStyle.getPropertyValue('--book-margin-color').trim();
+      ctx.fillRect(x+margin,y,1,inputRect.height);
       paintBookText(ctx,bank,title,title.textContent,origin);
-      paintBookText(ctx,bank,caption,page.caption,origin);
+      paintBookText(ctx,bank,date,page.date,origin);
+      if(!feeling.hidden){
+        paintBookMood(ctx,feeling.firstElementChild,origin);
+        paintBookText(ctx,bank,feeling.lastElementChild,feeling.lastElementChild.textContent,origin);
+      }
       paintBookText(ctx,bank,input,page.text,origin,page.scroll);
       paintBookText(ctx,bank,folio,page.folio,origin);
       ctx.restore();
@@ -2584,13 +2675,16 @@ function renderSpreadTexture(spread,geometry,ratio){
     canvas.width=canvas.height=0;
   }
 }
-function storedBookTexture(day,geometry,ratio,entry=records().find(item=>item.day===day)){
-  const caption=bookFaceCaption(day,entry?.mood);
-  const key=JSON.stringify([day,entry?.raw,caption,geometry.widths,geometry.height,ratio]);
+function storedBookTexture(day,geometry,ratio,entry=null){
+  const entries=records();
+  entry=entry||entries.find(item=>item.day===day);
+  const date=dayFormat.format(toDate(day)),mood=entry?.mood;
+  const {folio}=bookDayPosition(day,entries);
+  const key=JSON.stringify([day,entry?.raw,date,folio,geometry.widths,geometry.height,ratio]);
   const cached=bookTextures.get(key);
   if(cached){bookTextures.delete(key);bookTextures.set(key,cached);return cached;}
   const {pages}=splitBookPages(entry);
-  const spread={shown:0,pages:[0,1].map(index=>({text:pages[index]||'',caption,folio:String(index+1),scroll:0}))};
+  const spread={shown:0,pages:[0,1].map(index=>({text:pages[index]||'',date,mood,folio,scroll:0}))};
   const texture=renderSpreadTexture(spread,geometry,ratio);
   if(!texture)return null;
   let total=texture.bytes+[...bookTextures.values()].reduce((sum,item)=>sum+item.bytes,0);
@@ -2955,7 +3049,8 @@ function showWrittenDate(){
   writeDay.max=localDay();
   byId('written-date').textContent=day?dayFormat.format(toDate(day)):'Chọn ngày';
   updateBookDateButtons(bookTarget||day);
-  const entries=day?records().filter(r=>r.day===day):[];
+  const allEntries=day?records():[];
+  const entries=allEntries.filter(r=>r.day===day);
   const list=byId('bk-list');
   if(!editing&&!writingMore&&!hasBookDraft()){
     const entry=entries.find(item=>item.id===readingEntry?.id)||entries[0]||null;
@@ -2966,6 +3061,7 @@ function showWrittenDate(){
   }
   byId('bk-saved').hidden=!readingEntry;
   form.querySelector('.sk-extra').hidden=!!readingEntry;
+  updateBookPaper(day,allEntries);
   updateFaceDate();
   if(readingEntry){
     list.replaceChildren(...entries.map(item=>{
@@ -2989,12 +3085,37 @@ byId('bk-list').onchange=event=>{
   loadBookText(entry);
   updateFaceDate();
 };
-function bookFaceCaption(day,mood){
-  return day?[upcDate(day),moods[mood-1]].filter(Boolean).join(' · '):'';
+function bookDayPosition(day,entries){
+  let first=localDay(),older=0,newer=0;
+  for(const recorded of new Set(entries.map(item=>item.day))){
+    if(recorded<first)first=recorded;
+    if(recorded<day)older++;
+    if(recorded>day)newer++;
+  }
+  const number=day&&day>=first?Math.round((Date.parse(day)-Date.parse(first))/86400000)+1:0;
+  return {older,newer,folio:number?'Trang '+String(number).padStart(2,'0'):''};
+}
+function updateBookPaper(day,entries){
+  const {older,newer,folio}=bookDayPosition(day,entries);
+  const depth=count=>Math.min(10,2+Math.log2(1+count)*1.8)+'px';
+  desk.style.setProperty('--book-stack-left',depth(older));
+  desk.style.setProperty('--book-stack-right',depth(newer));
+  for(const input of faceInputs)input.nextElementSibling.textContent=folio;
+}
+function setBookPageHeading(heading,date,mood){
+  const [,dayLabel,feeling]=heading.children;
+  const mouth=bookMoodMouths[mood-1];
+  heading.dataset.mood=mouth?String(mood):'0';
+  dayLabel.textContent=date;
+  feeling.hidden=!mouth;
+  feeling.firstElementChild.firstElementChild.setAttribute('d',mouth?'M12 2a10 10 0 1 1 0 20a10 10 0 0 1 0-20z M8 8.5h.1 M16 8.5h.1 '+mouth:'');
+  feeling.lastElementChild.textContent=mouth?moods[mood-1]:'';
 }
 function updateFaceDate(){
-  const caption=bookFaceCaption(writeDay.value,readingEntry?.mood||Number(form.elements.mood.value));
-  for(const input of faceInputs)input.previousElementSibling.textContent=caption;
+  const day=writeDay.value;
+  const date=day?dayFormat.format(toDate(day)):'';
+  const mood=readingEntry?.mood||Number(form.elements.mood.value);
+  for(const input of faceInputs)setBookPageHeading(input.previousElementSibling,date,mood);
 }
 byId('moods').addEventListener('change',updateFaceDate);
 byId('bk-edit').onclick=()=>{if(readingEntry)startWriting(writeDay.value,readingEntry);};
