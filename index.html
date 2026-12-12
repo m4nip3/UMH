@@ -216,7 +216,7 @@ header .account{font-size:.85rem;padding:7px 10px}
 .upc-bar div{background:#eef2ef;border-radius:10px}
 .upc-bar i{display:block;background:#28735d;height:16px;border-radius:10px}
 #upc-date{width:auto;max-width:100%}
-#upc-review,#upc-complete,#upc-choose{scroll-margin-top:16px}
+#upc-review,#upc-complete,#upc-choose,#upc-compose{scroll-margin-top:16px}
 @media(max-width:780px){.upc-columns{grid-template-columns:minmax(0,1fr)}.upc-summary{position:static}#upc .tools button{padding:9px 12px}.upc-bar{grid-template-columns:1fr auto;gap:6px}.upc-bar div{grid-row:2;grid-column:1/-1}}
 
 #gioi-thieu{display:grid;gap:clamp(32px,5vw,60px);overflow-wrap:anywhere}
@@ -1321,7 +1321,11 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 </section>
 <section id="upc" class="stack" hidden>
 <div class="upc-intro stack"><h2>Kết nối UPC</h2>
-<p>Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể đăng ký trực tiếp hoặc soạn yêu cầu tại đây. Nhật ký là phần đính kèm tùy chọn do bạn tự gửi.</p></div>
+<p>Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể mở biểu mẫu đăng ký của ULIS hoặc soạn email kèm nhật ký tùy chọn trong UMH.</p>
+<div class="tools">
+<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://www.cognitoforms.com/ULISVNUHanoi/%C4%90%C4%82NGK%C3%9DTHAMV%E1%BA%A4NC%C3%81NH%C3%82NC%C3%99NGCHUY%C3%8ANGIAUPCTh%E1%BA%A5uC%E1%BA%A3m%C4%90%E1%BB%93ngH%C3%A0nhPh%C3%A1tTri%E1%BB%83n">Mở biểu mẫu chính thức của UPC</a>
+<button type="button" class="secondary" id="upc-open-compose">Soạn đơn trên UMH</button>
+</div></div>
 <div class="tools" role="group" aria-label="Chọn hoạt động UPC">
 <button id="upc-book" class="secondary" aria-pressed="true">Đặt lịch tham vấn</button>
 <button id="upc-demo" class="secondary" aria-pressed="false">Mô phỏng chia sẻ</button></div>
@@ -1329,11 +1333,10 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <article class="panel stack">
 <h3>Đăng ký dành cho sinh viên ULIS</h3>
 <ol class="steps">
-<li><b>Mở biểu mẫu của UPC.</b> Nút bên dưới mở trang Cognito Forms do ULIS liên kết. Nếu đi từ trang hướng dẫn của trường, chọn dòng dành cho sinh viên ULIS.</li>
+<li><b>Mở biểu mẫu của UPC.</b> Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Cognito Forms.</li>
 <li><b>Điền thông tin theo yêu cầu.</b> Kiểm tra kỹ kênh liên lạc để UPC có thể phản hồi. Nếu chưa biết bắt đầu từ đâu, bạn có thể ghi ngắn gọn điều muốn trao đổi.</li>
 <li><b>Rà lại và gửi trên biểu mẫu.</b> Theo dõi phản hồi từ UPC để xác nhận thời gian và hình thức gặp. Khi cần đổi lịch, liên hệ trực tiếp với trung tâm.</li>
 </ol>
-<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://www.cognitoforms.com/ULISVNUHanoi/%C4%90%C4%82NGK%C3%9DTHAMV%E1%BA%A4NC%C3%81NH%C3%82NC%C3%99NGCHUY%C3%8ANGIAUPCTh%E1%BA%A5uC%E1%BA%A3m%C4%90%E1%BB%93ngH%C3%A0nhPh%C3%A1tTri%E1%BB%83n">Mở biểu mẫu chính thức của UPC</a>
 <a href="https://fple.ulis.vnu.edu.vn/dang-ky-tham-van/" target="_blank" rel="noopener noreferrer">Xem hướng dẫn trên website ULIS</a>
 </article>
 <aside class="stack"><div class="panel stack"><h3>Các kênh liên hệ khác</h3>
@@ -1342,8 +1345,8 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer">Nhắn tin qua Facebook của UPC</a>
 <details><summary>Gợi ý lời nhắn xin lịch</summary><p>Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.</p></details></div>
 <div class="upc-note stack"><h3>Chuẩn bị cho buổi gặp</h3><p>Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.</p><button class="secondary" id="try-sharing">Thử mô phỏng chia sẻ</button></div></aside>
-<form id="upc-compose" class="panel stack">
-  <h3>Soạn đơn tham vấn</h3>
+<form id="upc-compose" class="panel stack" aria-labelledby="upc-compose-title">
+  <h3 id="upc-compose-title" tabindex="-1">Soạn đơn tham vấn</h3>
   <div class="upc-form-grid">
     <label class="field">Họ tên<input id="upc-name" autocomplete="name" maxlength="100"></label>
     <label class="field">Mã sinh viên<input id="upc-student" autocomplete="off" maxlength="30"></label>
@@ -2287,6 +2290,11 @@ function previewUpc(){
 }
 byId('upc-book').onclick=()=>{if(byId('upc-booking').hidden)upcMode(false);};
 byId('upc-demo').onclick=()=>{if(byId('upc-simulation').hidden)upcMode(true);};
+byId('upc-open-compose').onclick=()=>{
+  if(byId('upc-booking').hidden)upcMode(false);
+  byId('upc-compose-title').focus({preventScroll:true});
+  byId('upc-compose').scrollIntoView({block:'start'});
+};
 byId('try-sharing').onclick=()=>{upcMode(true);byId('upc-simulation').scrollIntoView();};
 byId('personal-mode').onclick=()=>{if(useSamples)populateUpc(false);};
 byId('sample-mode').onclick=()=>{if(!useSamples)populateUpc(true);};
