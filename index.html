@@ -465,7 +465,6 @@ footer nav{gap:2px 20px}
 #entry-form #save-entry{padding:13px 25px}
 #form-warning:empty{display:none}
 .bk-bottom{margin:23px auto 0;justify-content:center;flex-wrap:wrap;text-align:center}
-#bk-read{font-weight:600}
 #bk-turn{position:absolute;inset:8px 9px 13px;pointer-events:none;perspective:1700px;z-index:2;overflow:hidden;border-radius:13px}
 #bk-turn i{position:absolute;inset:0 0 0 50%;transform-origin:left center;background:linear-gradient(90deg,#cec4a7,#fffdf2 10%,#fbf7e8 72%,#e3dac0 97%,#fffdf3);border-radius:3px 16px 16px 3px;box-shadow:5px 4px 14px #594f342f}
 #bk-turn i:after{content:"";position:absolute;inset:12% 9%;background:repeating-linear-gradient(transparent 0 31px,#dedac8 31px 32px)}
@@ -519,9 +518,6 @@ footer nav{gap:2px 20px}
 #bk-turn i{border-radius:0;transform-origin:0 50%;box-shadow:none;left:0;right:auto;top:0;bottom:0;background:#fffaf0}
 #bk-turn i:after{inset:13% 0;background:repeating-linear-gradient(transparent 0 31px,#d7d4c1 31px 32px)}
 #entry-form #bk-saved{margin:0 auto 15px;width:min(100%,660px);border:1px solid #d1dfd3;border-radius:16px;padding:4px 16px;background:#fff}
-#bk-saved p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:13rem;overflow:auto;margin:6px 0 12px}
-#bk-saved article{padding-block:8px;border-top:1px solid var(--line)}
-#bk-saved a{display:inline-block;margin:6px 0 10px}
 @media(max-width:650px){
  .bk-sheet legend,.bk-sheet h3,.bk-write label{font-size:1.3rem}
  .bk-date{font-variant-numeric:tabular-nums}
@@ -682,7 +678,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
  .sk-actions{display:flex;align-items:stretch;flex-direction:column;gap:8px}
  #entry-form .sk-actions .tools{align-self:stretch}
  .sk-guide{font-size:0;margin:8px auto 14px}
- .sk-guide:after{content:"Chạm vào từng trang để viết. Cả hai trang được lưu chung một bài.";font-size:.875rem}
+ .sk-guide:after{content:"Khi viết đầy, sổ tự mở mặt kế tiếp trong cùng bài.";font-size:.875rem}
  .sk-extra legend,.sk-extra h3{font-size:1.17rem}
  #nhat-ky .sk-extra .moods label{font-size:.82rem}
  #nhat-ky #bk-topics button{font-size:.83rem}
@@ -823,6 +819,37 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   #nhat-ky .bk-bar{margin:12px 0 15px;gap:4px}
   #write-sync-status{margin-top:0}
   #sk-desk{padding-bottom:10px}
+}
+
+/* Dòng kẻ cuộn cùng phần chữ trong lúc trình duyệt xử lý thao tác nhập. */
+#entry-form{--line-h:27px;--face-lines:24}
+#nhat-ky #bk-cover{aspect-ratio:auto;min-height:0}
+#entry-form .leaf{
+  padding:25px clamp(18px,4vw,45px) 14px;
+  background-image:var(--grain),linear-gradient(90deg,#f7f0e2,#fffaf0 9%,#fbf6ed 86%,#e9dfcc);
+}
+#entry-form .leaf-2{background-image:var(--grain),linear-gradient(90deg,#eae0cb,#fffaf0 9%,#fbf5e8)}
+#nhat-ky #entry-form .leaf textarea{
+  flex:none;height:calc(var(--face-lines) * var(--line-h));padding:0 3px;overflow:hidden;
+  line-height:var(--line-h);
+}
+#nhat-ky #entry-form .leaf textarea,
+#nhat-ky #entry-form .leaf textarea:is(:focus,:not(:placeholder-shown)),#bk-turn i:after{
+  background:repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),#9b80534d calc(var(--line-h) - 1px) var(--line-h));
+  background-attachment:local;
+}
+#entry-form .folio{opacity:1}
+.face-date{color:var(--muted);font-size:.88rem;margin-top:4px}
+#entry-form #bk-saved{width:min(100%,880px);margin:0 auto 16px;background:var(--paper);padding:9px 12px}
+#entry-form #bk-list{max-width:100%;min-width:0}
+.bk-faces{justify-content:center;margin:12px auto 20px}
+#book-feedback{text-align:center}
+@media(max-width:650px){
+  #entry-form{--line-h:24px;--face-lines:18}
+  #nhat-ky #bk-cover{grid-template-columns:minmax(0,1fr)}
+  #bk-cover:not(.show-right) .leaf-2,#bk-cover.show-right .leaf-1{display:none}
+  #entry-form .leaf{padding:20px 23px 12px}
+  #entry-form #bk-saved button,.bk-faces button{width:auto}
 }
 
 /* Các mục ngoài trang viết dùng cùng một khổ giấy và kiểu mục lục. */
@@ -1104,15 +1131,18 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <button type="button" class="bk-arrow" id="bk-next" aria-label="Ngày sau" title="Ngày sau"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 <button class="secondary" type="button" id="today-write">Hôm nay</button>
 </div>
-<details id="bk-saved" hidden><summary id="bk-count"></summary><div id="bk-list"></div><a href="#lich-su" id="bk-read">Mở lịch sử để sửa hoặc xóa</a></details>
+<div class="tools" id="bk-saved" hidden><label for="bk-list">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit">Sửa</button><button type="button" class="secondary" id="bk-delete">Xóa</button><button type="button" class="secondary" id="bk-write-more">Viết thêm</button></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
-<div class="leaf leaf-1"><label for="note">Trang trái</label><textarea id="note" name="note" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">1</span></div><div class="leaf leaf-2"><label for="note-right">Trang phải</label><textarea id="note-right" name="note-right" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">2</span></div>
+<div class="leaf leaf-1"><label for="note">Trang trái</label><p class="face-date"></p><textarea id="note" name="note" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">1</span></div>
+<div class="leaf leaf-2"><label for="note-right">Trang phải</label><p class="face-date"></p><textarea id="note-right" name="note-right" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea><span class="folio" aria-hidden="true">2</span></div>
 <div id="bk-turn" aria-hidden="true"></div></div></div>
 <div class="sk-tools" role="group" aria-label="Công cụ xem sổ">
 <button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
 <button type="button" id="zoom-reset" aria-label="Đặt lại kích thước">100%</button>
 <button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-</div><p class="sk-guide">Nhấn vào một trong hai trang để viết. Kéo mép phải sang trái để xem ngày trước.</p>
+</div><p class="sk-guide">Khi viết đầy, sổ tự mở mặt kế tiếp trong cùng bài. Dùng nút ngày ở trên để xem ngày khác.</p>
+<div class="tools bk-faces" aria-label="Lật mặt giấy trong bài"><button type="button" class="secondary" id="face-prev">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next">Mặt sau</button></div>
+<p id="book-feedback" class="status" role="status"></p>
 <div class="sk-extra"><fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
 <div class="bk-ideas"><h3>Điều gì tác động đến bạn?</h3><p>Chọn chủ đề để bắt đầu viết.</p>
 <div id="bk-topics"><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V19Q17 17 12 20Q7 17 3 19ZM12 6V20"/></svg>Học tập</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 19v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6m1 2q5 0 5 6"/></svg>Bạn bè</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11M5 10V21H10V15H14V21H19V10"/></svg>Gia đình</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H7L10 5 14 19 17 12H22"/></svg>Sức khỏe</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 1 12 7 16 1 26 4 20 12Z"/></svg>Tình cảm</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21Q2 20 3 10Q11 11 12 21Q13 11 21 10Q22 20 12 21ZM8 11Q8 7 12 3Q16 7 16 11"/></svg>Bản thân</button></div></div>
@@ -1311,13 +1341,151 @@ const readDay=byId('read-day');
 const note=byId('note'),otherPage=byId('note-right');
 let activePage=note,scaleIndex=2;
 const desk=byId('bk-cover');
+let faces=['',''],faceIndex=0,readingEntry=null,writingMore=false,manualBreak=null;
+const faceInputs=[note,otherPage];
+const narrowBook=()=>window.matchMedia?.('(max-width:650px)').matches;
+let lastBookWidth=window.innerWidth;
+
+function pageMeasure(){
+  const visible=faceInputs.find(input=>input.clientWidth)||note;
+  if(!visible.clientWidth){
+    const rows=narrowBook()?18:24;
+    return text=>text.split('\n').reduce((sum,line)=>sum+Math.max(1,Math.ceil(Array.from(line).length/48)),0)<=rows;
+  }
+  const probe=document.createElement('textarea');
+  const style=getComputedStyle(visible);
+  Object.assign(probe.style,{position:'fixed',visibility:'hidden',pointerEvents:'none',boxSizing:'border-box',
+    left:'-10000px',top:'0',width:visible.clientWidth+'px',height:visible.clientHeight+'px',
+    padding:style.padding,border:'0',font:style.font,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing,
+    whiteSpace:style.whiteSpace,overflowWrap:style.overflowWrap,overflow:'hidden'});
+  probe.tabIndex=-1;
+  probe.setAttribute('aria-hidden','true');
+  document.body.append(probe);
+  const fits=text=>{probe.value=text;return probe.scrollHeight<=probe.clientHeight+1;};
+  fits.dispose=()=>probe.remove();
+  return fits;
+}
+function paginate(text,fits){
+  if(fits(text))return [text];
+  const characters=Array.from(text);
+  const result=[];
+  for(let start=0;start<characters.length;){
+    let low=start+1,high=characters.length;
+    while(low<high){
+      const middle=Math.ceil((low+high)/2);
+      if(fits(characters.slice(start,middle).join('')))low=middle;
+      else high=middle-1;
+    }
+    result.push(characters.slice(start,low).join(''));
+    start=low;
+  }
+  return result;
+}
+function loadBookText(item){
+  const text=item?.note||'';
+  const boundary=item?.breakAt;
+  const separator=boundary?2:0;
+  const split=Number.isInteger(boundary)&&boundary>=0&&boundary<=text.length;
+  const fits=pageMeasure();
+  try{
+    faces=paginate(split?text.slice(0,boundary):text,fits);
+    manualBreak=split?faces.length:null;
+    if(split)faces.push(...paginate(text.slice(boundary+separator),fits));
+  }finally{fits.dispose?.();}
+  faceIndex=0;
+  showFace(0);
+}
+function captureFaces(){
+  if(readingEntry)return;
+  const first=faceIndex-faceIndex%2;
+  if(first===0&&manualBreak===null&&!faces[1]&&otherPage.value)manualBreak=1;
+  faceInputs.forEach((input,offset)=>{faces[first+offset]=input.value;});
+}
+function hasBookDraft(){
+  return !readingEntry&&(note.value||otherPage.value||faces.some(Boolean));
+}
+function bookText(){
+  captureFaces();
+  const leading=faces.slice(0,manualBreak??faces.length).join('');
+  const trailing=manualBreak===null?'':faces.slice(manualBreak).join('');
+  return {note:[leading,trailing].filter(Boolean).join('\n\n'),breakAt:trailing?leading.length:null};
+}
+function fitBookToScreen(){
+  if(document.getElementById('nhat-ky').hidden)return;
+  const previous=faceIndex;
+  loadBookText(readingEntry||bookText());
+  showFace(Math.min(previous,Math.max(1,faces.length-1)));
+}
+function showFace(index,focus=false){
+  const first=index-index%2;
+  const changedSpread=first!==faceIndex-faceIndex%2;
+  const changedFace=index!==faceIndex;
+  const direction=index<faceIndex?1:-1;
+  faceIndex=index;
+  desk.classList.toggle('show-right',index%2===1);
+  faceInputs.forEach((input,offset)=>{
+    const value=faces[first+offset]||'';
+    if(input.value!==value)input.value=value;
+    input.readOnly=!!readingEntry;
+    input.scrollTop=0;
+    input.nextElementSibling.textContent=String(first+offset+1);
+  });
+  activePage=faceInputs[index%2];
+  byId('face-number').textContent='Mặt '+(index+1);
+  byId('face-prev').disabled=index===0;
+  byId('face-next').disabled=readingEntry?index+1>=faces.length:index+1>=Math.max(2,faces.findLastIndex(Boolean)+2);
+  if(focus){
+    activePage.focus({preventScroll:true});
+    activePage.setSelectionRange(activePage.value.length,activePage.value.length);
+    if(narrowBook())activePage.scrollIntoView?.({block:'nearest'});
+    if(changedSpread||(changedFace&&narrowBook())){
+      stopSheet();
+      if(deskWide()){prepareSheet(direction,.52);finishSheet(0,1);}
+      else turnPaper(direction);
+    }
+  }
+}
+function writeFace(input){
+  const first=faceIndex-faceIndex%2;
+  const index=first+faceInputs.indexOf(input);
+  const caret=input.selectionStart;
+  captureFaces();
+  const fits=pageMeasure();
+  try{
+    if(fits(input.value)){
+      showFace(index);
+      return;
+    }
+    const following=manualBreak!==null&&index<manualBreak?manualBreak:faces.length;
+    const chunks=paginate(faces.slice(index,following).join(''),fits);
+    faces.splice(index,following-index,...chunks);
+    if(manualBreak!==null&&index<manualBreak)manualBreak=index+chunks.length;
+    let offset=caret, target=0;
+    while(target<chunks.length-1&&offset>=chunks[target].length){offset-=chunks[target].length;target++;}
+    showFace(index+target,true);
+    activePage.setSelectionRange(offset,offset);
+  }finally{fits.dispose?.();}
+}
+function stepFace(direction){
+  captureFaces();
+  showFace(faceIndex+direction,true);
+}
+byId('face-prev').onclick=()=>stepFace(-1);
+byId('face-next').onclick=()=>stepFace(1);
 function appendToPage(text){
+  if(readingEntry)byId('bk-write-more').click();
   activePage.value+=(activePage.value?'\n':'')+text;
   activePage.focus();activePage.setSelectionRange(activePage.value.length,activePage.value.length);
-  activePage.scrollTop=activePage.scrollHeight;
+  writeFace(activePage);
 }
-for(const page of [note,otherPage]){
-  page.addEventListener('focus',()=>{activePage=page;});
+for(const page of faceInputs){
+  page.addEventListener('focus',()=>{
+    activePage=page;
+    const target=faceIndex-faceIndex%2+faceInputs.indexOf(page);
+    if(target!==faceIndex)showFace(target);
+  });
+  page.addEventListener('input',event=>{if(!event.isComposing&&!readingEntry)writeFace(page);});
+  page.addEventListener('compositionend',()=>{if(!readingEntry)writeFace(page);});
 }
 function setBookScale(i){
   scaleIndex=Math.max(0,Math.min(4,i));const amount=[80,90,100,110,120][scaleIndex];
@@ -1326,7 +1494,13 @@ function setBookScale(i){
   byId('zoom-reset').textContent=amount+'%';
   byId('zoom-less').disabled=!scaleIndex;
   byId('zoom-more').disabled=scaleIndex===4;
+  fitBookToScreen();
 }
+window.addEventListener('resize',()=>{
+  if(lastBookWidth===window.innerWidth)return;
+  lastBookWidth=window.innerWidth;
+  fitBookToScreen();
+});
 byId('zoom-more').onclick=()=>setBookScale(scaleIndex+1);
 byId('zoom-less').onclick=()=>setBookScale(scaleIndex-1);
 byId('zoom-reset').onclick=()=>setBookScale(2);
@@ -1384,28 +1558,27 @@ function records(){
   }catch{storageError=true;}
   return result.sort((a,b)=>b.time-a.time);
 }
-function initDraft(day,item=null){
+function initDraft(day,item=null,forceWrite=false){
   form.reset();
+  byId('book-feedback').textContent='';
+  readingEntry=null;
+  writingMore=forceWrite;
   activePage=note;
   form.querySelectorAll("details").forEach(d=>d.open=false);
   editing=item;
   writeDay.max=localDay();
   writeDay.value=day;
+  if(forceWrite)writeDay.dataset.day=day;
+  loadBookText(item);
+  if(item)form.elements.mood.value=String(item.mood);
   showWrittenDate();
-  if(item){
-    if(Number.isInteger(item.breakAt)&&item.breakAt>=0&&item.breakAt<=item.note.length){
-      note.value=item.note.slice(0,item.breakAt);
-      otherPage.value=item.note.slice(item.breakAt+(item.breakAt?2:0));
-    }else note.value=item.note;
-    form.elements.mood.value=String(item.mood);
-  }
   byId('save-entry').textContent=item?'Lưu thay đổi':'Lưu nhật ký';
   byId('cancel-edit').hidden=!item;
   byId('form-warning').textContent='';
 }
 function startWriting(day,item=null){
-  if((editing||note.value||otherPage.value||form.elements.mood.value)&&!confirm('Bỏ phần đang viết để mở bài khác?'))return;
-  initDraft(day,item);
+  if((editing||hasBookDraft()||form.elements.mood.value)&&!confirm('Bỏ phần đang viết để mở bài khác?'))return;
+  initDraft(day,item,true);
   location.hash='nhat-ky';
 }
 function element(name,text){
@@ -2001,6 +2174,7 @@ function route(focus=false){
   stopClock();
   if(item)openPractice(item);
   const current=item?'practice':sections.some(section=>section.id===requested&&section!==practice)?requested:'trang-chu';
+  const openingBook=current==='nhat-ky'&&byId('nhat-ky').hidden;
   sections.forEach(section=>{section.hidden=section.id!==current;});
   const navKey=current==='lich-su'?'nhat-ky':current==='practice'?'tu-cham-soc':current;
   document.querySelectorAll('nav a').forEach(link=>{
@@ -2008,7 +2182,10 @@ function route(focus=false){
   });
   if(current==='tai-khoan')accountButton.setAttribute('aria-current','page');
   else accountButton.removeAttribute('aria-current');
-  if(current==='nhat-ky')showWrittenDate();
+  if(current==='nhat-ky'){
+    showWrittenDate();
+    if(openingBook)fitBookToScreen();
+  }
   if(current==='lich-su'){
     renderHistory();
     document.querySelector('#feedback').textContent=feedback;
@@ -2031,13 +2208,34 @@ byId('suggestion').onchange=event=>{
   if(event.target.value)appendToPage(event.target.value);
   event.target.value='';
 };
+/*
+ * Sketchbook strip curvature adapted from ThreeUI, Copyright (c) 2026 Meng To.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
 let paperFrame;
 function turnPaper(direction){
   const layer=byId('bk-turn');
   if(paperFrame)cancelAnimationFrame(paperFrame);
   layer.replaceChildren();
   if(!window.requestAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
-  const single=window.matchMedia('(max-width:920px)').matches;
+  const single=narrowBook();
   const w=layer.clientWidth/(single?1:2),n=single?22:38,step=w/n;
   const parts=Array.from({length:n},()=>{
     const panel=document.createElement('i');
@@ -2049,12 +2247,16 @@ function turnPaper(direction){
     if(t>=1){layer.replaceChildren();paperFrame=0;return;}
     const phase=(1-Math.cos(Math.PI*t))/2;
     const f=phase;
+    // Sketchbook's curl starts and ends flat, with curvature distributed across the strips.
+    // https://github.com/MengTo/threeui/blob/main/public/landing-pages/meng-to-sketchbook.html
     const angle=f*Math.PI*(single?.56:1);
-    const bend=.83*Math.sin(Math.PI*f);
+    const beta=.83*Math.sin(Math.PI*f);
+    const firstAngle=angle+beta;
+    const angleStep=2*beta/n;
     let x=direction>0?0:w,z=0;
     layer.style.opacity=Math.min(1,t*9,(1-t)*8);
     for(let j=0;j<n;j++){
-      const theta=angle+bend*(.5-j/n);
+      const theta=firstAngle-j*angleStep;
       const dx=direction*step*Math.cos(theta),dz=step*Math.sin(theta);
       const panel=parts[j];
       const light=1-.13*Math.sin(theta)**2-.09*(1-j/n);
@@ -2243,12 +2445,13 @@ cover.addEventListener('touchend',event=>{
   const t=event.changedTouches[0],dx=t.clientX-x;
   if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?1:-1);
 },{passive:true});
-for(const id of ['bk-read','see-history'])byId(id).onclick=()=>{
+byId('see-history').onclick=()=>{
   if(writeDay.value&&writeDay.validity.valid)selected=writeDay.value;
 };
 
 function showWrittenDate(){
   const day=writeDay.value;
+  if(day!==writeDay.dataset.day&&!hasBookDraft()&&!editing)writingMore=false;
   writeDay.max=localDay();
   byId('written-date').textContent=day?dayFormat.format(toDate(day)):'Chọn ngày';
   byId('bk-prev').disabled=!day||day<='0001-01-01';
@@ -2256,16 +2459,53 @@ function showWrittenDate(){
   byId('bk-back').disabled=byId('bk-prev').disabled;
   byId('bk-forward').disabled=byId('bk-next').disabled;
   const entries=day?records().filter(r=>r.day===day):[];
-  byId('bk-saved').hidden=!entries.length;
-  byId('bk-count').textContent='Đọc lại '+entries.length+' bài đã lưu ngày '+(day?upcDate(day):'');
-  const list=byId('bk-list');list.replaceChildren();
-  for(const item of entries){
-    const article=element('article','');
-    article.append(element('strong',clock.format(item.time)+' · '+moods[item.mood-1]),element('p',item.note||'Chỉ ghi tâm trạng.'));
-    list.append(article);
+  const list=byId('bk-list');
+  if(!editing&&!writingMore&&!hasBookDraft()){
+    const entry=entries.find(item=>item.id===readingEntry?.id)||entries[0]||null;
+    if(entry?.raw!==readingEntry?.raw||entry?.id!==readingEntry?.id){
+      readingEntry=entry;
+      loadBookText(entry);
+    }
   }
+  byId('bk-saved').hidden=!readingEntry;
+  form.querySelector('.sk-extra').hidden=!!readingEntry;
+  updateFaceDate();
+  if(readingEntry){
+    list.replaceChildren(...entries.map(item=>{
+      const option=element('option',clock.format(item.time)+' · '+moods[item.mood-1]);
+      option.value=item.id;
+      return option;
+    }));
+    list.value=readingEntry.id;
+  }else list.replaceChildren();
   if(day&&writeDay.validity.valid)writeDay.dataset.day=day;
 }
+byId('bk-list').onchange=event=>{
+  const entry=records().find(item=>item.id===event.target.value&&item.day===writeDay.value);
+  if(!entry)return;
+  readingEntry=entry;
+  loadBookText(entry);
+  updateFaceDate();
+};
+function updateFaceDate(){
+  const day=writeDay.value;
+  const mood=moods[(readingEntry?.mood||Number(form.elements.mood.value))-1];
+  for(const label of desk.querySelectorAll('.face-date')){
+    label.textContent=day?[upcDate(day),mood].filter(Boolean).join(' · '):'';
+  }
+}
+byId('moods').addEventListener('change',updateFaceDate);
+byId('bk-edit').onclick=()=>{if(readingEntry)startWriting(writeDay.value,readingEntry);};
+byId('bk-delete').onclick=async()=>{
+  if(!readingEntry)return;
+  await removeEntry(readingEntry);
+  byId('book-feedback').textContent=byId('feedback').textContent;
+  showWrittenDate();
+};
+byId('bk-write-more').onclick=()=>{
+  initDraft(writeDay.value,null,true);
+  note.focus();
+};
 writeDay.onchange=()=>changeBookDay(writeDay.value);
 writeDay.onclick=()=>{try{writeDay.showPicker?.()}catch{}};
 byId('today-write').onclick=()=>changeBookDay(localDay());
@@ -2274,14 +2514,14 @@ byId('today-read').onclick=()=>selectDay(localDay());
 byId('prev-month').onclick=()=>moveMonth(-1);
 byId('next-month').onclick=()=>moveMonth(1);
 byId('add-day').onclick=()=>startWriting(selected);
-byId('cancel-edit').onclick=()=>{initDraft(localDay());location.hash='lich-su';};
+byId('cancel-edit').onclick=()=>initDraft(writeDay.value);
 readDay.onchange=()=>{selectDay(readDay.value);readDay.value=selected;};
 form.addEventListener('submit',async event=>{
   event.preventDefault();
   const day=writeDay.value;
   const mood=Number(form.elements.mood.value);
-  if(!day||day>localDay()||day<'0001-01-01'||!moods[mood-1])return;
-  const item={day,mood,note:[note.value,otherPage.value].filter(Boolean).join('\n\n'),breakAt:otherPage.value?note.value.length:null,time:editing?.time??Date.now()};
+  if(readingEntry||!day||day>localDay()||day<'0001-01-01'||!moods[mood-1])return;
+  const item={day,mood,...bookText(),time:editing?.time??Date.now()};
   const warning=byId('form-warning');
   try{
     if(editing && entryRaw(editing.id)!==editing.raw){
@@ -2295,10 +2535,10 @@ form.addEventListener('submit',async event=>{
     warning.textContent='Chưa lưu được. Hãy kiểm tra dung lượng và quyền lưu trữ của trình duyệt, hoặc sao chép bài trước khi đóng trang.';
     return;
   }
-  feedback=editing?'Đã cập nhật bài viết.':'Đã lưu nhật ký.';
+  const message=editing?'Đã cập nhật bài viết.':'Đã lưu nhật ký.';
   selected=day;
-  initDraft(localDay());
-  location.hash='lich-su';
+  initDraft(day);
+  byId('book-feedback').textContent=message;
 });
 byId('reset').onclick=()=>{
   if(!confirm('Xóa các lần thử cũ? Nhật ký cá nhân vẫn được giữ lại.'))return;
@@ -2541,7 +2781,7 @@ function endSession(message,navigate=true){
   accountMessage(message);
 }
 byId('logout').onclick=()=>{
-  if((note.value||otherPage.value||editing||form.elements.mood.value)&&!confirm('Đăng xuất và bỏ nội dung nhật ký chưa lưu?'))return;
+  if((hasBookDraft()||editing||form.elements.mood.value)&&!confirm('Đăng xuất và bỏ nội dung nhật ký chưa lưu?'))return;
   endSession('Bạn đã đăng xuất.');
 };
 function accountSubmit(id,handler){
@@ -2696,7 +2936,7 @@ accountSubmit('recovery-confirm-form',async()=>{
 byId('recovery-cancel').onclick=()=>{clearRecovery();accountMessage('Đã hủy tạo mã.');};
 accountSubmit('recover-account',async()=>{
   if(member)throw Error('Hãy đăng xuất tài khoản trên máy trước khi khôi phục.');
-  if((note.value||otherPage.value||form.elements.mood.value)&&!confirm('Khôi phục tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))return;
+  if((hasBookDraft()||form.elements.mood.value)&&!confirm('Khôi phục tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))return;
   const user=byId('recover-user').value.trim().toLowerCase();
   const id='umh-account-v1:'+user;
   const password=byId('recover-next').value;
@@ -2777,7 +3017,7 @@ async function unifiedLocator(email){
   return 'umh-login-v2:'+bytes64(new Uint8Array(value));
 }
 function canOpenUnified(){
-  const hasDraft=note.value||otherPage.value||editing||form.elements.mood.value;
+  const hasDraft=hasBookDraft()||editing||form.elements.mood.value;
   return !hasDraft||confirm('Đổi tài khoản sẽ bỏ phần nhật ký chưa lưu. Tiếp tục?');
 }
 accountSubmit('import-legacy-form',async()=>{
