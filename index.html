@@ -976,6 +976,22 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
   box-shadow:0 2px #fffbf2,0 3px #e1d4bd;
 }
 #upc :is(.upc-note,#upc-payload article){border-left:2px solid #aa805a}
+#upc-compose{grid-column:1/-1}
+#upc-compose fieldset{min-width:0}
+#upc-compose textarea,#upc-compose input:not([type=checkbox]),#upc-compose select{
+  width:100%;min-width:0;max-width:100%;padding:9px 12px;font:inherit;color:var(--ink);
+  background:#fffaf0;border:1px solid var(--line);border-radius:8px;
+}
+#upc-compose textarea{min-height:7rem;resize:vertical}
+#upc-compose .upc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#upc-compose .upc-export-table{overflow-x:auto}
+#upc-compose table{width:100%;border-collapse:collapse}
+#upc-compose th,#upc-compose td{padding:7px 9px;text-align:left;border:1px solid var(--line)}
+#upc-compose th{background:#eee3cd}
+#upc-compose-preview article p{white-space:pre-wrap;overflow-wrap:anywhere}
+#upc-compose-files ul{margin:0;padding-inline-start:22px}
+#upc-compose-files li+li{margin-top:8px}
+@media(max-width:620px){#upc-compose .upc-form-grid{grid-template-columns:minmax(0,1fr)}}
 #lich-su .row a[aria-current]{box-shadow:inset 0 -2px #7f593b;color:var(--ink)}
 #care-list{gap:0 26px;border-top:1px solid #cebea4}
 #care-list .exercise{
@@ -1208,7 +1224,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
   </div>
 </div>
 </section>
-<section id="dieu-khoan" class="stack" hidden><h2>Điều khoản sử dụng bản demo</h2><div class="panel stack"><p>UMH là bản thử nghiệm học tập của Nhóm 5. Bạn có thể lưu bài viết cá nhân và dùng thử ghi chú mẫu. Biểu đồ mô tả lựa chọn trong demo và không dùng để chẩn đoán.</p><p>Thông tin đăng ký tham vấn do UPC tiếp nhận qua các kênh chính thức của trường. UMH không gửi nhật ký cho UPC.</p><a href="#quyen-rieng-tu">Cách lưu và xóa nhật ký</a></div></section>
+<section id="dieu-khoan" class="stack" hidden><h2>Điều khoản sử dụng bản demo</h2><div class="panel stack"><p>UMH là bản thử nghiệm học tập của Nhóm 5. Bạn có thể lưu bài viết cá nhân và dùng thử ghi chú mẫu. Biểu đồ mô tả lựa chọn trong demo và không dùng để chẩn đoán.</p><p>UPC tiếp nhận đăng ký qua các kênh chính thức của trường. Chia sẻ nhật ký là tùy chọn. UMH tạo tệp từ phần bạn chọn. Tệp Word tải về không được mã hóa. Bạn tự đính kèm và gửi tệp qua kênh mình chọn.</p><a href="#quyen-rieng-tu">Cách lưu và xóa nhật ký</a></div></section>
 <section id="nhat-ky" class="stack" hidden>
 <div class="bk-head"><h2>Nhật ký tâm trạng</h2><div class="row"><a class="cta" href="#nhat-ky" aria-current="page">Ghi nhật ký</a><a class="secondary" href="#lich-su" id="see-history">Lịch sử &amp; biểu đồ</a></div></div>
 <p id="write-sync-status" class="muted" role="status" hidden></p>
@@ -1261,6 +1277,18 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <div class="day-summary stack"><div id="day-panel" class="panel stack"><h3 aria-live="polite" id="day-label"></h3><div id="entries"></div><div><button class="cta" id="add-day">Viết cho ngày này</button></div></div>
 <figure class="panel chart"><div><h3>Cảm xúc trong tuần</h3><p id="week-dates" class="muted"></p></div><div id="plot"></div><figcaption>Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.</figcaption></figure></div></div>
 <details class="panel"><summary>Nhật ký mẫu và các lần thử trước đây</summary><div id="old-samples"></div><p class="muted">Các mục mẫu được tách khỏi lịch và biểu đồ cá nhân.</p></details>
+<section class="panel stack" aria-labelledby="export-heading">
+  <h3 id="export-heading">Tải xuống</h3>
+  <h4>Biểu đồ tâm trạng từ trước đến nay</h4>
+  <figure class="chart" id="export-chart" hidden><div id="export-plot"></div><figcaption id="export-method"></figcaption></figure>
+  <div class="tools">
+    <button type="button" class="secondary" id="export-png" disabled>Tải biểu đồ PNG</button>
+    <button type="button" class="cta" id="export-word" disabled>Tải bản Word</button>
+  </div>
+  <label class="account-check" id="export-notes-label" hidden><input type="checkbox" id="export-notes"> Kèm nội dung nhật ký trong bản Word</label>
+  <p class="muted" id="export-word-note">Bản Word chứa biểu đồ và số liệu tổng quan. Tệp tải về không được mã hóa.</p>
+  <p id="export-status" role="status" aria-live="polite"></p>
+</section>
 </section>
 <section id="tu-cham-soc" class="stack" hidden>
 <div class="care-intro">
@@ -1293,7 +1321,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 </section>
 <section id="upc" class="stack" hidden>
 <div class="upc-intro stack"><h2>Kết nối UPC</h2>
-<p>Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể đăng ký trực tiếp với trung tâm mà không cần chia sẻ nhật ký.</p></div>
+<p>Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể đăng ký trực tiếp hoặc soạn yêu cầu tại đây. Nhật ký là phần đính kèm tùy chọn do bạn tự gửi.</p></div>
 <div class="tools" role="group" aria-label="Chọn hoạt động UPC">
 <button id="upc-book" class="secondary" aria-pressed="true">Đặt lịch tham vấn</button>
 <button id="upc-demo" class="secondary" aria-pressed="false">Mô phỏng chia sẻ</button></div>
@@ -1305,18 +1333,65 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <li><b>Điền thông tin theo yêu cầu.</b> Kiểm tra kỹ kênh liên lạc để UPC có thể phản hồi. Nếu chưa biết bắt đầu từ đâu, bạn có thể ghi ngắn gọn điều muốn trao đổi.</li>
 <li><b>Rà lại và gửi trên biểu mẫu.</b> Theo dõi phản hồi từ UPC để xác nhận thời gian và hình thức gặp. Khi cần đổi lịch, liên hệ trực tiếp với trung tâm.</li>
 </ol>
-<a class="cta" target="_blank" rel="noopener noreferrer" href="https://www.cognitoforms.com/ULISVNUHanoi/%C4%90%C4%82NGK%C3%9DTHAMV%E1%BA%A4NC%C3%81NH%C3%82NC%C3%99NGCHUY%C3%8ANGIAUPCTh%E1%BA%A5uC%E1%BA%A3m%C4%90%E1%BB%93ngH%C3%A0nhPh%C3%A1tTri%E1%BB%83n">Mở biểu mẫu chính thức</a>
+<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://www.cognitoforms.com/ULISVNUHanoi/%C4%90%C4%82NGK%C3%9DTHAMV%E1%BA%A4NC%C3%81NH%C3%82NC%C3%99NGCHUY%C3%8ANGIAUPCTh%E1%BA%A5uC%E1%BA%A3m%C4%90%E1%BB%93ngH%C3%A0nhPh%C3%A1tTri%E1%BB%83n">Mở biểu mẫu chính thức của UPC</a>
 <a href="https://fple.ulis.vnu.edu.vn/dang-ky-tham-van/" target="_blank" rel="noopener noreferrer">Xem hướng dẫn trên website ULIS</a>
 </article>
 <aside class="stack"><div class="panel stack"><h3>Các kênh liên hệ khác</h3>
-<div><b>Email</b><br><a href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></div>
+<div><b>Email</b><br><a id="upc-email-address" href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></div>
 <div><b>Gặp trực tiếp</b><br>Tầng 4, giảng đường B2, Trường Đại học Ngoại ngữ – ĐHQGHN</div>
 <a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer">Nhắn tin qua Facebook của UPC</a>
 <details><summary>Gợi ý lời nhắn xin lịch</summary><p>Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.</p></details></div>
 <div class="upc-note stack"><h3>Chuẩn bị cho buổi gặp</h3><p>Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.</p><button class="secondary" id="try-sharing">Thử mô phỏng chia sẻ</button></div></aside>
+<form id="upc-compose" class="panel stack">
+  <h3>Soạn đơn tham vấn</h3>
+  <div class="upc-form-grid">
+    <label class="field">Họ tên<input id="upc-name" autocomplete="name" maxlength="100"></label>
+    <label class="field">Mã sinh viên<input id="upc-student" autocomplete="off" maxlength="30"></label>
+    <label class="field">Thông tin liên hệ<input id="upc-contact" autocomplete="off" maxlength="100"></label>
+    <label class="field">Thời gian thuận tiện<input id="upc-availability" autocomplete="off" maxlength="120"></label>
+  </div>
+  <label class="field">Điều muốn trao đổi<textarea id="upc-message" maxlength="2000"></textarea></label>
+  <fieldset class="stack">
+    <legend>Chia sẻ kèm (tùy chọn)</legend>
+    <label class="upc-check" id="compose-word-label"><input type="checkbox" id="compose-word">Bản Word của nhật ký</label>
+    <label class="upc-check" id="compose-chart-label"><input type="checkbox" id="compose-chart">Biểu đồ tâm trạng theo phạm vi đã chọn, kèm trong Word</label>
+    <label class="upc-check"><input type="checkbox" id="compose-png">Thêm ảnh PNG biểu đồ riêng</label>
+    <label class="upc-check" id="compose-summary-label"><input type="checkbox" id="compose-summary">Chỉ gửi biểu đồ và số liệu tổng quan, không gửi nội dung chữ nhật ký</label>
+    <p class="muted" id="compose-library" hidden>Chưa tải được thư viện Word. Bạn vẫn có thể xuất PNG và đăng ký tham vấn.</p>
+    <div class="stack" id="compose-scope-panel" hidden>
+      <label class="field">Phạm vi dữ liệu<select id="compose-scope"><option value="all">Toàn bộ từ trước đến nay</option><option value="range">Khoảng ngày</option><option value="days">Chọn từng ngày</option></select></label>
+      <div class="upc-form-grid" id="compose-range" hidden><label class="field">Từ ngày<input id="compose-from" type="date"></label><label class="field">Đến ngày<input id="compose-to" type="date"></label></div>
+      <div class="stack" id="compose-calendar" hidden><label class="field">Tìm ngày<select id="compose-date"></select></label><div id="compose-days"></div></div>
+    </div>
+    <p id="compose-selection" aria-live="polite">Bạn chưa chọn dữ liệu nhật ký.</p>
+    <p class="muted">Chọn chỉ biểu đồ và số liệu nếu bạn muốn hạn chế thông tin chia sẻ.</p>
+    <button type="button" class="secondary" id="compose-preview" disabled>Xem trước</button>
+  </fieldset>
+  <section class="panel stack" id="upc-compose-preview" aria-labelledby="compose-preview-heading" hidden>
+    <h4 id="compose-preview-heading">Xem trước tệp</h4>
+    <div class="stack" id="compose-preview-body"></div>
+    <button type="button" class="secondary" id="compose-download-preview" disabled>Tải bản Word để kiểm tra</button>
+  </section>
+  <label class="upc-check" id="compose-consent-label" hidden><input type="checkbox" id="compose-consent"><span id="compose-consent-text"></span></label>
+  <div class="tools">
+    <button type="button" class="cta" id="compose-create" hidden disabled>Tạo tệp đính kèm</button>
+    <button type="submit" class="cta" id="compose-mail">Soạn email gửi UPC</button>
+    <button type="button" class="secondary" id="compose-share" hidden>Chia sẻ tệp qua ứng dụng email/Zalo…</button>
+    <button type="button" class="secondary" id="compose-clear">Xóa tất cả</button>
+  </div>
+  <p class="muted">Email không tự đính kèm tệp. Hãy đính kèm các tệp vừa tải. Nếu biểu mẫu chính thức có mục tải tệp, bạn có thể chọn tệp tại đó.</p>
+  <a id="compose-official" target="_blank" rel="noopener noreferrer">Mở biểu mẫu chính thức của UPC</a>
+  <section class="stack" id="upc-compose-files" aria-labelledby="compose-files-heading" hidden>
+    <h4 id="compose-files-heading">Tệp đính kèm đã tạo</h4>
+    <ul id="compose-files"></ul>
+    <button type="button" class="secondary" id="compose-done">Đã gửi xong, xóa bản soạn</button>
+  </section>
+  <p id="compose-status" role="status" aria-live="polite"></p>
+  <p class="muted">Với tình huống khẩn cấp, gọi <a href="tel:115">115</a> hoặc đến cơ sở y tế gần nhất.</p>
+</form>
 </div>
 <div id="upc-simulation" class="stack" hidden>
-<p class="upc-note"><b>Chỉ mô phỏng.</b> UMH không chuyển dữ liệu đến UPC và không tạo lịch hẹn. Lựa chọn của bạn sẽ được xóa khi rời mục này.</p>
+<p class="upc-note"><b>Chỉ mô phỏng.</b> Để chuẩn bị yêu cầu thật, mở mục Đặt lịch tham vấn. Lựa chọn mô phỏng được xóa khi rời mục này.</p>
 <p role="status" class="status" id="upc-alert"></p>
 <div class="upc-columns" id="upc-choose">
 <div class="panel stack">
@@ -1389,7 +1464,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
   </section>
   <aside class="about-privacy stack">
     <h3>Ai có thể xem nhật ký của bạn?</h3>
-    <p>UMH lưu nhật ký trong trình duyệt trên thiết bị bạn đang dùng. Bài viết ở chế độ khách có thể được đọc bởi người dùng chung trình duyệt. Nhật ký trong tài khoản được mã hóa bằng mật khẩu. Phần chia sẻ với UPC chỉ mô phỏng thao tác gửi. Bạn có thể đăng ký tham vấn trực tiếp mà không cần cung cấp nhật ký.</p>
+    <p>UMH lưu nhật ký trong trình duyệt trên thiết bị bạn đang dùng. Bài viết ở chế độ khách có thể được đọc bởi người dùng chung trình duyệt. Nhật ký trong tài khoản được mã hóa bằng mật khẩu. Bạn có thể đăng ký tham vấn trực tiếp. Nếu muốn chia sẻ, bạn chọn nội dung, kiểm tra tệp rồi tự đính kèm và gửi.</p>
     <a class="home-link" href="#quyen-rieng-tu">Cách lưu và xóa nhật ký</a>
   </aside>
 </section>
@@ -1397,7 +1472,8 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <h3>Ai có thể xem nhật ký?</h3>
 <p><b>Khi dùng chế độ khách</b>, người dùng chung trình duyệt có thể xem các bài của khách và dữ liệu từ bản cũ.</p>
 <p><b>Khi đăng nhập</b>, UMH mã hóa hồ sơ, cài đặt và nhật ký của tài khoản trên thiết bị. Tên đăng nhập vẫn hiển thị trong bộ nhớ trình duyệt. Hãy đăng xuất khi dùng chung máy.</p>
-<h3>Lưu trữ và chia sẻ</h3><p>Hãy dùng cùng tệp và trình duyệt để mở lại nhật ký. Đổi thiết bị, di chuyển tệp hoặc xóa dữ liệu trình duyệt có thể khiến bạn mất quyền truy cập. UMH chỉ mô phỏng gửi dữ liệu cho UPC.</p>
+<h3>Lưu trữ và chia sẻ</h3><p>Hãy dùng cùng tệp và trình duyệt để mở lại nhật ký. Đổi thiết bị, di chuyển tệp hoặc xóa dữ liệu trình duyệt có thể khiến bạn mất quyền truy cập.</p>
+<p>Chia sẻ với UPC là tùy chọn. UMH chỉ đưa dữ liệu bạn chọn vào tệp và giữ bản soạn cùng tệp đang tạo trong bộ nhớ trang. Tệp Word tải về không được mã hóa. Bạn quyết định có đính kèm và gửi qua ứng dụng email hoặc biểu mẫu của UPC hay không.</p>
 <p>Bạn cần đăng nhập lại sau khi tải lại hoặc đóng trang. Khi chọn tài khoản UMH đồng bộ, Supabase giữ bản mã nhật ký và thông tin như email xác thực, thời điểm cập nhật và dung lượng bản mã. Dùng cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.</p>
 <p>Mã khôi phục đã kích hoạt giúp đặt lại mật khẩu tài khoản trên máy khi bản dữ liệu mã hóa vẫn còn. UMH chưa hỗ trợ đặt lại mật khẩu kho đồng bộ qua email.</p>
 <a href="#tai-khoan">Quản lý tài khoản</a>
@@ -1782,6 +1858,7 @@ async function removeEntry(item){
   }catch{byId('feedback').textContent='Trình duyệt chưa cho phép xóa bài.';}
 }
 function renderHistory(){
+  window.UMHJournalExport?.refresh();
   const days=new Map();
   for(const item of records()){
     if(!days.has(item.day))days.set(item.day,[]);
@@ -2088,6 +2165,30 @@ function upcOption(group,value,label,body){
   row.append(box,content);
   return row;
 }
+function renderUpcDayPicker(container, menu, days, addOptions){
+  const previousDay=menu.value;
+  menu.replaceChildren(new Option('Tất cả ngày',''));
+  container.replaceChildren();
+  const dates=[...days.keys()].sort().reverse();
+  for(const day of dates){
+    const entries=days.get(day);
+    menu.add(new Option(upcDate(day),day));
+    const group=element('details','');
+    group.dataset.day=day;
+    group.open=day===dates[0];
+    group.append(element('summary',upcDate(day)+' · '+entries.length+' bài'));
+    addOptions(group,day,entries);
+    container.append(group);
+  }
+  if(days.has(previousDay))menu.value=previousDay;
+  menu.onchange=()=>{
+    for(const group of container.children){
+      group.hidden=Boolean(menu.value&&group.dataset.day!==menu.value);
+      if(menu.value&&!group.hidden)group.open=true;
+    }
+  };
+  menu.onchange();
+}
 function populateUpc(sampleMode){
   resetUpc();
   const restricted=member&&!member.data.allowPreview;
@@ -2103,44 +2204,30 @@ function populateUpc(sampleMode){
   const hint=byId('source-hint');
   hint.textContent=useSamples?'Ngày và nội dung dưới đây chỉ để minh họa.':'Mở một ngày để chọn từng bài hoặc chỉ thêm điểm cảm xúc. Bạn có thể chọn nhiều ngày.';
   if(restricted)hint.textContent='Chỉ dùng dữ liệu mẫu theo cài đặt quyền riêng tư của bạn.';
-  const dates=[...upcDays.keys()].sort().reverse();
-  const menu=byId('upc-date');
-  byId('upc-date-nav').hidden=!dates.length;
-  if(!dates.length){
+  byId('upc-date-nav').hidden=!upcDays.size;
+  if(!upcDays.size){
     hint.textContent=storageError?'Trình duyệt đang chặn bộ nhớ. Bạn có thể thử với dữ liệu mẫu.':'Bạn chưa có bài viết cá nhân. Hãy ghi nhật ký hoặc chọn Dùng dữ liệu mẫu để thử.';
     const link=element('a','Ghi nhật ký');
     link.href='#nhat-ky';
     byId('upc-days').append(link);
     return;
   }
-  menu.add(new Option('Tất cả ngày',''));
-  for(const day of dates){
-    const entries=upcDays.get(day);
-    menu.add(new Option(upcDate(day),day));
-    const group=element('details','');
-    group.dataset.day=day;
-    group.open=day===dates[0];
-    group.append(element('summary',upcDate(day)+' · '+entries.length+' bài'));
+  renderUpcDayPicker(byId('upc-days'),byId('upc-date'),upcDays,(group,day,entries)=>{
     group.append(upcOption(chosenDates,day,'Thêm vào biểu đồ · '+moods[entries[0].mood-1],'Chỉ chọn mức cảm xúc cuối ngày'));
     for(const item of entries){
       group.append(upcOption(chosenNotes,item.id,'Nhật ký · '+upcTime(item)+' · '+moods[item.mood-1],item.note||'Chỉ ghi tâm trạng.'));
     }
-    byId('upc-days').append(group);
-  }
+  });
 }
-byId('upc-date').onchange=event=>{
-  const value=event.target.value;
-  for(const group of byId('upc-days').children){
-    group.hidden=Boolean(value&&group.dataset.day!==value);
-    if(value&&!group.hidden)group.open=true;
-  }
-};
 function upcMode(simulate){
   byId('upc-booking').hidden=simulate;
   byId('upc-simulation').hidden=!simulate;
   byId('upc-book').setAttribute('aria-pressed',String(!simulate));
   byId('upc-demo').setAttribute('aria-pressed',String(simulate));
-  if(simulate)populateUpc(false);
+  if(simulate){
+    window.UMHUpcCompose?.reset();
+    populateUpc(false);
+  }
   else resetUpc();
 }
 function verifyUpcSelection(){
@@ -3275,6 +3362,9 @@ route();
 <script src="cloud-auth.js" defer></script>
 <script src="cloud-merge.js" defer></script>
 <script src="cloud-sync.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.umd.cjs" integrity="sha384-DUN4K8DMkxuDfzO23vSB/r3sICcVTF+ySEUvsNf4rbnP+OXDXeJ7bTmRLD87Sx7w" crossorigin="anonymous" defer></script>
+<script src="journal-export.js" defer></script>
+<script src="upc-compose.js" defer></script>
 </body></html>
 
 
