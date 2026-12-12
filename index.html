@@ -584,14 +584,7 @@ footer nav{gap:2px 20px}
  .bk-seam{position:absolute;z-index:1;top:24px;bottom:18px;left:50%;width:8px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent 31%,#775b3438 49%,#fff7d473 60%,transparent 80%)}
  .bk-seam:after{content:"";position:absolute;inset:8% 0;background:repeating-linear-gradient(0deg,transparent 0 43px,#7357369c 43px 45px,#fffae1bb 45px 46px,transparent 46px 60px);border-radius:20%}
  #entry-form .bk-edge{top:18px;bottom:22px}
- #entry-form .bk-back{left:auto;right:14px}
- #entry-form .bk-forward{right:auto;left:14px}
- #entry-form .bk-back:after{transform:rotate(135deg)}
- #entry-form .bk-forward:after{transform:rotate(-45deg)}
- #entry-form .bk-back:is(:hover,:focus-visible){background:linear-gradient(-90deg,#a58b5e3d,transparent)}
- #entry-form .bk-forward:is(:hover,:focus-visible){background:linear-gradient(90deg,#a58b5e3d,transparent)}
  #entry-form .bk-cover .bk-sheet{cursor:auto}
- #entry-form .bk-cover:has(.bk-back:enabled) .bk-right,#entry-form .bk-cover:has(.bk-forward:enabled) .bk-left{cursor:grab}
  #entry-form #note{cursor:text}
  .bk-bar{gap:9px}
  .bk-right .tools{padding-top:10px;border-top:1px solid #dccdaa75}
@@ -630,8 +623,8 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
 .leaf:focus-within .folio,.leaf:has(textarea:not(:placeholder-shown)) .folio{opacity:.65}
 #nhat-ky #entry-form .bk-edge{display:flex;width:8%;top:0;bottom:0;border:0;position:absolute;background:transparent;cursor:grab;color:#716556;align-items:center;padding:0;justify-content:flex-end;z-index:2}
 #nhat-ky #entry-form .bk-edge:disabled{display:none}
-#nhat-ky #entry-form .bk-back{right:-4.6%;left:auto}
-#nhat-ky #entry-form .bk-forward{left:-4.6%;right:auto;justify-content:flex-start}
+#nhat-ky #entry-form .bk-back{left:-4.6%;justify-content:flex-start}
+#nhat-ky #entry-form .bk-forward{right:-4.6%}
 #nhat-ky #entry-form .bk-edge:after{content:'';display:block;width:16px;height:46px;background:currentColor;clip-path:polygon(90% 0,100% 0,20% 50%,100% 100%,90% 100%,9% 50%);transform:none;border:none}
 #nhat-ky #entry-form .bk-forward:after{transform:scaleX(-1)}
 #nhat-ky #entry-form .bk-edge:hover{color:#271e11}
@@ -643,6 +636,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
 #entry-form #zoom-reset{font:500 .875rem system-ui;width:55px}
 .sk-tools svg{fill:none;stroke:currentColor;stroke-width:1.6;width:21px;height:21px;stroke-linecap:round}
 .sk-guide{text-align:center;font-size:.92rem;color:#635847;margin:12px auto 20px}
+.sk-guide-mobile{display:none}
 .sk-extra{margin:0 auto;width:min(100%,880px);display:grid;grid-template-columns:1.05fr 1fr;gap:18px 32px;padding:24px 28px;background:#fffaf19e;border:1px solid #76592e29;border-radius:22px}
 .sk-extra fieldset{border:none;padding:0;margin:0;min-width:0}
 .sk-extra legend,.sk-extra h3{font:600 1.32rem/1.3 var(--body-font);color:#443629;margin:0 0 12px;padding:0}
@@ -677,8 +671,9 @@ body:has(#nhat-ky:not([hidden])) main.wrap{max-width:none;isolation:isolate;posi
  .sk-extra{padding:17px 12px;gap:12px}
  .sk-actions{display:flex;align-items:stretch;flex-direction:column;gap:8px}
  #entry-form .sk-actions .tools{align-self:stretch}
- .sk-guide{font-size:0;margin:8px auto 14px}
- .sk-guide:after{content:"Khi viết đầy, sổ tự mở mặt kế tiếp trong cùng bài.";font-size:.875rem}
+ .sk-guide{font-size:.875rem;margin:8px auto 14px}
+ .sk-guide-desktop{display:none}
+ .sk-guide-mobile{display:inline}
  .sk-extra legend,.sk-extra h3{font-size:1.17rem}
  #nhat-ky .sk-extra .moods label{font-size:.82rem}
  #nhat-ky #bk-topics button{font-size:.83rem}
@@ -858,6 +853,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 #nhat-ky #bk-cover{
   --page-paper:#fbf6eb;--page-ink:#473b30;--shade:0;
   width:min(100%,var(--book-w,1050px));border-radius:20px;
+  touch-action:pan-y pinch-zoom;
 }
 #bk-cover::before,#bk-cover::after{display:none}
 .sk-cast{position:absolute;pointer-events:none;z-index:-1}
@@ -1245,7 +1241,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
 <button type="button" id="zoom-reset" aria-label="Đặt lại kích thước">100%</button>
 <button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-</div><p class="sk-guide">Viết từ mặt trái sang mặt phải. Sang ngày sau bằng nút ngày hoặc kéo mép trái sang phải.</p>
+</div><p class="sk-guide"><span class="sk-guide-desktop">Kéo mép trái sang phải để xem ngày cũ. Kéo mép phải sang trái để đến ngày mới hơn.</span><span class="sk-guide-mobile">Vuốt mép trang sang phải để xem ngày cũ, sang trái để đến ngày mới hơn.</span></p>
 <div class="tools bk-faces" aria-label="Lật mặt giấy trong bài"><button type="button" class="secondary" id="face-prev">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next">Mặt sau</button></div>
 <p id="book-feedback" class="status" role="status"></p>
 <div class="sk-extra"><fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
@@ -2517,7 +2513,7 @@ function attachMouseBook(){
     const edge=document.createElement('button');
     edge.type='button';edge.className='bk-edge '+(dir<0?'bk-back':'bk-forward');
     edge.id=dir<0?'bk-back':'bk-forward';
-    edge.title=dir<0?'Kéo sang trái hoặc bấm để về ngày trước':'Kéo sang phải hoặc bấm để đến ngày sau';
+    edge.title=dir<0?'Kéo mép trái sang phải hoặc bấm để về ngày trước':'Kéo mép phải sang trái hoặc bấm để đến ngày sau';
     edge.setAttribute('aria-label',edge.title);
     edge.onclick=()=>{if(!sheetDrag&&!skipEdgeClick)stepBook(dir)};
     cover.append(edge);
@@ -2526,7 +2522,9 @@ function attachMouseBook(){
     if(!deskWide()||e.pointerType!=='mouse'||e.button!==0||!e.isPrimary||sheetDrag||bookTarget)return;
     const edge=e.target.closest('.bk-edge');
     if(!edge&&e.target.closest('textarea,button,label,a,details,input,select,summary,h3,legend,p,form [contenteditable]'))return;
-    const rect=deskLayer.getBoundingClientRect(),dir=e.clientX<rect.left+rect.width/2?1:-1;
+    const rect=deskLayer.getBoundingClientRect();
+    const fromLeft=edge?edge.id==='bk-back':e.clientX<rect.left+rect.width/2;
+    const dir=fromLeft?-1:1;
     if(byId(dir<0?'bk-prev':'bk-next').disabled)return;
     const old=writeDay.value;
     if(!old)return;
@@ -2538,12 +2536,12 @@ function attachMouseBook(){
   });
   cover.addEventListener('pointermove',e=>{
     const d=sheetDrag;if(!d||d.id!==e.pointerId)return;
-    const dist=(e.clientX-d.x)*d.dir;
+    const dist=(d.x-e.clientX)*d.dir;
     if(!d.moved&&Math.hypot(dist,e.clientY-d.y)<5)return;
     if(!d.moved){
-      d.moved=true;prepareSheet(-d.dir);cover.classList.add('bk-grabbing');
+      d.moved=true;prepareSheet(d.dir);cover.classList.add('bk-grabbing');
     }
-    d.speed=(e.clientX-d.last)*d.dir/Math.max(1,e.timeStamp-d.time);
+    d.speed=(d.last-e.clientX)*d.dir/Math.max(1,e.timeStamp-d.time);
     d.last=e.clientX;d.time=e.timeStamp;
     d.p=Math.acos(1-2*bound(dist/(d.width*.94)))/Math.PI;
     if(deskScene&&!deskFrame)deskFrame=requestAnimationFrame(()=>{deskFrame=0;if(sheetDrag===d)paintSheet(d.p)});
@@ -2624,7 +2622,7 @@ function daysToTurn(from,to){
   }));
 }
 function playBookTurn(direction,duration,done){
-  prepareSheet(-direction);
+  prepareSheet(direction);
   finishSheet(0,1,done,duration);
 }
 function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null}={}){
@@ -2685,7 +2683,7 @@ cover.addEventListener('touchend',event=>{
   if(!bookStart)return;
   const [x,y]=bookStart;bookStart=null;
   const t=event.changedTouches[0],dx=t.clientX-x;
-  if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?1:-1);
+  if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(t.clientY-y)&&!window.getSelection()?.toString())stepBook(dx>0?-1:1);
 },{passive:true});
 document.addEventListener('keydown',event=>{
   if(!isBookRoute()||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
