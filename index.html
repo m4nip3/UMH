@@ -820,6 +820,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
     <label class="field">Email<input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="field">Mật khẩu<input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
     <label class="field" id="cloud-confirm-row" hidden>Nhập lại mật khẩu<input id="cloud-confirm" type="password" autocomplete="new-password"></label>
+    <p id="cloud-email-help" class="muted" hidden>Bản thử gửi thư xác nhận đến email thuộc tổ chức UMH Lab. Nếu email đã xác nhận, chọn Đăng nhập.</p>
     <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.</label>
     <button class="cta" id="cloud-submit">Đăng nhập UMH</button>
     <a href="#nhat-ky">Dùng thử với tư cách khách</a>
@@ -922,6 +923,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 <section id="dieu-khoan" class="stack" hidden><h2>Điều khoản sử dụng bản demo</h2><div class="panel stack"><p>UMH là bản thử nghiệm học tập của Nhóm 5. Bạn có thể lưu bài viết cá nhân và dùng thử ghi chú mẫu. Biểu đồ mô tả lựa chọn trong demo và không dùng để chẩn đoán.</p><p>Thông tin đăng ký tham vấn do UPC tiếp nhận qua các kênh chính thức của trường. UMH không gửi nhật ký cho UPC.</p><a href="#quyen-rieng-tu">Cách lưu và xóa nhật ký</a></div></section>
 <section id="nhat-ky" class="stack" hidden>
 <div class="bk-head"><h2>Nhật ký tâm trạng</h2><div class="row"><a class="cta" href="#nhat-ky" aria-current="page">Ghi nhật ký</a><a class="secondary" href="#lich-su" id="see-history">Lịch sử &amp; biểu đồ</a></div></div>
+<p id="write-sync-status" class="muted" role="status" hidden></p>
 <form id="entry-form">
 <div class="bk-bar">
 <button type="button" class="bk-arrow" id="bk-prev" aria-label="Ngày trước" title="Ngày trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -954,6 +956,10 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
 </form></section>
 <section id="lich-su" class="stack" hidden>
 <h2>Lịch sử &amp; biểu đồ</h2><p class="status" id="feedback" role="status"></p>
+<div id="history-sync" class="tools" hidden>
+  <span id="history-sync-status" class="muted" role="status"></span>
+  <button id="history-sync-now" class="secondary" type="button" disabled>Đồng bộ ngay</button>
+</div>
 <div class="row"><a class="secondary" href="#nhat-ky">Ghi nhật ký</a><a class="cta" href="#lich-su" aria-current="page">Lịch sử &amp; biểu đồ</a></div>
 <div class="diary-grid">
 <div class="panel stack">

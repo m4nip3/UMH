@@ -4,9 +4,15 @@
   const local = window.UMHLocalVault;
   const merge = window.UMHCloudMerge;
   const panel = byId('sync-panel');
+  const pullInterval = 20000;
   let active = null, timer, busy = false, retryDelay = 3000;
   let revision = 0;
-  const feedback = message => { byId('sync-status').textContent = message; };
+  function feedback(message) {
+    for (const id of ['sync-status','write-sync-status','history-sync-status']) {
+      const node = byId(id);
+      if (node.textContent !== message) node.textContent = message;
+    }
+  }
   function localAccount() {
     const account = local.current();
     if (!account?.envelope) throw new Error('Hãy mở tài khoản trên máy đã nâng cấp lên v2.');
@@ -15,8 +21,11 @@
   function refresh() {
     const available = Boolean(window.UMHEmailSession && local.current()?.unified);
     byId('sync-nav').hidden = !available;
+    byId('write-sync-status').hidden = !available;
+    byId('history-sync').hidden = !available;
     if (!available) panel.hidden = true;
     byId('sync-now').disabled = busy || !active;
+    byId('history-sync-now').disabled = busy || !active;
     byId('sync-off').disabled = !active;
     byId('sync-erase').disabled = busy;
     byId('sync-connect-button').disabled = busy || !!active;
@@ -73,6 +82,10 @@
     clearTimeout(timer);
     if (active) timer = setTimeout(() => busy ? schedule() : void runSync(), delay);
   }
+  function reportSynced(conflicts) {
+    feedback('Đã đồng bộ lúc ' + new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' }) +
+      (conflicts ? '. Đã giữ riêng ' + conflicts + ' bản xung đột trong Lịch sử.' : '.'));
+  }
   async function apply(context, row) {
     const account = localAccount();
     const binding = account.data.cloudSync || emptyBinding(context);
@@ -97,8 +110,11 @@
       if (!await change(context.email, 'save', row, blob, () => current(context))) return false;
     }
     if (differs && current(context)) local.redraw();
-    feedback('Đã đồng bộ lúc ' + new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' }) +
-      (material.conflicts ? '. Đã giữ riêng ' + material.conflicts + ' bản xung đột trong Lịch sử.' : '.'));
+    if (!current(context)) return false;
+    context.lastVersion = push ? null : row.version;
+    context.lastEntries = differs ? material.entries : account.data.entries;
+    context.conflicts = material.conflicts;
+    reportSynced(material.conflicts);
     return true;
   }
   async function runSync() {
@@ -106,7 +122,7 @@
     if (!context || busy) return;
     busy = true;
     refresh();
-    feedback('Đang đồng bộ…');
+    if (!context.lastEntries || local.current().data.entries !== context.lastEntries) feedback('Đang đồng bộ…');
     try {
       if (navigator.onLine === false) throw new Error('offline');
       for (let attempt = 0; attempt < 3 && current(context); attempt++) {
@@ -117,7 +133,18 @@
           feedback('Bản đám mây đã bị xóa hoặc thay thế. Nhật ký trên máy vẫn còn. Hãy chủ động kết nối lại nếu muốn.');
           return;
         }
-        if (await apply(context, row)) { retryDelay = 3000; return; }
+        if (row.version === context.lastVersion && local.current()?.data.entries === context.lastEntries) {
+          reportSynced(context.conflicts || 0);
+          retryDelay = 3000;
+          if (!document.hidden) schedule(pullInterval);
+          return;
+        }
+        if (await apply(context, row)) {
+          retryDelay = 3000;
+          if (!document.hidden && local.current()?.data.entries === context.lastEntries) schedule(pullInterval);
+          else if (!document.hidden) schedule(0);
+          return;
+        }
       }
       if (current(context)) throw new Error('Retry');
     } catch (error) {
@@ -178,9 +205,12 @@
           return;
         }
         cloud = await local.createCloud(email.uid, password);
-        if (!await change(email, 'init', row, JSON.parse(cloud.raw), stillAllowed)) throw new Error('Changed');
+        // Two devices can open a fresh account at once. Read the winner's vault either way.
+        await change(email, 'init', row, JSON.parse(cloud.raw), stillAllowed);
+        const expectedGeneration = row?.generation;
         row = await read(email);
         if (!row?.blob) throw new Error('Missing');
+        if (expectedGeneration && row.generation !== expectedGeneration) throw new Error('Generation changed');
         cloud = await local.unlockCloud(email.uid, row.blob, password);
       }
       if (!stillAllowed()) return;
@@ -230,7 +260,9 @@
       feedback('Chưa mở được kho đồng bộ. Hãy thử lại.');
     }
   });
-  byId('sync-now').onclick = () => { clearTimeout(timer); void runSync(); };
+  const syncNow = () => { clearTimeout(timer); void runSync(); };
+  byId('sync-now').onclick = syncNow;
+  byId('history-sync-now').onclick = syncNow;
   byId('sync-off').onclick = async () => {
     stop();
     const account = local.current();
@@ -259,8 +291,18 @@
   };
   for (const type of ['umh-local-lock', 'umh-email-session', 'pagehide']) window.addEventListener(type, stop);
   window.addEventListener('umh-local-open', refresh);
-  window.addEventListener('umh-local-entry', () => schedule());
+  window.addEventListener('umh-local-entry', () => {
+    if (active) feedback('Đã lưu trên máy. Đang chờ đồng bộ…');
+    schedule();
+  });
   window.addEventListener('online', () => schedule(0));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(0); });
+  window.addEventListener('offline', () => {
+    if (!active) return;
+    clearTimeout(timer);
+    feedback('Ngoại tuyến. Nhật ký vẫn lưu trên máy.');
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && navigator.onLine !== false) schedule(0);
+  });
   refresh();
 })();

@@ -94,6 +94,7 @@
     byId('cloud-consent').required = register;
     byId('cloud-password').autocomplete = register ? 'new-password' : 'current-password';
     byId('cloud-confirm-row').hidden = !register;
+    byId('cloud-email-help').hidden = !register;
     byId('cloud-confirm').required = register;
     byId('cloud-submit').textContent = register ? 'Tạo tài khoản UMH' : 'Đăng nhập UMH';
     byId('cloud-password').value = '';
