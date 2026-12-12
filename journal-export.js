@@ -108,7 +108,33 @@
     }
   }
 
-  async function createWord(report, { png, includeNotes = false, fullName = '', studentCode = '', exportedDay } = {}) {
+  function reportText(report, { fullName = '', studentCode = '', exportedDay = localDay() } = {}) {
+    return {
+      title: TITLE,
+      metadata: [
+        fullName.trim() && 'Họ tên ' + fullName.trim(),
+        studentCode.trim() && 'Mã sinh viên ' + studentCode.trim(),
+        'Khoảng ngày ' + dayLabel(report.start.day) + ' – ' + dayLabel(report.end.day),
+        'Ngày xuất ' + dayLabel(exportedDay)
+      ].filter(Boolean),
+      summary: [
+        report.days.size + ' ngày có ghi, ' + report.entries.length + ' bài. Trung bình các mức cuối ngày là ' + number.format(report.average) + '/5.',
+        'Mức thấp nhất ' + report.lowest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.lowDay) + '.',
+        'Mức cao nhất ' + report.highest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.highDay) + '.'
+      ],
+      counts: report.counts.map((count, index) => [(index + 1) + ' ' + LEVELS[index], count]),
+      points: report.points.map(point => [point.label, number.format(point.score), point.count]),
+      scale: 'Thang cảm xúc gồm ' + LEVELS.map((label, i) => (i + 1) + ' ' + label.toLowerCase()).join(', ') + '.'
+    };
+  }
+
+  const entryDate = day => fullDate.format(Date.parse(day));
+  function entryTitle(item) {
+    const topic = typeof item.topic === 'string' && item.topic.trim() ? ', chủ đề ' + item.topic.trim() : '';
+    return time.format(item.time) + ', ' + LEVELS[item.mood - 1] + topic;
+  }
+
+  async function createWord(report, { png, includeChart = true, includeNotes = false, fullName = '', studentCode = '', exportedDay } = {}) {
     if (!report || !window.docx) throw new Error('Word export unavailable');
     const { Document, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, Footer,
       PageNumber, HeadingLevel, WidthType, Packer } = window.docx;
@@ -120,43 +146,40 @@
       }))
     });
     const table = (widths, rows) => new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, columnWidths: widths, rows });
-    const children = [heading(TITLE, HeadingLevel.TITLE)];
-    if (fullName.trim()) children.push(line('Họ tên ' + fullName.trim()));
-    if (studentCode.trim()) children.push(line('Mã sinh viên ' + studentCode.trim()));
-    children.push(
-      line('Khoảng ngày ' + dayLabel(report.start.day) + ' – ' + dayLabel(report.end.day)),
-      line('Ngày xuất ' + dayLabel(exportedDay || localDay())),
+    const text = reportText(report, { fullName, studentCode, exportedDay });
+    const children = [
+      heading(text.title, HeadingLevel.TITLE),
+      ...text.metadata.map(line),
       heading('Tổng quan'),
-      line(report.days.size + ' ngày có ghi, ' + report.entries.length + ' bài. Trung bình các mức cuối ngày là ' + number.format(report.average) + '/5.'),
-      line('Mức thấp nhất ' + report.lowest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.lowDay) + '.'),
-      line('Mức cao nhất ' + report.highest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.highDay) + '.'),
+      ...text.summary.map(line),
       table([5000, 4060], [
         row(['Mức cảm xúc', 'Số ngày'], true),
-        ...report.counts.map((count, index) => row([(index + 1) + ' ' + LEVELS[index], count]))
-      ]),
-      heading('Biểu đồ tâm trạng'),
-      line(report.method),
-      line('Thang cảm xúc gồm ' + LEVELS.map((label, i) => (i + 1) + ' ' + label.toLowerCase()).join(', ') + '.')
-    );
-    const image = png || await chartPng(report);
-    children.push(new Paragraph({children: [new ImageRun({
-      type: 'png', data: new Uint8Array(await image.arrayBuffer()),
-      transformation: { width: 590, height: Math.round(590 * HEIGHT / WIDTH) },
-      altText: { name: 'Biểu đồ UMH', title: 'Biểu đồ tâm trạng', description: report.method }
-    })]}));
-    const pointRows = [row(['Ngày hoặc khoảng ngày', 'Mức / 5', 'Số ngày có ghi'], true)];
-    for (const point of report.points) pointRows.push(row([point.label, number.format(point.score), point.count]));
-    children.push(table([5050, 1650, 2360], pointRows));
+        ...text.counts.map(values => row(values))
+      ])
+    ];
+    if (includeChart) {
+      const image = png || await chartPng(report);
+      children.push(
+        heading('Biểu đồ tâm trạng'),
+        line(report.method),
+        line(text.scale),
+        new Paragraph({ children: [new ImageRun({
+          type: 'png', data: new Uint8Array(await image.arrayBuffer()),
+          transformation: { width: 590, height: Math.round(590 * HEIGHT / WIDTH) },
+          altText: { name: 'Biểu đồ UMH', title: 'Biểu đồ tâm trạng', description: report.method }
+        })] }),
+        table([5050, 1650, 2360], [row(['Ngày hoặc khoảng ngày', 'Mức / 5', 'Số ngày có ghi'], true), ...text.points.map(values => row(values))])
+      );
+    }
 
     if (includeNotes) {
       children.push(new Paragraph({ text: 'Nhật ký chi tiết', heading: HeadingLevel.HEADING_1, pageBreakBefore: true }));
       let processed = 0;
       for (const [day, items] of report.days) {
-        children.push(heading(fullDate.format(Date.parse(day)), HeadingLevel.HEADING_2));
+        children.push(heading(entryDate(day), HeadingLevel.HEADING_2));
         for (const item of items) {
-          const topic = typeof item.topic === 'string' && item.topic.trim() ? ', chủ đề ' + item.topic.trim() : '';
           children.push(new Paragraph({ keepNext: true, children: [
-            new TextRun({ text: time.format(item.time) + ', ' + LEVELS[item.mood - 1] + topic, bold: true })
+            new TextRun({ text: entryTitle(item), bold: true })
           ] }));
           for (const paragraph of (item.note || 'Chỉ ghi cảm xúc.').split(/\r?\n/)) children.push(line(paragraph));
           if (++processed % 40 === 0) await yieldToBrowser();
@@ -257,6 +280,6 @@
   window.addEventListener('hashchange', () => { if (!inHistory()) refresh(); });
   window.addEventListener('umh-local-lock', () => { revision++; });
   window.addEventListener('umh-local-open', () => { revision++; });
-  window.UMHJournalExport = Object.freeze({ buildReport, chartSvg, chartPng, createWord, refresh });
+  window.UMHJournalExport = Object.freeze({ buildReport, chartSvg, chartPng, createWord, reportText, entryDate, entryTitle, refresh });
   refresh();
 })();
