@@ -1172,6 +1172,18 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <div class="day-summary stack"><div id="day-panel" class="panel stack"><h3 aria-live="polite" id="day-label"></h3><div id="entries"></div><div><button class="cta" id="add-day">Viết cho ngày này</button></div></div>
 <figure class="panel chart"><div><h3>Cảm xúc trong tuần</h3><p id="week-dates" class="muted"></p></div><div id="plot"></div><figcaption>Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.</figcaption></figure></div></div>
 <details class="panel"><summary>Nhật ký mẫu và các lần thử trước đây</summary><div id="old-samples"></div><p class="muted">Các mục mẫu được tách khỏi lịch và biểu đồ cá nhân.</p></details>
+<section class="panel stack" aria-labelledby="export-heading">
+  <h3 id="export-heading">Tải xuống</h3>
+  <h4>Biểu đồ tâm trạng từ trước đến nay</h4>
+  <figure class="chart" id="export-chart" hidden><div id="export-plot"></div><figcaption id="export-method"></figcaption></figure>
+  <div class="tools">
+    <button type="button" class="secondary" id="export-png" disabled>Tải biểu đồ PNG</button>
+    <button type="button" class="cta" id="export-word" disabled>Tải bản Word</button>
+  </div>
+  <label class="account-check" id="export-notes-label" hidden><input type="checkbox" id="export-notes"> Kèm nội dung nhật ký trong bản Word</label>
+  <p class="muted" id="export-word-note">Bản Word chứa biểu đồ và số liệu tổng quan. Tệp tải về không được mã hóa.</p>
+  <p id="export-status" role="status" aria-live="polite"></p>
+</section>
 </section>
 <section id="tu-cham-soc" class="stack" hidden>
 <div class="care-intro">
@@ -1687,6 +1699,7 @@ async function removeEntry(item){
   }catch{byId('feedback').textContent='Trình duyệt chưa cho phép xóa bài.';}
 }
 function renderHistory(){
+  window.UMHJournalExport?.refresh();
   const days=new Map();
   for(const item of records()){
     if(!days.has(item.day))days.set(item.day,[]);
@@ -3118,6 +3131,8 @@ route();
 <script src="cloud-auth.js" defer></script>
 <script src="cloud-merge.js" defer></script>
 <script src="cloud-sync.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.umd.cjs" integrity="sha384-DUN4K8DMkxuDfzO23vSB/r3sICcVTF+ySEUvsNf4rbnP+OXDXeJ7bTmRLD87Sx7w" crossorigin="anonymous" defer></script>
+<script src="journal-export.js" defer></script>
 </body></html>
 
 
