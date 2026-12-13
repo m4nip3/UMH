@@ -600,6 +600,10 @@
     "upcRef.chart": ["Biểu đồ diễn biến chỉ số cảm xúc (theo nhật ký đã tích chia sẻ)","Mood trends for the selected journal entries"],
     "upcRef.chartEmpty": ["Chưa tích chọn nhật ký chia sẻ","No journal entries selected"],
     "upcRef.chartEmptyHelp": ["Hãy chọn ít nhất một nhật ký ở mục 1 để hiển thị biểu đồ.","Select at least one journal entry in step 1 to see the chart."],
+    "upcRef.pdf": ["Tải phiếu PDF (.pdf)", "Download sheet (PDF)"],
+    "upcRef.pdfBusy": ["Đang tạo phiếu PDF…", "Creating the PDF…"],
+    "upcRef.pdfFailed": ["Chưa tạo được PDF. Bạn có thể thử lại hoặc sao chép nội dung phiếu.", "The PDF could not be created. Try again or copy the sheet content."],
+    "upcRef.pdfChanged": ["Bản xem trước vừa thay đổi. Hãy tải lại PDF để lấy đúng lựa chọn mới.", "The preview changed. Download the PDF again for the new selection."],
     "upcRef.html": ["Tải bản HTML (.html)","Download HTML (.html)"],
     "upcRef.copy": ["Sao chép nội dung","Copy content"],
     "upcRef.txt": ["Tải bản TXT (.txt)","Download TXT (.txt)"],
@@ -3192,7 +3196,8 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
         </div>
         <div id="upc-ref-payload" class="ref-payload ref-stack"></div>
         <div class="ref-tools">
-          <button type="button" class="ref-cta" id="upc-ref-html" disabled><span aria-hidden="true">📄</span><span data-i18n="upcRef.html">Tải bản HTML (.html)</span></button>
+          <button type="button" class="ref-cta" id="upc-ref-pdf" disabled><span aria-hidden="true">⬇</span><span data-i18n="upcRef.pdf">Tải phiếu PDF (.pdf)</span></button>
+          <button type="button" class="ref-secondary" id="upc-ref-html" disabled><span aria-hidden="true">📄</span><span data-i18n="upcRef.html">Tải bản HTML (.html)</span></button>
           <button type="button" class="ref-secondary" id="upc-ref-copy" disabled><span aria-hidden="true">📋</span><span data-i18n="upcRef.copy">Sao chép nội dung</span></button>
           <button type="button" class="ref-secondary" id="upc-ref-txt" disabled><span aria-hidden="true">⬇</span><span data-i18n="upcRef.txt">Tải bản TXT (.txt)</span></button>
         </div>
@@ -6833,7 +6838,7 @@ window.addEventListener('umh-language-change',()=>{
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
 <script src="journal-export.js?v=c3" defer></script>
 <script src="upc-compose.js?v=compact-tools" defer></script>
-<script src="upc-reference.js?v=notebook" defer></script>
+<script src="upc-reference.js?v=pdf" defer></script>
 </body></html>
 
 

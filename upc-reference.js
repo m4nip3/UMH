@@ -16,10 +16,14 @@
   const status = byId('upc-ref-export-status');
   const formStatus = byId('upc-ref-form-status');
   const actions = ['upc-ref-html', 'upc-ref-copy', 'upc-ref-txt'].map(byId);
+  const pdfButton = byId('upc-ref-pdf');
   const topics = ['Study', 'Stress', 'Future', 'Relationships'];
   const selectedTopics = new Set();
   const selectedEntries = new Map();
   let range = '7';
+  let previewVersion = 0;
+  let hasContents = false;
+  let pdfBusy = false;
 
   function canSeeJournal() {
     const privacy = document.documentElement.dataset.screenPrivacy;
@@ -173,9 +177,12 @@
   }
 
   function renderPreview() {
+    previewVersion++;
     const { topics: chosenTopics, entries } = choices();
     const report = reportFor(entries);
     const count = entries.length + chosenTopics.length;
+    hasContents = count > 0;
+    pdfButton.disabled = pdfBusy || !hasContents;
     i18n.write(byId('upc-ref-count'), 'upcRef.count', { n: count });
     byId('upc-ref-required').hidden = count > 0;
     for (const button of actions) button.disabled = !count;
@@ -196,7 +203,7 @@
     if (note.value.trim()) parts.push(card(t('upcRef.note'), [note.value.trim()]));
     payload.replaceChildren(...parts);
     i18n.write(status, '');
-    return count > 0;
+    return hasContents;
   }
 
   function plainText() {
@@ -233,7 +240,8 @@
   }
 
   function download(content, type, extension) {
-    const url = URL.createObjectURL(new Blob([content], { type }));
+    const file = content instanceof Blob ? content : new Blob([content], { type });
+    const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
     link.download = 'UMH-UPC-' + localDay() + '.' + extension;
@@ -284,6 +292,34 @@
   };
   actions[2].onclick = () => {
     if (renderPreview()) download(plainText(), 'text/plain;charset=utf-8', 'txt');
+  };
+
+  pdfButton.onclick = async () => {
+    if (pdfBusy || !renderPreview()) return;
+    const version = previewVersion;
+    const articles = [...payload.children].map(article => [...article.children].map(line => line.textContent));
+    const svg = plot.firstElementChild;
+    const chart = svg ? {
+      svg: svg.cloneNode(true),
+      title: t('upcRef.chart'),
+      average: byId('upc-ref-average').textContent,
+      caption: byId('upc-ref-chart-help').textContent,
+    } : null;
+    pdfBusy = true;
+    pdfButton.disabled = true;
+    i18n.write(status, 'upcRef.pdfBusy');
+    try {
+      const { makeUpcPdf } = await import('./upc-pdf.js');
+      const file = await makeUpcPdf({ articles, chart });
+      if (location.hash !== '#upc') return;
+      if (version === previewVersion) download(file, 'application/pdf', 'pdf');
+      else i18n.write(status, 'upcRef.pdfChanged');
+    } catch {
+      if (location.hash === '#upc' && version === previewVersion) i18n.write(status, 'upcRef.pdfFailed');
+    } finally {
+      pdfBusy = false;
+      pdfButton.disabled = !hasContents;
+    }
   };
 
   byId('upc-ref-copy-form').onclick = async () => {
