@@ -8,6 +8,8 @@
   const rangeButtons = [...panel.querySelectorAll('[data-range]')];
   const dateInput = byId('upc-ref-date');
   const note = byId('upc-ref-note');
+  const journal = byId('upc-ref-journal');
+  const summary = byId('upc-ref-summary');
   const chartOnly = byId('upc-ref-chart-only');
   const withNotes = byId('upc-ref-with-notes');
   const includeChart = byId('upc-ref-include-chart');
@@ -180,18 +182,27 @@
     previewVersion++;
     const { topics: chosenTopics, entries } = choices();
     const report = reportFor(entries);
-    const count = entries.length + chosenTopics.length;
-    hasContents = count > 0;
+    const message = note.value.trim();
+    const includesText = withNotes.checked && entries.some(entry => entry.note.trim());
+    hasContents = entries.length > 0 || chosenTopics.length > 0 || !!message;
     pdfButton.disabled = pdfBusy || !hasContents;
-    i18n.write(byId('upc-ref-count'), 'upcRef.count', { n: count });
-    byId('upc-ref-required').hidden = count > 0;
-    for (const button of actions) button.disabled = !count;
-    byId('upc-ref-chart').hidden = !showChart();
+    byId('upc-ref-required').hidden = hasContents;
+    for (const button of actions) button.disabled = !hasContents;
+    summary.hidden = !hasContents;
+    const details = [
+      t('upcRef.summaryTopics', { n: chosenTopics.length }),
+      t('upcRef.summaryDays', { n: new Set(entries.map(entry => entry.day)).size }),
+      t(report ? 'upcRef.summaryChart' : 'upcRef.summaryNoChart'),
+      t(includesText ? 'upcRef.summaryText' : 'upcRef.summaryNoText'),
+    ];
+    if (message) details.push(t('upcRef.summaryMessage'));
+    byId('upc-ref-export-summary').textContent = details.join(' · ');
+    byId('upc-ref-chart').hidden = !report;
     byId('upc-ref-chart-option').hidden = chartOnly.checked;
     byId('upc-ref-share-help').hidden = !chartOnly.checked;
     const badge = byId('upc-ref-average');
-    badge.textContent = report ? chartAverage(report) : t('upcRef.chartEmpty');
-    byId('upc-ref-chart-help').textContent = report ? report.method : t('upcRef.chartEmptyHelp');
+    badge.textContent = report ? chartAverage(report) : '';
+    byId('upc-ref-chart-help').textContent = report?.method ?? '';
     plot.replaceChildren(...(report ? [chartSvg(report)] : []));
 
     const date = dateInput.value ? upcDate(dateInput.value) : t('upcRef.flexible');
@@ -200,7 +211,7 @@
     if (withNotes.checked && entries.length) {
       parts.push(...entries.map(entry => card(entryTitle(entry), [entry.note || t('upcRef.noNotes')])));
     }
-    if (note.value.trim()) parts.push(card(t('upcRef.note'), [note.value.trim()]));
+    if (message) parts.push(card(t('upcRef.note'), [message]));
     payload.replaceChildren(...parts);
     i18n.write(status, '');
     return hasContents;
@@ -262,6 +273,7 @@
     selectedTopics.clear();
     selectedEntries.clear();
     range = '7';
+    journal.open = false;
     dateInput.value = '';
     note.value = '';
     chartOnly.checked = true;
@@ -269,6 +281,19 @@
     i18n.write(formStatus, '');
     render();
   }
+
+  function goTo(id) {
+    const target = byId(id);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }
+
+  byId('upc-ref-prepare').onclick = () => goTo('upc-ref-choose');
+  byId('upc-ref-preview-jump').onclick = () => goTo('upc-ref-review-title');
+  byId('upc-ref-edit').onclick = () => {
+    journal.open = true;
+    goTo('upc-ref-journal-summary');
+  };
 
   for (const button of rangeButtons) button.onclick = () => {
     range = button.dataset.range;
