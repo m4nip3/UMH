@@ -5,6 +5,7 @@
   const merge = window.UMHCloudMerge;
   const panel = byId('sync-panel');
   const pullInterval = 20000;
+  const pendingMessage = 'Đã lưu trên máy. Đang chờ đồng bộ…';
   let active = null, timer, busy = false, retryDelay = 3000;
   let revision = 0;
   function feedback(message) {
@@ -114,7 +115,6 @@
     context.lastVersion = push ? null : row.version;
     context.lastEntries = differs ? material.entries : account.data.entries;
     context.conflicts = material.conflicts;
-    reportSynced(material.conflicts);
     return true;
   }
   async function runSync() {
@@ -140,9 +140,16 @@
           return;
         }
         if (await apply(context, row)) {
+          if (!current(context)) return;
           retryDelay = 3000;
-          if (!document.hidden && local.current()?.data.entries === context.lastEntries) schedule(pullInterval);
-          else if (!document.hidden) schedule(0);
+          // The user can save again while the previous cloud write is in flight.
+          if (local.current().data.entries !== context.lastEntries) {
+            feedback(pendingMessage);
+            schedule(0);
+          } else {
+            reportSynced(context.conflicts);
+            if (!document.hidden) schedule(pullInterval);
+          }
           return;
         }
       }
@@ -292,8 +299,9 @@
   for (const type of ['umh-local-lock', 'umh-email-session', 'pagehide']) window.addEventListener(type, stop);
   window.addEventListener('umh-local-open', refresh);
   window.addEventListener('umh-local-entry', () => {
-    if (active) feedback('Đã lưu trên máy. Đang chờ đồng bộ…');
-    schedule();
+    if (!active) return;
+    feedback(pendingMessage);
+    schedule(0);
   });
   window.addEventListener('online', () => schedule(0));
   window.addEventListener('offline', () => {
