@@ -578,7 +578,20 @@
     "exercise.words.chooseBody": ["Ngồi thoải mái, thả lỏng hàm và vai. Bạn có thể dùng hai từ “nhẹ” và “nhàng”.", "Sit comfortably and relax your jaw and shoulders. Try two simple words such as “soft” and “slow.”"],
     "exercise.words.inBody": ["Hít vào êm, thầm nhắc “nhẹ”. Nếu tâm trí đi nơi khác, quay về từ này.", "Breathe in gently and silently say “soft.” If your mind wanders, return to that word."],
     "exercise.words.outBody": ["Thở ra từ từ, thầm nhắc “nhàng”. Để vai hạ xuống tự nhiên.", "Breathe out slowly and silently say “slow.” Let your shoulders drop naturally."],
-    "upc.intro": ["Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể mở biểu mẫu đăng ký của ULIS hoặc soạn email kèm nhật ký tùy chọn trong UMH.", "The ULIS counseling center, Trung tâm Tư vấn và Phát triển Cá nhân, supports students through individual appointments. Open the ULIS booking form or draft an email in UMH with optional journal attachments."],
+    "upc.intro": ["Đăng ký tham vấn cá nhân với Trung tâm Tư vấn và Phát triển Cá nhân của ULIS.", "Request an individual appointment with the ULIS counseling center."],
+    "upc.bookingPrimary": ["Mở Google Form đặt lịch", "Open booking form"],
+    "upc.copyForm": ["Sao chép link", "Copy form link"],
+    "upc.linkCopied": ["Đã sao chép link Google Form.", "Booking form link copied."],
+    "upc.copyFormError": ["Bạn có thể dùng nút Mở Google Form đặt lịch.", "You can use the Open booking form button."],
+    "upc.bookingHint": ["Điền và gửi đơn trên Google Forms, sau đó theo dõi phản hồi từ UPC.", "Submit the request in Google Forms, then watch for a reply from UPC."],
+    "upc.workflow": ["Đặt lịch và chuẩn bị", "Book and prepare"],
+    "upc.draftHeading": ["Soạn lời nhắn", "Draft your message"],
+    "upc.shareHeading": ["Lấy nội dung để gửi", "Get your message ready to send"],
+    "upc.copyMessage": ["Sao chép lời nhắn", "Copy message"],
+    "upc.messageCopied": ["Đã sao chép lời nhắn để bạn dán vào biểu mẫu.", "Message copied. You can paste it into the form."],
+    "upc.copyMessageError": ["Hãy chọn và sao chép trực tiếp trong ô Điều muốn trao đổi.", "Select and copy the text in the message field."],
+    "upc.contactOptional": ["Thông tin dùng khi soạn email (tùy chọn)", "Details for an email draft (optional)"],
+    "upc.averageScore": ["Điểm tâm trạng trung bình của dữ liệu đã chọn: {score}/5", "Average mood score for the selected data: {score}/5"],
     "upc.officialForm": ["Mở biểu mẫu chính thức của UPC", "Open the official UPC form"],
     "upc.openComposer": ["Chuẩn bị nội dung chia sẻ", "Prepare what to share"],
     "upc.actions": ["Chọn hoạt động UPC", "UPC options"],
@@ -2414,9 +2427,33 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 .shortcut-list dd{margin:0}
 .shortcut-list kbd{border:1px solid var(--line);background:var(--mint);border-radius:5px;padding:2px 4px}
 @media(max-width:425px){.reminder-time-row,.shortcut-list div{grid-template-columns:minmax(0,1fr)}}
-#compose-attachments{border:1px solid var(--line);border-radius:14px;padding:12px}
-#compose-attachments summary{cursor:pointer;font-weight:700}
-#compose-attachments[open] summary{margin-bottom:12px}
+#upc .upc-cover{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);
+  align-items:center;gap:clamp(16px,4vw,44px)
+}
+#upc .upc-book-card{
+  border:1px solid var(--line);border-radius:16px;
+  background:var(--paper);padding:clamp(15px,2.7vw,26px)
+}
+.upc-start-draft,.upc-open-form{justify-self:start}
+.upc-book-card .tools,.upc-stage .tools{align-items:flex-start}
+#upc-form-status:empty,#compose-status:empty{display:none}
+.upc-view-switch{border-bottom:1px solid var(--line);padding-bottom:12px}
+.upc-help-now{padding-inline:12px;border-inline-start:2px solid var(--line)}
+#upc-compose .upc-stage,#compose-attachments,#compose-contact{
+  border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,18px)
+}
+.upc-stage h4{margin:0}
+#upc-compose summary{cursor:pointer;font-weight:700}
+#upc-compose details[open] > summary{margin-bottom:12px}
+.upc-score{justify-self:start;padding:5px 10px;border-radius:12px;background:var(--mint);color:var(--ink)}
+@media(max-width:780px){
+  #upc .upc-cover{grid-template-columns:minmax(0,1fr)}
+  #upc .upc-book-card{grid-row:2}
+}
+@media(max-width:460px){
+  #upc .upc-book-card .tools > *,#upc .upc-stage .tools > *,#upc :is(.upc-open-form,.upc-start-draft){width:100%}
+}
 .journal-voice{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px}
 .journal-voice audio,.journal-saved-audio{width:min(100%,390px);max-width:100%}
 html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.journal-voice,.journal-saved-audio){display:none}
@@ -2990,19 +3027,30 @@ html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.jou
 </div>
 </section>
 <section id="upc" class="stack" hidden>
-<div class="upc-intro stack"><h2 data-i18n="nav.upc">Kết nối UPC</h2>
-<p data-i18n="upc.intro">Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể mở biểu mẫu đăng ký của ULIS hoặc soạn email kèm nhật ký tùy chọn trong UMH.</p>
-<div class="tools">
-<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://forms.gle/yfwdB5LkkoYn3oXM8" data-i18n="upc.officialForm">Mở biểu mẫu chính thức của UPC</a>
-<button type="button" class="secondary" id="upc-open-compose" data-i18n="upc.openComposer">Chuẩn bị nội dung chia sẻ</button>
-</div></div>
-<div class="tools" role="group" aria-label="Chọn hoạt động UPC" data-i18n-attr="aria-label:upc.actions">
-<button id="upc-book" class="secondary" aria-pressed="true" data-i18n="upc.booking">Đặt lịch tham vấn</button>
-<button id="upc-demo" class="secondary" aria-pressed="false" data-i18n="upc.simulate">Mô phỏng chia sẻ</button></div>
+<div class="upc-intro upc-cover">
+  <div class="stack">
+    <h2 data-i18n="nav.upc">Kết nối UPC</h2>
+    <p data-i18n="upc.intro">Đăng ký tham vấn cá nhân với Trung tâm Tư vấn và Phát triển Cá nhân của ULIS.</p>
+  </div>
+  <div class="upc-book-card stack">
+    <h3 data-i18n="upc.booking">Đặt lịch tham vấn</h3>
+    <p data-i18n="upc.bookingHint">Điền và gửi đơn trên Google Forms, sau đó theo dõi phản hồi từ UPC.</p>
+    <div class="tools">
+      <a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://forms.gle/yfwdB5LkkoYn3oXM8" data-i18n="upc.bookingPrimary">Mở Google Form đặt lịch</a>
+      <button type="button" class="secondary" id="upc-copy-form" data-i18n="upc.copyForm">Sao chép link</button>
+    </div>
+    <button type="button" class="secondary upc-start-draft" id="upc-open-compose" data-i18n="upc.openComposer">Chuẩn bị nội dung chia sẻ</button>
+    <p id="upc-form-status" class="status" role="status"></p>
+  </div>
+</div>
+<div class="tools upc-view-switch" role="group" aria-label="Chọn hoạt động UPC" data-i18n-attr="aria-label:upc.actions">
+  <button id="upc-book" class="secondary" aria-controls="upc-booking" aria-pressed="true" data-i18n="upc.workflow">Đặt lịch và chuẩn bị</button>
+  <button id="upc-demo" class="secondary" aria-controls="upc-simulation" aria-pressed="false" data-i18n="upc.simulate">Mô phỏng chia sẻ</button>
+</div>
 <div id="upc-booking" class="upc-columns">
 <article class="panel stack">
 <h3 data-i18n="upc.studentBooking">Đăng ký dành cho sinh viên ULIS</h3>
-<ol class="steps">
+<ol class="steps upc-book-steps">
 <li><b data-i18n="upc.openFormStep">Mở biểu mẫu của UPC.</b> <span data-i18n="upc.openFormDetail">Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Google Forms.</span></li>
 <li><b data-i18n="upc.formFields">Điền thông tin theo yêu cầu.</b> <span data-i18n="upc.formFieldsDetail">Kiểm tra kỹ kênh liên lạc để UPC có thể phản hồi. Nếu chưa biết bắt đầu từ đâu, bạn có thể ghi ngắn gọn điều muốn trao đổi.</span></li>
 <li><b data-i18n="upc.formReview">Rà lại và gửi trên biểu mẫu.</b> <span data-i18n="upc.formReviewDetail">Theo dõi phản hồi từ UPC để xác nhận thời gian và hình thức gặp. Khi cần đổi lịch, liên hệ trực tiếp với trung tâm.</span></li>
@@ -3014,17 +3062,24 @@ html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.jou
 <div><b data-i18n="upc.inPerson">Gặp trực tiếp</b><br><span data-i18n="org.addressFloor">Tầng 4, giảng đường B2, Trường Đại học Ngoại ngữ – ĐHQGHN</span></div>
 <a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer" data-i18n="upc.facebook">Nhắn tin qua Facebook của UPC</a>
 <details><summary data-i18n="upc.exampleHeading">Gợi ý lời nhắn xin lịch</summary><p data-i18n="upc.example">Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.</p></details></div>
-<div class="upc-note stack"><h3 data-i18n="upc.prepare">Chuẩn bị cho buổi gặp</h3><p data-i18n="upc.prepareDetail">Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.</p><button class="secondary" id="try-sharing" data-i18n="upc.tryShare">Thử mô phỏng chia sẻ</button></div></aside>
+<p class="muted upc-help-now"><span data-i18n="upc.emergency">Với tình huống khẩn cấp, gọi</span> <a href="tel:115">115</a> <span data-i18n="upc.emergencyAfter">hoặc đến cơ sở y tế gần nhất.</span></p>
+</aside>
 <form id="upc-compose" class="panel stack" aria-labelledby="upc-compose-title">
   <h3 id="upc-compose-title" tabindex="-1" data-i18n="upc.composeTitle">Chuẩn bị cho buổi tham vấn</h3>
   <p class="muted" data-i18n="upc.draftOnly">Bạn có thể chuẩn bị lời nhắn và chọn tài liệu ở đây. Để đăng ký lịch, hãy điền và gửi Google Form ở đầu trang.</p>
-  <div class="upc-form-grid">
-    <label class="field"><span data-i18n="upc.fullName">Họ tên</span><input id="upc-name" autocomplete="name" maxlength="100"></label>
+  <div class="upc-stage stack">
+    <h4 data-i18n="upc.draftHeading">Soạn lời nhắn</h4>
+    <label class="field"><span data-i18n="upc.discussion">Điều muốn trao đổi</span><textarea id="upc-message" maxlength="2000"></textarea></label>
+    <details id="compose-contact">
+      <summary data-i18n="upc.contactOptional">Thông tin dùng khi soạn email (tùy chọn)</summary>
+      <div class="upc-form-grid">
+        <label class="field"><span data-i18n="upc.fullName">Họ tên</span><input id="upc-name" autocomplete="name" maxlength="100"></label>
     <label class="field"><span data-i18n="upc.studentId">Mã sinh viên</span><input id="upc-student" autocomplete="off" maxlength="30"></label>
     <label class="field"><span data-i18n="org.contactInfo">Thông tin liên hệ</span><input id="upc-contact" autocomplete="off" maxlength="100"></label>
     <label class="field"><span data-i18n="upc.availability">Thời gian thuận tiện</span><input id="upc-availability" autocomplete="off" maxlength="120"></label>
+      </div>
+    </details>
   </div>
-  <label class="field"><span data-i18n="upc.discussion">Điều muốn trao đổi</span><textarea id="upc-message" maxlength="2000"></textarea></label>
   <details id="compose-attachments">
     <summary data-i18n="upc.attachmentsOpt">Chia sẻ kèm (tùy chọn)</summary>
     <div class="stack">
@@ -3034,11 +3089,12 @@ html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.jou
     <label class="upc-check" id="compose-summary-label"><input type="checkbox" id="compose-summary"><span data-i18n="upc.totalsOnly">Chỉ gửi biểu đồ và số liệu tổng quan, không gửi nội dung chữ nhật ký</span></label>
     <p class="muted" id="compose-library" hidden data-i18n="upc.noWord">Chưa tải được thư viện Word. Bạn vẫn có thể xuất PNG và đăng ký tham vấn.</p>
     <div class="stack" id="compose-scope-panel" hidden>
-      <label class="field"><span data-i18n="upc.range">Phạm vi dữ liệu</span><select id="compose-scope"><option value="all" data-i18n="upc.allTime">Toàn bộ từ trước đến nay</option><option value="range" data-i18n="upc.dateRange">Khoảng ngày</option><option value="days" data-i18n="upc.individualDays">Chọn từng ngày</option></select></label>
+      <label class="field"><span data-i18n="upc.range">Phạm vi dữ liệu</span><select id="compose-scope"><option value="days" data-i18n="upc.individualDays">Chọn từng ngày</option><option value="range" data-i18n="upc.dateRange">Khoảng ngày</option><option value="all" data-i18n="upc.allTime">Toàn bộ từ trước đến nay</option></select></label>
       <div class="upc-form-grid" id="compose-range" hidden><label class="field"><span data-i18n="upc.from">Từ ngày</span><input id="compose-from" type="date"></label><label class="field"><span data-i18n="upc.to">Đến ngày</span><input id="compose-to" type="date"></label></div>
       <div class="stack" id="compose-calendar" hidden><label class="field"><span data-i18n="upc.findDate">Tìm ngày</span><select id="compose-date"></select></label><div id="compose-days"></div></div>
     </div>
     <p id="compose-selection" aria-live="polite" data-i18n="upc.noSelection">Bạn chưa chọn dữ liệu nhật ký.</p>
+    <p id="compose-average" class="upc-score" hidden></p>
     <p class="muted" data-i18n="upc.shareLess">Chọn chỉ biểu đồ và số liệu nếu bạn muốn hạn chế thông tin chia sẻ.</p>
     <button type="button" class="secondary" id="compose-preview" disabled data-i18n="common.preview">Xem trước</button>
     </div>
@@ -3049,21 +3105,25 @@ html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.jou
     <button type="button" class="secondary" id="compose-download-preview" disabled data-i18n="upc.checkWord">Tải bản Word để kiểm tra</button>
   </section>
   <label class="upc-check" id="compose-consent-label" hidden><input type="checkbox" id="compose-consent"><span id="compose-consent-text"></span></label>
-  <div class="tools">
+  <div class="upc-stage stack">
+    <h4 data-i18n="upc.shareHeading">Lấy nội dung để gửi</h4>
+    <div class="tools">
     <button type="button" class="cta" id="compose-create" hidden disabled data-i18n="upc.createAttachments">Tạo tệp đính kèm</button>
-    <button type="submit" class="cta" id="compose-mail" data-i18n="upc.createEmail">Soạn email gửi UPC</button>
+    <button type="button" class="secondary" id="compose-copy-message" data-i18n="upc.copyMessage" disabled>Sao chép lời nhắn</button>
+    <button type="submit" class="secondary" id="compose-mail" data-i18n="upc.createEmail">Soạn email gửi UPC</button>
     <button type="button" class="secondary" id="compose-share" hidden data-i18n="upc.shareFiles">Chia sẻ tệp qua ứng dụng email/Zalo…</button>
     <button type="button" class="secondary" id="compose-clear" data-i18n="upc.clearAll">Xóa tất cả</button>
   </div>
   <p class="muted" data-i18n="upc.attachManually">Email không tự đính kèm tệp. Hãy đính kèm các tệp vừa tải. Nếu biểu mẫu chính thức có mục tải tệp, bạn có thể chọn tệp tại đó.</p>
-  <a id="compose-official" target="_blank" rel="noopener noreferrer" data-i18n="upc.officialForm">Mở biểu mẫu chính thức của UPC</a>
+    <a id="compose-official" class="cta upc-open-form" target="_blank" rel="noopener noreferrer" data-i18n="upc.bookingPrimary">Mở Google Form đặt lịch</a>
+    <p id="compose-status" role="status" aria-live="polite"></p>
+  </div>
   <section class="stack" id="upc-compose-files" aria-labelledby="compose-files-heading" hidden>
     <h4 id="compose-files-heading" data-i18n="upc.createdFiles">Tệp đính kèm đã tạo</h4>
     <ul id="compose-files"></ul>
     <button type="button" class="secondary" id="compose-done" data-i18n="upc.clearDraft">Đã gửi xong, xóa bản soạn</button>
   </section>
-  <p id="compose-status" role="status" aria-live="polite"></p>
-  <p class="muted"><span data-i18n="upc.emergency">Với tình huống khẩn cấp, gọi</span> <a href="tel:115">115</a> <span data-i18n="upc.emergencyAfter">hoặc đến cơ sở y tế gần nhất.</span></p>
+
 </form>
 </div>
 <div id="upc-simulation" class="stack" hidden>
@@ -4156,7 +4216,6 @@ byId('upc-open-compose').onclick=()=>{
   byId('upc-compose-title').focus({preventScroll:true});
   byId('upc-compose').scrollIntoView({block:'start'});
 };
-byId('try-sharing').onclick=()=>{upcMode(true);byId('upc-simulation').scrollIntoView();};
 byId('personal-mode').onclick=()=>{if(useSamples)populateUpc(false);};
 byId('sample-mode').onclick=()=>{if(!useSamples)populateUpc(true);};
 byId('upc-clear').onclick=()=>{
@@ -6596,7 +6655,7 @@ window.addEventListener('umh-language-change',()=>{
 <script src="cloud-sync.js?v=c1" defer></script>
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
 <script src="journal-export.js?v=c3" defer></script>
-<script src="upc-compose.js?v=c2" defer></script>
+<script src="upc-compose.js?v=upc-flow" defer></script>
 </body></html>
 
 

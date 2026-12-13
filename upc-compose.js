@@ -20,6 +20,8 @@
   const previewBody = byId('compose-preview-body');
   const mail = byId('compose-mail');
   const share = byId('compose-share');
+  const copyMessage = byId('compose-copy-message');
+  const message = byId('upc-message');
   const dayFilter = new Set();
   const excludedDays = new Set();
   const excludedEntries = new Set();
@@ -48,7 +50,7 @@
     studentCode: byId('upc-student').value.trim(),
     contact: byId('upc-contact').value.trim(),
     availability: byId('upc-availability').value.trim(),
-    message: byId('upc-message').value.trim()
+    message: message.value.trim()
   });
   const range = () => ({ from: byId('compose-from').value, to: byId('compose-to').value });
 
@@ -225,7 +227,7 @@
     byId('compose-scope-panel').hidden = !selected;
     byId('compose-range').hidden = scope.value !== 'range';
     byId('compose-calendar').hidden = scope.value !== 'days';
-    byId('compose-consent-label').hidden = !selected;
+    byId('compose-consent-label').hidden = !previewOpen || !report;
     i18n.write(byId('compose-consent-text'), word.checked ? 'upc.unencryptedWord' : 'upc.unencryptedPng');
     consent.disabled = !report || busy;
     byId('compose-preview').disabled = !report || busy;
@@ -236,6 +238,11 @@
     mail.disabled = busy || (selected && (!isApproved || !prepared.length));
     share.hidden = !isApproved || !smartphoneCanShare();
     share.disabled = busy;
+    copyMessage.disabled = !message.value.trim();
+    const average = byId('compose-average');
+    average.hidden = !report;
+    const score = report ? new Intl.NumberFormat(i18n.locale(), { maximumFractionDigits: 2 }).format(report.average) : '';
+    i18n.write(average, report ? 'upc.averageScore' : '', { score });
     const summary = byId('compose-selection');
     if (report) {
       i18n.write(summary, '');
@@ -250,6 +257,8 @@
   function reset() {
     invalidate();
     form.reset();
+    byId('compose-attachments').open = false;
+    byId('compose-contact').open = false;
     previewOpen = false;
     dayFilter.clear();
     excludedDays.clear();
@@ -374,8 +383,8 @@
       if (control === scope) {
         excludedDays.clear();
         excludedEntries.clear();
-        if (scope.value === 'days') renderCalendar();
       }
+      if (wantsFiles() && scope.value === 'days') renderCalendar();
       invalidate();
       refresh();
     });
@@ -393,6 +402,28 @@
   };
   byId('compose-create').onclick = () => createFiles();
   byId('compose-download-preview').onclick = () => createFiles(true);
+  byId('upc-copy-form').onclick = async () => {
+    const feedback = byId('upc-form-status');
+    try {
+      await navigator.clipboard.writeText(byId('upc-official').href);
+      i18n.write(feedback, 'upc.linkCopied');
+    } catch {
+      i18n.write(feedback, 'upc.copyFormError');
+    }
+  };
+  copyMessage.onclick = async () => {
+    const text = message.value.trim();
+    if (!active() || !text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (active() && message.value.trim() === text) i18n.write(status, 'upc.messageCopied');
+    } catch {
+      if (!active()) return;
+      message.focus();
+      message.select();
+      i18n.write(status, 'upc.copyMessageError');
+    }
+  };
   byId('compose-clear').onclick = reset;
   byId('compose-done').onclick = reset;
   form.addEventListener('submit', event => {
@@ -435,6 +466,7 @@
     }
   });
   window.addEventListener('hashchange', event => {
+    if (!active()) i18n.write(byId('upc-form-status'), '');
     if (event.oldURL.endsWith('#upc') && !event.newURL.endsWith('#upc')) reset();
   });
   window.UMHUpcCompose = Object.freeze({ reset });
