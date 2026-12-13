@@ -84,8 +84,8 @@
     "account.saveReminders": ["Lưu thông báo", "Save reminders"],
     "account.previewReminder": ["Xem thử thông báo", "Preview reminder"],
     "account.hideName": ["Ẩn tên trên thanh điều hướng", "Hide my name in the navigation"],
-    "account.allowUpc": ["Cho phép chọn nhật ký cá nhân trong mục mô phỏng UPC", "Allow my journal entries to be selected in the UPC demo"],
-    "account.upcPrivacy": ["Khi tắt, mục mô phỏng chỉ dùng dữ liệu mẫu. UMH không gửi bài viết đến UPC.", "When this is off, the demo uses only sample data. UMH does not send entries to UPC."],
+    "account.allowUpc": ["Cho phép chọn nhật ký cá nhân trên trang Kết nối UPC", "Allow my journal entries to be selected on the UPC page"],
+    "account.upcPrivacy": ["Khi tắt, nhật ký cá nhân sẽ ẩn trên trang Kết nối UPC. Bạn tự quyết định nội dung sẽ chia sẻ.", "When this is off, personal journal entries are hidden on the UPC page. You decide what to share."],
     "account.idle": ["Tự đăng xuất sau khi không hoạt động", "Log out automatically after inactivity"],
     "account.idle5": ["5 phút", "5 minutes"],
     "account.idle15": ["15 phút", "15 minutes"],
@@ -232,16 +232,6 @@
     "diary.samplesCleared": ["Đã xóa các lần thử cũ.", "Old sample entries removed."],
     "diary.storageDeleteBlocked": ["Trình duyệt đang chặn thao tác xóa.", "Your browser is blocking deletion."],
     "upc.selectionChanged": ["Nhật ký đã thay đổi. Hãy kiểm tra và chọn lại nội dung.", "Your journal changed. Check the data and select it again."],
-    "upc.selectionChangedTab": ["Nhật ký vừa thay đổi ở tab khác. Hãy chọn lại nội dung.", "Your journal changed in another tab. Select the data again."],
-    "upc.rangeInvalid": ["Hãy chọn đủ hai ngày theo thứ tự bắt đầu đến kết thúc.", "Choose both dates, with the start date before or on the end date."],
-    "upc.emptyRange": ["Chưa có bài nhật ký trong phạm vi đã chọn.", "There are no journal entries in the selected range."],
-    "upc.draftChanged": ["Dữ liệu hoặc bản soạn đã thay đổi. Hãy xem lại và xác nhận trước khi tiếp tục.", "The data or draft changed. Review and confirm it before continuing."],
-    "upc.filesReady": ["Tệp đã sẵn sàng. Bạn có thể tải về và tự đính kèm.", "Your files are ready to download and attach yourself."],
-    "upc.filesFailed": ["Chưa tạo được tệp. Bạn có thể thử lại hoặc bỏ đính kèm để tiếp tục.", "UMH could not create the files. Try again or continue without attachments."],
-    "upc.mailShortened": ["Bản email đã rút gọn. Bạn có thể chép phần còn thiếu từ bản soạn trước khi gửi.", "The email was shortened. You can copy the missing text from your draft before sending it."],
-    "upc.mailCheck": ["Hãy kiểm tra bản email trong ứng dụng. Nếu có tệp, hãy tải về và đính kèm trước khi gửi.", "Review the email in your mail app. Download and attach any files before sending."],
-    "upc.shareFailed": ["Chưa mở được chia sẻ tệp. Bạn có thể tải tệp và tự đính kèm.", "UMH could not open file sharing. You can download the file and attach it yourself."],
-    "upc.diaryChanged": ["Nhật ký vừa thay đổi. Hãy xem lại lựa chọn.", "Your journal just changed. Review your selection."],
     "export.empty": ["Chưa có dữ liệu để tạo biểu đồ.", "There is no data for a chart yet."],
     "export.wordUnavailable": ["Chưa tải được thư viện Word. Bạn có thể tải lại trang để thử.", "UMH could not load the Word export tool. Reload the page and try again."],
     "export.creating": ["Đang tạo tệp…", "Creating files…"],
@@ -256,9 +246,6 @@
     "sync.syncedConflicts": ["Đã đồng bộ lúc {time}. Đã giữ riêng {n} bản xung đột trong Lịch sử.", {"one": "Synced at {time}. Kept {n} conflicting version in History.", "other": "Synced at {time}. Kept {n} conflicting versions in History."}],
     "account.oldCopied": ["Đã chép {n} bài. Bản cũ vẫn còn trên máy.", {"one": "Copied {n} entry. The original is still on this device.", "other": "Copied {n} entries. The originals are still on this device."}],
     "export.bothUnavailable": ["Chưa có dữ liệu để tạo biểu đồ. Chưa tải được thư viện Word. Bạn có thể tải lại trang để thử.", "There is no data for a chart yet. UMH could not load the Word export tool. Reload the page and try again."],
-    "upc.noSelection": ["Bạn chưa chọn dữ liệu nhật ký.", "You have not selected any journal data."],
-    "upc.blockedStorage": ["Trình duyệt đang chặn bộ nhớ. Bạn có thể thử với dữ liệu mẫu.", "Your browser is blocking storage. You can still try the demo with sample data."],
-    "upc.noPersonalEntries": ["Bạn chưa có bài viết cá nhân. Hãy ghi nhật ký hoặc chọn Dùng dữ liệu mẫu để thử.", "You have no personal entries yet. Write an entry or choose Use sample data to try the demo."],
     "diary.emptyDay": ["Bạn chưa viết gì cho ngày này.", "You have not written anything for this day."],
     "site.brand": ["ULIS Mental Hub", "ULIS Mental Hub"],
     "site.mark": ["UMH", "UMH"],
@@ -273,7 +260,7 @@
     "home.viewHistory": ["Xem lịch sử và biểu đồ", "View history and charts"],
     "home.careIntro": ["Thử thở theo nhịp, thả lỏng cơ hoặc chú ý đến các giác quan giữa giờ học.", "Try paced breathing, relax your muscles, or tune in to your senses between classes."],
     "home.upcIntro": ["Tìm hiểu cách đăng ký tham vấn cá nhân với chuyên viên tâm lý tại trường.", "Learn how to request an individual counseling appointment at ULIS."],
-    "home.upcAction": ["Đặt lịch và thử chia sẻ", "Book an appointment and try sharing"],
+    "home.upcAction": ["Đặt lịch và chuẩn bị phiếu", "Book an appointment and try sharing"],
     "guide.title": ["Hướng dẫn sử dụng UMH", "How to use UMH"],
     "guide.intro": ["Video minh họa cách ghi nhật ký, xem lại cảm xúc và tìm hỗ trợ. Bạn có thể thử ngay với dữ liệu mẫu.", "The video shows you how to journal, look back at your moods, and find support. You can try it right away with sample data."],
     "guide.read": ["Xem hướng dẫn bằng chữ", "Read the guide"],
@@ -434,7 +421,6 @@
     "diary.audioError": ["Không ghi được. Hãy kiểm tra quyền micrô hoặc thử trình duyệt khác.", "Could not record. Check microphone permissions or try another browser."],
     "diary.audioSize": ["Bản ghi quá lớn. Hãy thử ghi ngắn hơn.", "The recording is too large. Try a shorter recording."],
     "history.moodScore": ["Điểm tâm trạng: {score}/5", "Mood score: {score}/5"],
-    "upc.draftOnly": ["Bạn có thể chuẩn bị lời nhắn và chọn tài liệu ở đây. Để đăng ký lịch, hãy điền và gửi Google Form ở đầu trang.", "Draft a message and select files here. To request an appointment, complete and submit the Google Form at the top."],
     "history.weekMood": ["Cảm xúc trong tuần", "Mood this week"],
     "history.weekHelp": ["Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.", "Each day uses your last recorded mood. Days without an entry are blank. A score of 1 means very sad and 5 means very happy."],
     "history.samples": ["Nhật ký mẫu và các lần thử trước đây", "Sample journal and older demo entries"],
@@ -617,7 +603,6 @@
     "upcRef.contact": ["Thông tin liên hệ UPC","UPC contact information"],
     "upcRef.org": ["Trung tâm Tư vấn và Phát triển Cá nhân – Trường Đại học Ngoại ngữ, ĐHQGHN.","Counseling and Personal Development Center, University of Languages and International Studies, VNU."],
     "upcRef.location": ["Địa điểm","Location"],
-    "upcRef.advanced": ["Công cụ bổ sung · Word, PNG, email và mô phỏng","Additional tools · Word, PNG, email and simulation"],
     "upcRef.topics": ["Chủ đề bạn muốn trao đổi","Topics you would like to discuss"],
     "upcRef.topicStudy": ["Áp lực học tập, thi cử & ngoại ngữ","Pressure from studying, exams and language learning"],
     "upcRef.topicStudyHelp": ["Lo lắng về điểm số, thuyết trình, deadline hoặc phương pháp học tập tại ULIS.","Concerns about grades, presentations, deadlines or study habits at ULIS."],
@@ -642,108 +627,14 @@
     "upcRef.formCopyError": ["Chưa sao chép được. Bạn có thể chọn link hiển thị ở trên.","Could not copy. You can select the link shown above."],
     "upcRef.moodAverage": ["Điểm trung bình: {score}/5","Average mood score: {score}/5"],
     "upcRef.payloadDate": ["Ngày mong muốn tham vấn: {date}","Preferred appointment date: {date}"],
-    "upc.bookingPrimary": ["Mở Google Form đặt lịch", "Open booking form"],
     "upc.linkCopied": ["Đã sao chép link Google Form.", "Booking form link copied."],
-    "upc.workflow": ["Word, PNG và email", "Word, PNG and email"],
-    "upc.draftHeading": ["Soạn lời nhắn", "Draft your message"],
-    "upc.shareHeading": ["Lấy nội dung để gửi", "Get your message ready to send"],
     "upc.copyMessage": ["Sao chép lời nhắn", "Copy message"],
-    "upc.messageCopied": ["Đã sao chép lời nhắn để bạn dán vào biểu mẫu.", "Message copied. You can paste it into the form."],
-    "upc.copyMessageError": ["Hãy chọn và sao chép trực tiếp trong ô Điều muốn trao đổi.", "Select and copy the text in the message field."],
-    "upc.contactOptional": ["Thông tin dùng khi soạn email (tùy chọn)", "Details for an email draft (optional)"],
-    "upc.averageScore": ["Điểm tâm trạng trung bình của dữ liệu đã chọn: {score}/5", "Average mood score for the selected data: {score}/5"],
-    "upc.officialForm": ["Mở biểu mẫu chính thức của UPC", "Open the official UPC form"],
-    "upc.actions": ["Chọn hoạt động UPC", "UPC options"],
     "upc.simulate": ["Mô phỏng chia sẻ", "Try a sharing simulation"],
     "upc.ulisGuide": ["Xem hướng dẫn trên website ULIS", "See the guide on the ULIS website"],
     "upc.facebook": ["Nhắn tin qua Facebook của UPC", "Message UPC on Facebook"],
-    "upc.exampleHeading": ["Gợi ý lời nhắn xin lịch", "Sample appointment message"],
-    "upc.example": ["Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.", "Hello, I am a ULIS student and would like to book an individual counseling session. Could you let me know how to choose a suitable time? Thank you."],
     "upc.prepare": ["Chuẩn bị cho buổi gặp", "Prepare for your appointment"],
-    "upc.prepareDetail": ["Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.", "Choose what you would like to discuss and preview your daily mood chart. All of this happens on this device."],
-    "upc.tryShare": ["Thử mô phỏng chia sẻ", "Try sharing with sample controls"],
-    "upc.composeTitle": ["Chuẩn bị cho buổi tham vấn", "Prepare for counseling"],
-    "upc.fullName": ["Họ tên", "Full name"],
-    "upc.studentId": ["Mã sinh viên", "Student ID"],
-    "upc.availability": ["Thời gian thuận tiện", "Availability"],
-    "upc.discussion": ["Điều muốn trao đổi", "What you would like to discuss"],
-    "upc.attachmentsOpt": ["Chia sẻ kèm (tùy chọn)", "Optional attachments"],
-    "upc.wordAttachment": ["Bản Word của nhật ký", "Journal Word document"],
-    "upc.chartInWord": ["Biểu đồ tâm trạng theo phạm vi đã chọn, kèm trong Word", "Include a mood chart for the selected dates in the Word file"],
-    "upc.separatePng": ["Thêm ảnh PNG biểu đồ riêng", "Add a separate PNG of the chart"],
-    "upc.totalsOnly": ["Chỉ gửi biểu đồ và số liệu tổng quan, không gửi nội dung chữ nhật ký", "Share only the chart and summary figures, without journal text"],
-    "upc.noWord": ["Chưa tải được thư viện Word. Bạn vẫn có thể xuất PNG và đăng ký tham vấn.", "The Word export tool could not load. You can still export a PNG and book counseling."],
-    "upc.range": ["Phạm vi dữ liệu", "Date scope"],
-    "upc.allTime": ["Toàn bộ từ trước đến nay", "All time"],
-    "upc.dateRange": ["Khoảng ngày", "Date range"],
-    "upc.individualDays": ["Chọn từng ngày", "Choose individual dates"],
-    "upc.from": ["Từ ngày", "From"],
-    "upc.to": ["Đến ngày", "To"],
-    "upc.findDate": ["Tìm ngày", "Find a date"],
-    "upc.shareLess": ["Chọn chỉ biểu đồ và số liệu nếu bạn muốn hạn chế thông tin chia sẻ.", "Choose only the chart and summary figures if you prefer to share less."],
-    "upc.previewFile": ["Xem trước tệp", "File preview"],
-    "upc.checkWord": ["Tải bản Word để kiểm tra", "Download the Word file to review"],
-    "upc.createAttachments": ["Tạo tệp đính kèm", "Create attachments"],
-    "upc.createEmail": ["Soạn email gửi UPC", "Draft email to UPC"],
-    "upc.shareFiles": ["Chia sẻ tệp qua ứng dụng email/Zalo…", "Share files via email, Zalo, or another app…"],
-    "upc.clearAll": ["Xóa tất cả", "Clear all"],
-    "upc.attachManually": ["Email không tự đính kèm tệp. Hãy đính kèm các tệp vừa tải. Nếu biểu mẫu chính thức có mục tải tệp, bạn có thể chọn tệp tại đó.", "The email app does not attach your files automatically. Attach the files you downloaded. If the official form accepts uploads, you can select the files there instead."],
-    "upc.createdFiles": ["Tệp đính kèm đã tạo", "Attachments ready"],
-    "upc.clearDraft": ["Đã gửi xong, xóa bản soạn", "I’ve sent it, clear the draft"],
     "upc.emergency": ["Với tình huống khẩn cấp, gọi", "For an emergency, call"],
     "upc.emergencyAfter": ["hoặc đến cơ sở y tế gần nhất.", "(Vietnam emergency medical services), or go to the nearest healthcare facility."],
-    "upc.simulationOnly": ["Chỉ mô phỏng.", "Simulation only."],
-    "upc.realRequest": ["Bạn có thể mở Google Form ở đầu trang để đặt lịch. Lựa chọn mô phỏng được xóa khi rời mục này.", "Use the Google Form at the top to request an appointment. Your simulation selections are cleared when you leave."],
-    "upc.selectByDay": ["Chọn nội dung theo ngày", "Choose what to include by date"],
-    "upc.source": ["Nguồn dữ liệu", "Data source"],
-    "upc.myJournal": ["Nhật ký của tôi", "My journal"],
-    "upc.sampleSource": ["Dùng dữ liệu mẫu", "Use sample data"],
-    "upc.selected": ["Bạn đã chọn", "You selected"],
-    "upc.sharingContents": ["Mỗi bài nhật ký gồm ngày, giờ ghi, cảm xúc và nội dung. Biểu đồ chỉ gồm ngày và mức cảm xúc của lần ghi cuối trong ngày.", "Each entry includes its date, time, mood, and text. The chart contains only dates and the last recorded mood for each day."],
-    "upc.deselect": ["Bỏ chọn tất cả", "Clear selection"],
-    "upc.previewContent": ["Xem trước nội dung", "Preview what you selected"],
-    "upc.simulatedRecipient": ["Bên nhận mô phỏng", "Simulated recipient"],
-    "upc.recipientName": ["· Trung tâm Tư vấn và Phát triển Cá nhân UPC", "· Trung tâm Tư vấn và Phát triển Cá nhân (ULIS counseling center)"],
-    "upc.reviewConsent": ["Tôi đã kiểm tra nội dung trên và muốn mô phỏng gửi cho UPC.", "I reviewed the content above and want to simulate sharing it with UPC."],
-    "upc.editSelection": ["Chỉnh lại lựa chọn", "Edit selection"],
-    "upc.simulateSend": ["Mô phỏng gửi cho UPC", "Simulate sending to UPC"],
-    "upc.simulationDone": ["Đã hoàn thành mô phỏng", "Simulation complete"],
-    "upc.nothingSent": ["Không có dữ liệu nào được gửi. Để đăng ký tham vấn, hãy mở biểu mẫu chính thức của UPC.", "No data was sent. To book counseling, use the official UPC form."],
-    "upc.chooseAgain": ["Chọn lại nội dung", "Choose content again"],
-    "upc.bookingGuide": ["Về phần Word, PNG và email", "Back to Word, PNG and email"],
-    "upc.allDates": ["Tất cả ngày", "All dates"],
-    "upc.sampleHint": ["Ngày và nội dung dưới đây chỉ để minh họa.", "These dates and entries are examples."],
-    "upc.personalHint": ["Mở một ngày để chọn từng bài hoặc chỉ thêm điểm cảm xúc. Bạn có thể chọn nhiều ngày.", "Open a date to select individual entries or just the mood score. You can select several dates."],
-    "upc.privateHint": ["Chỉ dùng dữ liệu mẫu theo cài đặt quyền riêng tư của bạn.", "Your privacy settings allow only sample data here."],
-    "upc.addChartDay": ["Thêm vào biểu đồ · {mood}", "Include on chart · {mood}"],
-    "upc.lastMoodOnly": ["Chỉ chọn mức cảm xúc cuối ngày", "Include only the last mood for this day"],
-    "upc.entryOption": ["Nhật ký · {time} · {mood}", "Entry · {time} · {mood}"],
-    "upc.sampleData": ["Dữ liệu mẫu", "Sample data"],
-    "upc.personalData": ["Dữ liệu cá nhân", "Personal data"],
-    "upc.dailyChart": ["Biểu đồ tâm trạng theo ngày", "Daily mood chart"],
-    "upc.chartHelp": ["Mỗi thanh là mức cảm xúc của lần ghi cuối cùng trong ngày đã chọn.", "Each bar shows the last mood recorded on the selected day."],
-    "upc.chosenEntries": ["Nhật ký đã chọn", "Selected journal entries"],
-    "upc.chartDayCount": ["{n} ngày trên biểu đồ", {"one": "{n} chart day", "other": "{n} chart days"}],
-    "upc.entryCount": ["{n} bài nhật ký", {"one": "{n} journal entry", "other": "{n} journal entries"}],
-    "upc.counts": ["{entries} và {days}", "{entries} and {days}"],
-    "upc.receipt": ["Nội dung vừa mô phỏng gồm {contents}.", "The simulation included {contents}."],
-    "upc.chooseDate": ["Chọn ngày {date}", "Select {date}"],
-    "upc.adjustScope": ["Điều chỉnh phạm vi dữ liệu", "Adjust the date scope"],
-    "upc.skipDay": ["Bỏ ngày {date}", "Exclude {date}"],
-    "upc.skipEntry": ["Bỏ bài này", "Exclude this entry"],
-    "upc.unencryptedWord": ["Tôi hiểu file Word KHÔNG được mã hóa và UPC sẽ đọc được nội dung tôi đã chọn.", "I understand that the Word file is unencrypted and UPC will be able to read the content I selected."],
-    "upc.unencryptedPng": ["Tôi hiểu ảnh PNG không được mã hóa và UPC sẽ đọc được biểu đồ tôi đã chọn.", "I understand that the PNG is unencrypted and UPC will be able to read the chart I selected."],
-    "upc.shareSummary": ["Bạn sẽ chia sẻ dữ liệu từ {days}, {entries}, từ {from} đến {to}. Dung lượng ước tính ~{size} KB.", "You selected {days} and {entries}, from {from} to {to}. Estimated size: about {size} KB."],
-    "upc.wordHasNotes": ["Bản Word có nội dung chữ nhật ký.", "The Word file contains journal text."],
-    "upc.filesWithoutNotes": ["Tệp chỉ chứa biểu đồ hoặc số liệu.", "The files contain only charts or summary figures."],
-    "upc.downloadFile": ["Tải về {name} ({size} KB)", "Download {name} ({size} KB)"],
-    "upc.mailHello": ["Em chào anh/chị UPC,", "Hello UPC team,"],
-    "upc.mailRequest": ["Em muốn đăng ký một buổi tham vấn cá nhân.", "I would like to book an individual counseling session."],
-    "upc.mailSubject": ["Đăng ký tham vấn cá nhân tại UPC", "Individual counseling appointment request"],
-    "upc.mailThanks": ["Em cảm ơn anh/chị.", "Thank you."],
-    "upc.mailContact": ["Liên hệ", "Contact"],
-    "upc.shareTitle": ["Tệp đính kèm UMH", "UMH attachments"],
-    "upc.shareMessage": ["Tệp bạn đã chọn trong UMH. Hãy kiểm tra người nhận trước khi gửi.", "Files you selected in UMH. Please check the recipient before sending."],
     "export.title": ["Nhật ký tâm trạng, chia sẻ tự nguyện với UPC", "Mood journal for voluntary sharing with UPC"],
     "export.methodDay": ["Mỗi điểm là mức cảm xúc của bài cuối cùng trong ngày.", "Each point shows the last mood recorded that day."],
     "export.methodWeek": ["Mỗi điểm là trung bình theo tuần của mức cảm xúc cuối ngày. Chỉ tính ngày có ghi.", "Each point is the weekly average of the last mood recorded each day. Only days with entries are counted."],
@@ -1329,31 +1220,7 @@ header .account{font-size:.85rem;padding:7px 10px}
 @media(max-width:600px){#care-list{grid-template-columns:minmax(0,1fr)}#care-filters{gap:6px}#care-filters button{padding:8px 12px}.trainer .tools button{padding:10px 14px}.trainer{min-height:0}.practice-layout aside{padding:18px}}
 
 #upc{gap:22px;overflow-wrap:anywhere}
-.upc-intro{background:linear-gradient(110deg,#eae7fc,#e1f2ef);padding:clamp(22px,4vw,42px);border-radius:26px}
-.upc-intro p{max-width:72ch}
-.upc-columns{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:20px}
-.upc-note{background:#e5f2eb;padding:18px 22px;border-radius:18px}
-#upc button[aria-pressed=true]{background:var(--deep);color:white}
 #upc button:disabled{cursor:default;opacity:.49}
-#upc .stack{min-width:0;grid-template-columns:minmax(0,1fr)}
-#upc .upc-columns .panel{min-width:0}
-#upc-days details{padding:13px 0}
-#upc-days summary{padding:5px 0}
-#upc .upc-check{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:12px;border-radius:12px;margin-top:6px;background:#f7f9f7}
-#upc .upc-check:has(:checked){background:#e4f3e9}
-.upc-check input{accent-color:var(--green);width:19px;height:19px;margin:3px 0 0;flex:none}
-.upc-check span{min-width:0}
-.upc-check small{display:block;white-space:pre-wrap;font-size:.95rem;color:var(--muted);margin-top:4px}
-#upc-counts{font-weight:650}
-.upc-summary{position:sticky;top:16px}
-#upc-payload article{padding:16px;border-left:4px solid #86bca7;background:#f6f9f6;border-radius:8px}
-#upc-payload article p{white-space:pre-wrap;margin-top:6px}
-.upc-bar{display:grid;grid-template-columns:6.3rem minmax(45px,1fr) 7rem;align-items:center;gap:10px;padding:9px 0}
-.upc-bar div{background:#eef2ef;border-radius:10px}
-.upc-bar i{display:block;background:#28735d;height:16px;border-radius:10px}
-#upc-date{width:auto;max-width:100%}
-#upc-review,#upc-complete,#upc-choose,#upc-compose{scroll-margin-top:16px}
-@media(max-width:780px){.upc-columns{grid-template-columns:minmax(0,1fr)}.upc-summary{position:static}#upc .tools button{padding:9px 12px}.upc-bar{grid-template-columns:1fr auto;gap:6px}.upc-bar div{grid-row:2;grid-column:1/-1}}
 
 #gioi-thieu{display:grid;gap:clamp(32px,5vw,60px);overflow-wrap:anywhere}
 #gioi-thieu .stack{min-width:0}
@@ -1427,7 +1294,7 @@ header .nav a,button.secondary,a.secondary,.month-title button,.entry-line butto
 header .nav a{display:flex;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 footer nav{gap:2px 20px}
-#trang-chu .hero h1,.about-cover h1,.upc-intro h2{text-wrap:balance}
+#trang-chu .hero h1,.about-cover h1{text-wrap:balance}
 #trang-chu .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #trang-chu .card .secondary{min-height:44px;text-align:left}
 #quyen-rieng-tu,#dieu-khoan{max-width:800px;margin-inline:auto}
@@ -1439,10 +1306,9 @@ footer nav{gap:2px 20px}
 #lich-su .chart{gap:9px}
 #lich-su .chart svg{max-height:235px}
 .month-title button{font-size:1.5rem;line-height:1;min-width:44px}
-#entries .prose,.about-upc a,.reach a,.account-intro,.upc-check span,#care-source{overflow-wrap:anywhere}
+#entries .prose,.about-upc a,.reach a,.account-intro,#care-source{overflow-wrap:anywhere}
 #auth-area .panel{align-self:start}
 #account-status{scroll-margin-top:16px}
-#upc .upc-check{min-height:48px}
 #practice #cue-title{line-height:1.25}
 #practice .trainer{gap:15px}
 #practice #pace-settings{gap:12px}
@@ -1485,7 +1351,7 @@ footer nav{gap:2px 20px}
  .diary-grid>.panel{gap:10px}
  .calendar{gap:2px}
  #auth-area .panel{order:-1}
- .account-intro,.upc-intro,.care-intro{padding:20px}
+ .account-intro,.care-intro{padding:20px}
  #member-area .account-intro{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  #member-area .account-avatar{display:none}
  #member-nav{grid-column:1/-1;grid-row:3}
@@ -1503,7 +1369,6 @@ footer nav{gap:2px 20px}
  #practice .trainer .tools button{min-height:46px}
  #upc .tools button{min-height:46px}
  .home-actions a:not(.cta){display:flex;align-items:center;min-height:44px}
- #upc .upc-columns{gap:12px}
  #care-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #care-filters button{width:100%}
  footer .wrap{gap:8px;padding-block:15px}
@@ -1528,10 +1393,6 @@ footer nav{gap:2px 20px}
  .moods label{font-size:.875rem;line-height:1.32;align-content:start;padding:12px 1px 8px;gap:7px}
  .moods .face{width:min(100%,44px)}
  .moods label:has(:checked):after{background:#17604d;color:white;top:-6px;right:-4px;line-height:18px;width:18px;border-radius:50%}
- #upc>.tools,#upc-choose [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:7px}
- #upc>.tools button,#upc-choose [role=group] button{width:100%;padding:9px 6px;height:100%;font-size:.93rem;line-height:1.35}
- #upc-review .tools button{width:100%}
- #upc .upc-note{padding:16px}
  #upc .steps{padding-inline-start:20px}
  .chart figcaption{font-size:.9rem}
  #lich-su .chart{padding:14px}
@@ -1897,7 +1758,7 @@ footer{background:#efe7d7}
 .cta,.secondary{border-radius:999px}
 :is(main,header) :focus-visible{outline-color:#315e4e}
 
-:is(.panel,.card,.journal-top,.tour,.about-home,.reach,.account-intro,.care-intro,.exercise,.trainer,.upc-intro,.upc-note,.about-cover,.about-purpose,.about-team,.about-upc,.sk-extra,.goal-list article,#trang-chu .hero,#trang-chu .card){
+:is(.panel,.card,.journal-top,.tour,.about-home,.reach,.account-intro,.care-intro,.exercise,.trainer,.about-cover,.about-purpose,.about-team,.about-upc,.sk-extra,.goal-list article,#trang-chu .hero,#trang-chu .card){
   color:var(--ink);min-width:0;padding:clamp(23px,3.4vw,38px);
   background:var(--margin),var(--rule),var(--grain),var(--paper);
   border:1px solid var(--line);border-radius:17px;box-shadow:var(--edge-shadow);
@@ -1941,7 +1802,6 @@ footer{background:#efe7d7}
 .symbol svg,#nhat-ky #bk-topics svg{stroke:currentColor}
 #trang-chu .card:nth-child(n) .symbol{color:var(--green)}
 #tu-cham-soc .card:nth-child(n),.goal-list article:nth-child(n){background:var(--margin),var(--rule),var(--grain),var(--paper)}
-#upc-payload article,#upc .upc-check{background:#f7eedf}
 main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 #lich-su .chart svg{
   background:repeating-linear-gradient(90deg,transparent 0 19px,#8b795129 19px 20px),
@@ -1963,7 +1823,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 #nhat-ky .sk-extra{background:var(--grain),#faf5e9;border-radius:20px}
 #nhat-ky .bk-bottom a{color:#654626}
 @media(max-width:760px){
-  :is(.about-cover,.care-intro,.upc-intro,.reach,.tour,.about-home){padding:23px 22px}
+  :is(.about-cover,.care-intro,.reach,.tour,.about-home){padding:23px 22px}
   #trang-chu .hero{grid-template-columns:minmax(0,1fr);border-radius:15px}
   #trang-chu .hero .home-front,#trang-chu .home-index{padding:24px 22px}
   #trang-chu .hero .home-front{
@@ -2173,7 +2033,7 @@ main > :is(#lich-su,#tu-cham-soc,#practice,#upc,#gioi-thieu,#tai-khoan,#quyen-ri
   box-shadow:0 3px #fdf8ed,0 4px #dcd0b9,0 18px 32px -22px #53402988;
 }
 main > :is(#lich-su,#practice,#tai-khoan,#quyen-rieng-tu,#dieu-khoan) > h2,
-main > section :is(.care-intro h2,.upc-intro h2,.about-cover h1,.tour h2,.reach h2){
+main > section :is(.care-intro h2,.about-cover h1,.tour h2,.reach h2){
   font:500 clamp(2.15rem,4.4vw,3.55rem)/1.14 var(--heading-font);
   letter-spacing:normal;
 }
@@ -2181,7 +2041,7 @@ main > :is(#lich-su,#practice,#tai-khoan,#quyen-rieng-tu,#dieu-khoan) > h2{
   padding-bottom:13px;
   border-bottom:1px solid #cebea4;
 }
-main > section :is(.care-intro,.upc-intro,.about-cover){
+main > section :is(.care-intro,.about-cover){
   padding:0 0 clamp(23px,3.8vw,44px);
   background:none;
   border:0;
@@ -2189,29 +2049,12 @@ main > section :is(.care-intro,.upc-intro,.about-cover){
   border-radius:0;
   box-shadow:none;
 }
-main > section :is(.care-intro,.upc-intro,.about-cover) p{max-width:64ch}
+main > section :is(.care-intro,.about-cover) p{max-width:64ch}
 main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.about-upc){
   background-color:#faf5e8;
   border-color:#dfd2bb;
   box-shadow:0 2px #fffbf2,0 3px #e1d4bd;
 }
-#upc :is(.upc-note,#upc-payload article){border-left:2px solid #aa805a}
-#upc-compose{grid-column:1/-1}
-#upc-compose fieldset{min-width:0}
-#upc-compose textarea,#upc-compose input:not([type=checkbox]),#upc-compose select{
-  width:100%;min-width:0;max-width:100%;padding:9px 12px;font:inherit;color:var(--ink);
-  background:#fffaf0;border:1px solid var(--line);border-radius:8px;
-}
-#upc-compose textarea{min-height:7rem;resize:vertical}
-#upc-compose .upc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#upc-compose .upc-export-table{overflow-x:auto}
-#upc-compose table{width:100%;border-collapse:collapse}
-#upc-compose th,#upc-compose td{padding:7px 9px;text-align:left;border:1px solid var(--line)}
-#upc-compose th{background:#eee3cd}
-#upc-compose-preview article p{white-space:pre-wrap;overflow-wrap:anywhere}
-#upc-compose-files ul{margin:0;padding-inline-start:22px}
-#upc-compose-files li+li{margin-top:8px}
-@media(max-width:620px){#upc-compose .upc-form-grid{grid-template-columns:minmax(0,1fr)}}
 #lich-su .row a[aria-current]{box-shadow:inset 0 -2px #7f593b;color:var(--ink)}
 #care-list{gap:0 26px;border-top:1px solid #cebea4}
 #care-list .exercise{
@@ -2359,7 +2202,7 @@ html[data-theme="dark"] main>section:is(#lich-su,#tu-cham-soc,#practice,#upc,#gi
   --page-edge:linear-gradient(90deg,#5b473349,transparent 25px);
   border-color:var(--line);box-shadow:var(--edge-shadow)
 }
-html[data-theme="dark"] main>section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.about-upc,.upc-note,.entry-line){
+html[data-theme="dark"] main>section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.about-upc,.entry-line){
   background-color:var(--paper);border-color:var(--line);box-shadow:none
 }
 html[data-theme="dark"] :is(.card,.goal-list article,.tour,.about-home,.reach){border-color:var(--line)}
@@ -2367,19 +2210,15 @@ html[data-theme="dark"] :is(.panel,.trainer,.account-intro,.about-purpose,.about
   --edge-shadow:0 2px #48382b,0 4px #201a15
 }
 html[data-theme="dark"] .about-upc address,
-html[data-theme="dark"] :is(.settings-details div,.settings-preview,.account-check,#upc-payload article,#upc .upc-check,#upc-compose th,#reminder-bar .tools){
+html[data-theme="dark"] :is(.settings-details div,.settings-preview,.account-check,#reminder-bar .tools){
   background:#382f26;color:var(--ink);border-color:var(--line)
 }
-html[data-theme="dark"] #upc .upc-check:has(:checked),
 html[data-theme="dark"] #nhat-ky .sk-extra .moods label:has(:checked){background:var(--mint)}
 html[data-theme="dark"] #account-status:not(:empty){background:#382f26;color:var(--ink)}
 html[data-theme="dark"] #account-status.error{background:#4a2d28;color:#ffd5c6}
 html[data-theme="dark"] :is(#form-warning,.remove,.error){color:#ffc1ac}
 html[data-theme="dark"] :is(.date-input,.field select,.trainer select,#entry-form #bk-list),
-html[data-theme="dark"] :is(#tai-khoan,#upc-compose) input:not([type="checkbox"]),
-html[data-theme="dark"] #upc-compose textarea,
-html[data-theme="dark"] #upc-compose select,
-html[data-theme="dark"] #upc-date,html[data-theme="dark"] #compose-date{
+html[data-theme="dark"] #tai-khoan input:not([type="checkbox"]){
   background-color:var(--paper);color:var(--ink);border-color:var(--line)
 }
 html[data-theme="dark"] :is(main,header,footer) :focus-visible{outline-color:#f3c68e}
@@ -2397,8 +2236,6 @@ html[data-theme="dark"] .chart svg .chart-paper{fill:#30271f}
 html[data-theme="dark"] .chart svg .chart-grid-line{stroke:var(--chart-grid)}
 html[data-theme="dark"] .chart svg .chart-connector{stroke:var(--chart-accent)}
 html[data-theme="dark"] .chart svg .chart-marker{fill:#b3d2b4;stroke:#30271f}
-html[data-theme="dark"] .upc-bar div{background:#564c40}
-html[data-theme="dark"] .upc-bar i{background:var(--chart-accent)}
 html[data-theme="dark"] :is(#entry-form,.settings-paper-sample){--book-rule-color:#c6ae8051;--book-margin-color:#cc88736b}
 html[data-theme="dark"] #nhat-ky #bk-cover{--page-paper:#332a22;--page-ink:#f1e5d0}
 html[data-theme="dark"] #entry-form .leaf,
@@ -2448,8 +2285,8 @@ html[data-theme="dark"] :is(#nhat-ky .bk-head,#lich-su) > .row a[aria-current="p
 .backup-section button{max-width:100%;text-wrap:pretty}
 #journal-privacy-bar{width:100%;padding-block:8px}
 #journal-privacy-bar .tools{background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:12px}
-html[data-screen-privacy="blurred"] :is(#note,#note-right,#entries .prose,#upc-days small,#upc-payload article p,#compose-preview-body article p):not(:focus):not(:hover),
-html[data-screen-privacy="locked"] :is(#note,#note-right,#entries .prose,#upc-days small,#upc-payload article p,#compose-preview-body article p):not(:focus){
+html[data-screen-privacy="blurred"] :is(#note,#note-right,#entries .prose):not(:focus):not(:hover),
+html[data-screen-privacy="locked"] :is(#note,#note-right,#entries .prose):not(:focus){
   filter:blur(.57em)
 }
 html[data-journal-font="system"] #nhat-ky #entry-form .leaf textarea{font-family:system-ui,sans-serif}
@@ -2476,22 +2313,7 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 .shortcut-list dd{margin:0}
 .shortcut-list kbd{border:1px solid var(--line);background:var(--mint);border-radius:5px;padding:2px 4px}
 @media(max-width:425px){.reminder-time-row,.shortcut-list div{grid-template-columns:minmax(0,1fr)}}
-.upc-open-form{justify-self:start}
-.upc-stage .tools{align-items:flex-start}
-#compose-status:empty{display:none}
-.upc-view-switch{border-bottom:1px solid var(--line);padding-bottom:12px}
-#upc-advanced .upc-view-switch button[aria-pressed=true]{background:var(--action);color:var(--action-text);border-color:var(--action)}
 .upc-help-now{padding-inline:12px;border-inline-start:2px solid var(--line)}
-#upc-compose .upc-stage,#compose-attachments,#compose-contact{
-  border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,18px)
-}
-.upc-stage h4{margin:0}
-#upc-compose summary{cursor:pointer;font-weight:700}
-#upc-compose details[open] > summary{margin-bottom:12px}
-.upc-score{justify-self:start;padding:5px 10px;border-radius:12px;background:var(--mint);color:var(--ink)}
-@media(max-width:460px){
-  #upc .upc-stage .tools > *,#upc .upc-open-form{width:100%}
-}
 .journal-voice{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px}
 .journal-voice audio,.journal-saved-audio{width:min(100%,390px);max-width:100%}
 html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.journal-voice,.journal-saved-audio){display:none}
@@ -2557,10 +2379,6 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
 #upc-reference hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 #upc-reference .ref-status:empty{display:none}
 #upc-reference :focus-visible{outline:2px solid var(--green);outline-offset:3px}
-#upc-advanced{border:1px solid var(--line);border-radius:18px;background:var(--paper)}
-#upc-advanced > summary{cursor:pointer;padding:14px 18px;font-weight:650}
-#upc-advanced[open] > summary{border-bottom:1px solid var(--line)}
-#upc-advanced .upc-advanced-body{padding:clamp(12px,2.5vw,22px);gap:16px}
 @media(max-width:840px){
   #upc-reference .ref-columns{grid-template-columns:minmax(0,1fr)}
   #upc-reference .ref-summary{position:static}
@@ -2602,7 +2420,7 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
 <div class="grid">
 <article class="card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M3 7h4M3 12h4M3 17h4M10 9h6M10 13h4"/></svg></span><h3 data-i18n="diary.heading">Nhật ký tâm trạng</h3><p data-i18n="home.journalIntro">Nhìn lại những lần ghi gần đây và xem cảm xúc thay đổi qua biểu đồ.</p><a class="secondary" href="#lich-su" data-i18n="home.viewHistory">Xem lịch sử và biểu đồ</a></article>
 <article class="card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M5 19l1.5-1.5"/></svg></span><h3 data-i18n="nav.care">Chăm sóc bản thân</h3><p data-i18n="home.careIntro">Thử thở theo nhịp, thả lỏng cơ hoặc chú ý đến các giác quan giữa giờ học.</p><a class="secondary" href="#tu-cham-soc" data-i18n="reminder.pickExercise">Chọn bài tập</a></article>
-<article class="card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17Q2 15 2 10a9 8 0 0 1 18 0q0 8-9 8H9l-5 3zM7 10h.1M11 10h.1M15 10h.1"/></svg></span><h3 data-i18n="nav.upc">Kết nối UPC</h3><p data-i18n="home.upcIntro">Tìm hiểu cách đăng ký tham vấn cá nhân với chuyên viên tâm lý tại trường.</p><a class="secondary" href="#upc" data-i18n="home.upcAction">Đặt lịch và thử chia sẻ</a></article>
+<article class="card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17Q2 15 2 10a9 8 0 0 1 18 0q0 8-9 8H9l-5 3zM7 10h.1M11 10h.1M15 10h.1"/></svg></span><h3 data-i18n="nav.upc">Kết nối UPC</h3><p data-i18n="home.upcIntro">Tìm hiểu cách đăng ký tham vấn cá nhân với chuyên viên tâm lý tại trường.</p><a class="secondary" href="#upc" data-i18n="home.upcAction">Đặt lịch và chuẩn bị phiếu</a></article>
 </div></section>
 </div>
 <section class="tour" id="huong-dan"><div class="stack">
@@ -2751,8 +2569,8 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
     <form class="stack" id="privacy" data-account hidden>
       <h3 data-i18n="account.privacy">Quyền riêng tư</h3>
       <label class="account-check"><input id="mask-name" type="checkbox"><span data-i18n="account.hideName">Ẩn tên trên thanh điều hướng</span></label>
-      <label class="account-check"><input id="allow-preview" type="checkbox"><span data-i18n="account.allowUpc">Cho phép chọn nhật ký cá nhân trong mục mô phỏng UPC</span></label>
-      <p class="muted" data-i18n="account.upcPrivacy">Khi tắt, mục mô phỏng chỉ dùng dữ liệu mẫu. UMH không gửi bài viết đến UPC.</p>
+      <label class="account-check"><input id="allow-preview" type="checkbox"><span data-i18n="account.allowUpc">Cho phép chọn nhật ký cá nhân trên trang Kết nối UPC</span></label>
+      <p class="muted" data-i18n="account.upcPrivacy">Khi tắt, nhật ký cá nhân sẽ ẩn trên trang Kết nối UPC. Bạn tự quyết định nội dung sẽ chia sẻ.</p>
       <label class="field"><span data-i18n="account.idle">Tự đăng xuất sau khi không hoạt động</span><select id="idle-minutes"><option value="1" data-i18n="security.oneMinute">1 phút</option><option value="5" data-i18n="account.idle5">5 phút</option><option value="15" data-i18n="account.idle15">15 phút</option><option value="30" data-i18n="account.idle30">30 phút</option><option value="0" data-i18n="account.idleClose">Chỉ khi đóng hoặc tải lại trang</option></select></label>
       <p class="muted" data-i18n="account.saveBeforeLeaving">Hãy lưu bài trước khi rời máy. Khi phiên kết thúc, UMH xóa nội dung chưa lưu khỏi biểu mẫu.</p>
       <label class="field"><span data-i18n="security.hiddenDelay">Tự khóa khi chuyển tab hoặc thu nhỏ cửa sổ</span><select id="hidden-lock-delay"><option value="0" data-i18n="security.off">Tắt</option><option value="10" data-lock-seconds="10">10</option><option value="30" data-lock-seconds="30">30</option><option value="60" data-lock-seconds="60">60</option><option value="120" data-lock-seconds="120">120</option></select></label>
@@ -3230,7 +3048,7 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
       <p class="ref-muted" data-i18n="upcRef.org">Trung tâm Tư vấn và Phát triển Cá nhân – Trường Đại học Ngoại ngữ, ĐHQGHN.</p>
       <div class="ref-contact-list">
         <p><strong data-i18n="upcRef.location">Địa điểm</strong><br><span data-i18n="org.addressFloor">Tầng 4, giảng đường B2, Trường Đại học Ngoại ngữ – ĐHQGHN</span></p>
-        <p><strong>Email</strong><br><a id="upc-email-address" href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></p>
+        <p><strong>Email</strong><br><a href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></p>
         <p><a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer" data-i18n="upc.facebook">Nhắn tin qua Facebook của UPC</a></p>
       </div>
       <hr>
@@ -3239,105 +3057,6 @@ html[data-theme="dark"] #upc-reference{--ref-alert:#ffc1ac}
     </aside>
   </div>
 </div>
-<details id="upc-advanced">
-  <summary data-i18n="upcRef.advanced">Công cụ bổ sung · Word, PNG, email và mô phỏng</summary>
-  <div class="upc-advanced-body stack">
-<div class="tools upc-view-switch" role="group" aria-label="Chọn hoạt động UPC" data-i18n-attr="aria-label:upc.actions">
-  <button id="upc-book" class="secondary" aria-controls="upc-booking" aria-pressed="true" data-i18n="upc.workflow">Word, PNG và email</button>
-  <button id="upc-demo" class="secondary" aria-controls="upc-simulation" aria-pressed="false" data-i18n="upc.simulate">Mô phỏng chia sẻ</button>
-</div>
-<div id="upc-booking" class="stack">
-<form id="upc-compose" class="panel stack" aria-labelledby="upc-compose-title">
-  <h3 id="upc-compose-title" tabindex="-1" data-i18n="upc.composeTitle">Chuẩn bị cho buổi tham vấn</h3>
-  <p class="muted" data-i18n="upc.draftOnly">Bạn có thể chuẩn bị lời nhắn và chọn tài liệu ở đây. Để đăng ký lịch, hãy điền và gửi Google Form ở đầu trang.</p>
-  <div class="upc-stage stack">
-    <h4 data-i18n="upc.draftHeading">Soạn lời nhắn</h4>
-    <label class="field"><span data-i18n="upc.discussion">Điều muốn trao đổi</span><textarea id="upc-message" maxlength="2000"></textarea></label>
-    <details><summary data-i18n="upc.exampleHeading">Gợi ý lời nhắn xin lịch</summary><p data-i18n="upc.example">Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.</p></details>
-    <details id="compose-contact">
-      <summary data-i18n="upc.contactOptional">Thông tin dùng khi soạn email (tùy chọn)</summary>
-      <div class="upc-form-grid">
-        <label class="field"><span data-i18n="upc.fullName">Họ tên</span><input id="upc-name" autocomplete="name" maxlength="100"></label>
-    <label class="field"><span data-i18n="upc.studentId">Mã sinh viên</span><input id="upc-student" autocomplete="off" maxlength="30"></label>
-    <label class="field"><span data-i18n="org.contactInfo">Thông tin liên hệ</span><input id="upc-contact" autocomplete="off" maxlength="100"></label>
-    <label class="field"><span data-i18n="upc.availability">Thời gian thuận tiện</span><input id="upc-availability" autocomplete="off" maxlength="120"></label>
-      </div>
-    </details>
-  </div>
-  <details id="compose-attachments">
-    <summary data-i18n="upc.attachmentsOpt">Chia sẻ kèm (tùy chọn)</summary>
-    <div class="stack">
-    <label class="upc-check" id="compose-word-label"><input type="checkbox" id="compose-word"><span data-i18n="upc.wordAttachment">Bản Word của nhật ký</span></label>
-    <label class="upc-check" id="compose-chart-label"><input type="checkbox" id="compose-chart"><span data-i18n="upc.chartInWord">Biểu đồ tâm trạng theo phạm vi đã chọn, kèm trong Word</span></label>
-    <label class="upc-check"><input type="checkbox" id="compose-png"><span data-i18n="upc.separatePng">Thêm ảnh PNG biểu đồ riêng</span></label>
-    <label class="upc-check" id="compose-summary-label"><input type="checkbox" id="compose-summary"><span data-i18n="upc.totalsOnly">Chỉ gửi biểu đồ và số liệu tổng quan, không gửi nội dung chữ nhật ký</span></label>
-    <p class="muted" id="compose-library" hidden data-i18n="upc.noWord">Chưa tải được thư viện Word. Bạn vẫn có thể xuất PNG và đăng ký tham vấn.</p>
-    <div class="stack" id="compose-scope-panel" hidden>
-      <label class="field"><span data-i18n="upc.range">Phạm vi dữ liệu</span><select id="compose-scope"><option value="days" data-i18n="upc.individualDays">Chọn từng ngày</option><option value="range" data-i18n="upc.dateRange">Khoảng ngày</option><option value="all" data-i18n="upc.allTime">Toàn bộ từ trước đến nay</option></select></label>
-      <div class="upc-form-grid" id="compose-range" hidden><label class="field"><span data-i18n="upc.from">Từ ngày</span><input id="compose-from" type="date"></label><label class="field"><span data-i18n="upc.to">Đến ngày</span><input id="compose-to" type="date"></label></div>
-      <div class="stack" id="compose-calendar" hidden><label class="field"><span data-i18n="upc.findDate">Tìm ngày</span><select id="compose-date"></select></label><div id="compose-days"></div></div>
-    </div>
-    <p id="compose-selection" aria-live="polite" data-i18n="upc.noSelection">Bạn chưa chọn dữ liệu nhật ký.</p>
-    <p id="compose-average" class="upc-score" hidden></p>
-    <p class="muted" data-i18n="upc.shareLess">Chọn chỉ biểu đồ và số liệu nếu bạn muốn hạn chế thông tin chia sẻ.</p>
-    <button type="button" class="secondary" id="compose-preview" disabled data-i18n="common.preview">Xem trước</button>
-    </div>
-  </details>
-  <section class="panel stack" id="upc-compose-preview" aria-labelledby="compose-preview-heading" hidden>
-    <h4 id="compose-preview-heading" data-i18n="upc.previewFile">Xem trước tệp</h4>
-    <div class="stack" id="compose-preview-body"></div>
-    <button type="button" class="secondary" id="compose-download-preview" disabled data-i18n="upc.checkWord">Tải bản Word để kiểm tra</button>
-  </section>
-  <label class="upc-check" id="compose-consent-label" hidden><input type="checkbox" id="compose-consent"><span id="compose-consent-text"></span></label>
-  <div class="upc-stage stack">
-    <h4 data-i18n="upc.shareHeading">Lấy nội dung để gửi</h4>
-    <div class="tools">
-    <button type="button" class="cta" id="compose-create" hidden disabled data-i18n="upc.createAttachments">Tạo tệp đính kèm</button>
-    <button type="button" class="secondary" id="compose-copy-message" data-i18n="upc.copyMessage" disabled>Sao chép lời nhắn</button>
-    <button type="submit" class="secondary" id="compose-mail" data-i18n="upc.createEmail">Soạn email gửi UPC</button>
-    <button type="button" class="secondary" id="compose-share" hidden data-i18n="upc.shareFiles">Chia sẻ tệp qua ứng dụng email/Zalo…</button>
-    <button type="button" class="secondary" id="compose-clear" data-i18n="upc.clearAll">Xóa tất cả</button>
-  </div>
-  <p class="muted" data-i18n="upc.attachManually">Email không tự đính kèm tệp. Hãy đính kèm các tệp vừa tải. Nếu biểu mẫu chính thức có mục tải tệp, bạn có thể chọn tệp tại đó.</p>
-    <a id="compose-official" class="cta upc-open-form" target="_blank" rel="noopener noreferrer" data-i18n="upc.bookingPrimary">Mở Google Form đặt lịch</a>
-    <p id="compose-status" role="status" aria-live="polite"></p>
-  </div>
-  <section class="stack" id="upc-compose-files" aria-labelledby="compose-files-heading" hidden>
-    <h4 id="compose-files-heading" data-i18n="upc.createdFiles">Tệp đính kèm đã tạo</h4>
-    <ul id="compose-files"></ul>
-    <button type="button" class="secondary" id="compose-done" data-i18n="upc.clearDraft">Đã gửi xong, xóa bản soạn</button>
-  </section>
-
-</form>
-</div>
-<div id="upc-simulation" class="stack" hidden>
-<p class="upc-note"><b data-i18n="upc.simulationOnly">Chỉ mô phỏng.</b> <span data-i18n="upc.realRequest">Bạn có thể mở Google Form ở đầu trang để đặt lịch. Lựa chọn mô phỏng được xóa khi rời mục này.</span></p>
-<p role="status" class="status" id="upc-alert"></p>
-<div class="upc-columns" id="upc-choose">
-<div class="panel stack">
-<h3 data-i18n="upc.selectByDay">Chọn nội dung theo ngày</h3>
-<div class="tools" role="group" aria-label="Nguồn dữ liệu" data-i18n-attr="aria-label:upc.source"><button id="personal-mode" class="secondary" aria-pressed="true" data-i18n="upc.myJournal">Nhật ký của tôi</button><button class="secondary" id="sample-mode" aria-pressed="false" data-i18n="upc.sampleSource">Dùng dữ liệu mẫu</button></div>
-<p id="source-hint" class="muted"></p>
-<div class="tools" id="upc-date-nav"><label for="upc-date" data-i18n="upc.findDate">Tìm ngày</label><select id="upc-date" class="date-input"></select></div>
-<div id="upc-days"></div>
-</div>
-<aside class="panel stack upc-summary">
-<h3 data-i18n="upc.selected">Bạn đã chọn</h3><div id="upc-counts" aria-live="polite"></div>
-<p class="muted" data-i18n="upc.sharingContents">Mỗi bài nhật ký gồm ngày, giờ ghi, cảm xúc và nội dung. Biểu đồ chỉ gồm ngày và mức cảm xúc của lần ghi cuối trong ngày.</p>
-<button class="cta" id="upc-preview" disabled data-i18n="common.preview">Xem trước</button>
-<button class="secondary" id="upc-clear" disabled data-i18n="upc.deselect">Bỏ chọn tất cả</button>
-</aside></div>
-<div id="upc-review" class="panel stack" hidden>
-<h3 data-i18n="upc.previewContent">Xem trước nội dung</h3>
-<p><b data-i18n="upc.simulatedRecipient">Bên nhận mô phỏng</b> <span data-i18n="upc.recipientName">· Trung tâm Tư vấn và Phát triển Cá nhân UPC</span></p>
-<p id="upc-origin"></p>
-<div id="upc-payload" class="stack"></div>
-<label class="upc-check"><input type="checkbox" id="upc-consent"><span data-i18n="upc.reviewConsent">Tôi đã kiểm tra nội dung trên và muốn mô phỏng gửi cho UPC.</span></label>
-<div class="tools"><button class="secondary" id="upc-edit" data-i18n="upc.editSelection">Chỉnh lại lựa chọn</button><button id="upc-send" class="cta" disabled data-i18n="upc.simulateSend">Mô phỏng gửi cho UPC</button><button id="upc-cancel" class="secondary" data-i18n="common.cancel">Hủy</button></div></div>
-<div class="panel stack" id="upc-complete" hidden role="status"><h3 data-i18n="upc.simulationDone">Đã hoàn thành mô phỏng</h3><p id="upc-receipt"></p><p data-i18n="upc.nothingSent">Không có dữ liệu nào được gửi. Để đăng ký tham vấn, hãy mở biểu mẫu chính thức của UPC.</p><div class="tools"><button class="cta" id="upc-repeat" data-i18n="upc.chooseAgain">Chọn lại nội dung</button><button class="secondary" id="upc-return" data-i18n="upc.bookingGuide">Về phần Word, PNG và email</button></div></div>
-</div>
-  </div>
-</details>
 </section>
 <section id="gioi-thieu" hidden aria-labelledby="about-title">
   <div class="about-cover">
@@ -4223,218 +3942,8 @@ byId('restart').onclick=resetPractice;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseCare();});
 window.addEventListener('pagehide',pauseCare);
 
-const upcDays=new Map();
-const chosenNotes=new Set();
-const chosenDates=new Set();
-let useSamples=false;
-let reviewing=false;
 function upcDate(day){return upcDateLabel.format(toDate(day));}
-function upcTime(item){return useSamples?t(item.label):clock.format(item.time);}
-function upcNote(item){return useSamples?t(item.note):item.note||t('diary.noNote');}
-function upcCount(entries=chosenNotes.size,days=chosenDates.size){
-  return t('upc.counts',{entries:t('upc.entryCount',{n:entries}),days:t('upc.chartDayCount',{n:days})});
-}
-let upcReceipt=null;
-function updateUpcCount(){
-  byId('upc-counts').textContent=upcCount();
-  byId('upc-preview').disabled=byId('upc-clear').disabled=!(chosenNotes.size||chosenDates.size);
-}
-function resetUpc(){
-  reviewing=false;
-  chosenNotes.clear();
-  chosenDates.clear();
-  upcDays.clear();
-  upcReceipt=null;
-  for(const id of ['upc-days','upc-payload','upc-date','upc-receipt','upc-origin'])byId(id).replaceChildren();
-  i18n.write(byId('upc-alert'),'');
-  byId('upc-consent').checked=false;
-  byId('upc-send').disabled=true;
-  byId('upc-review').hidden=byId('upc-complete').hidden=true;
-  byId('upc-choose').hidden=false;
-  updateUpcCount();
-}
-function upcOption(group,value,label,body){
-  const row=element('label','');
-  row.className='upc-check';
-  const box=document.createElement('input');
-  box.type='checkbox';
-  box.checked=group.has(value);
-  box.onchange=()=>{
-    if(box.checked)group.add(value);
-    else group.delete(value);
-    updateUpcCount();
-  };
-  const content=element('span',label);
-  if(body)content.append(element('small',body));
-  row.append(box,content);
-  return row;
-}
-function renderUpcDayPicker(container, menu, days, addOptions){
-  const previousDay=menu.value;
-  const previousGroups=[...container.children];
-  const openDays=new Set(previousGroups.filter(group=>group.open).map(group=>group.dataset.day));
-  menu.replaceChildren(new Option(t('upc.allDates'),''));
-  container.replaceChildren();
-  const dates=[...days.keys()].sort().reverse();
-  for(const day of dates){
-    const entries=days.get(day);
-    menu.add(new Option(upcDate(day),day));
-    const group=element('details','');
-    group.dataset.day=day;
-    group.open=previousGroups.length?openDays.has(day):day===dates[0];
-    group.append(element('summary',upcDate(day)+' · '+t('history.entryCount',{n:entries.length})));
-    addOptions(group,day,entries);
-    container.append(group);
-  }
-  if(days.has(previousDay))menu.value=previousDay;
-  menu.onchange=()=>{
-    for(const group of container.children){
-      group.hidden=Boolean(menu.value&&group.dataset.day!==menu.value);
-      if(menu.value&&!group.hidden)group.open=true;
-    }
-  };
-  menu.onchange();
-}
-function populateUpc(sampleMode){
-  resetUpc();
-  const restricted=member&&!member.data.allowPreview;
-  byId('personal-mode').disabled=!!restricted;
-  useSamples=sampleMode||!!restricted;
-  byId('personal-mode').setAttribute('aria-pressed',String(!useSamples));
-  byId('sample-mode').setAttribute('aria-pressed',String(useSamples));
-  const items=useSamples?samples.map((sample,i)=>({...sample,id:'example-'+i,day:plusDays(localDay(),i-2)})).reverse():records();
-  for(const item of items){
-    if(!upcDays.has(item.day))upcDays.set(item.day,[]);
-    upcDays.get(item.day).push(item);
-  }
-  renderUpcOptions();
-}
-function renderUpcOptions(){
-  const hint=byId('source-hint');
-  i18n.write(hint,member&&!member.data.allowPreview?'upc.privateHint':useSamples?'upc.sampleHint':'upc.personalHint');
-  byId('upc-date-nav').hidden=!upcDays.size;
-  if(!upcDays.size){
-    i18n.write(hint,storageError?'upc.blockedStorage':'upc.noPersonalEntries');
-    const link=element('a',t('diary.record'));
-    link.href='#nhat-ky';
-    byId('upc-days').replaceChildren(link);
-    return;
-  }
-  renderUpcDayPicker(byId('upc-days'),byId('upc-date'),upcDays,(group,day,entries)=>{
-    group.append(upcOption(chosenDates,day,t('upc.addChartDay',{mood:moods[entries[0].mood-1]}),t('upc.lastMoodOnly')));
-    for(const item of entries){
-      group.append(upcOption(chosenNotes,item.id,t('upc.entryOption',{time:upcTime(item),mood:moods[item.mood-1]}),upcNote(item)));
-    }
-  });
-}
-function upcMode(simulate){
-  byId('upc-booking').hidden=simulate;
-  byId('upc-simulation').hidden=!simulate;
-  byId('upc-book').setAttribute('aria-pressed',String(!simulate));
-  byId('upc-demo').setAttribute('aria-pressed',String(simulate));
-  if(simulate){
-    window.UMHUpcCompose?.reset();
-    populateUpc(false);
-  }
-  else resetUpc();
-}
-function verifyUpcSelection(){
-  if(useSamples)return true;
-  const latest=records();
-  const current=new Map(latest.map(item=>[item.id,item.raw]));
-  for(const [day,items] of upcDays){
-    const changed=items.some(item=>chosenNotes.has(item.id)&&current.get(item.id)!==item.raw);
-    if(changed||(chosenDates.has(day)&&latest.find(item=>item.day===day)?.raw!==items[0].raw)){
-      populateUpc(false);
-      i18n.write(byId('upc-alert'),'upc.selectionChanged');
-      return false;
-    }
-  }
-  return true;
-}
-function previewUpc(){
-  if(!(chosenNotes.size||chosenDates.size)||!verifyUpcSelection())return;
-  reviewing=true;
-  renderUpcReview();
-  byId('upc-choose').hidden=true;
-  byId('upc-review').hidden=false;
-  byId('upc-consent').checked=false;
-  byId('upc-send').disabled=true;
-  byId('upc-review').scrollIntoView({block:'start'});
-}
-function renderUpcReview(){
-  const payload=byId('upc-payload');
-  payload.replaceChildren();
-  byId('upc-origin').textContent=t(useSamples?'upc.sampleData':'upc.personalData')+' · '+upcCount();
-  if(chosenDates.size){
-    const chart=element('figure','');
-    chart.className='chart';
-    chart.append(element('h3',t('upc.dailyChart')));
-    for(const day of [...chosenDates].sort()){
-      const mood=upcDays.get(day)[0].mood;
-      const row=element('div','');
-      row.className='upc-bar';
-      const track=element('div','');
-      const bar=element('i','');
-      bar.style.width=(mood/moods.length*100)+'%';
-      track.append(bar);
-      row.append(element('time',upcDate(day)),track,element('span',mood+'/5 · '+moods[mood-1]));
-      chart.append(row);
-    }
-    chart.append(element('figcaption',t('upc.chartHelp')));
-    payload.append(chart);
-  }
-  if(chosenNotes.size){
-    payload.append(element('h3',t('upc.chosenEntries')));
-    for(const day of [...upcDays.keys()].sort()){
-      for(const item of upcDays.get(day)){
-        if(!chosenNotes.has(item.id))continue;
-        const article=element('article','');
-        article.append(element('strong',upcDate(day)+' · '+upcTime(item)+' · '+moods[item.mood-1]),element('p',upcNote(item)));
-        payload.append(article);
-      }
-    }
-  }
-}
-byId('upc-book').onclick=()=>{if(byId('upc-booking').hidden)upcMode(false);};
-byId('upc-demo').onclick=()=>{if(byId('upc-simulation').hidden)upcMode(true);};
-byId('personal-mode').onclick=()=>{if(useSamples)populateUpc(false);};
-byId('sample-mode').onclick=()=>{if(!useSamples)populateUpc(true);};
-byId('upc-clear').onclick=()=>{
-  chosenNotes.clear();
-  chosenDates.clear();
-  for(const box of byId('upc-days').querySelectorAll('input'))box.checked=false;
-  updateUpcCount();
-};
-byId('upc-preview').onclick=previewUpc;
-byId('upc-edit').onclick=()=>{
-  reviewing=false;
-  byId('upc-review').hidden=true;
-  byId('upc-payload').replaceChildren();
-  byId('upc-choose').hidden=false;
-  byId('upc-choose').scrollIntoView();
-};
-byId('upc-cancel').onclick=()=>populateUpc(useSamples);
-byId('upc-consent').onchange=event=>{byId('upc-send').disabled=!event.target.checked;};
-byId('upc-send').onclick=()=>{
-  if(!reviewing||!byId('upc-consent').checked||!verifyUpcSelection())return;
-  const receipt=[chosenNotes.size,chosenDates.size];
-  resetUpc();
-  upcReceipt=receipt;
-  byId('upc-receipt').textContent=t('upc.receipt',{contents:upcCount(...receipt)});
-  byId('upc-choose').hidden=true;
-  byId('upc-complete').hidden=false;
-  byId('upc-complete').scrollIntoView();
-};
-byId('upc-repeat').onclick=()=>populateUpc(useSamples);
-byId('upc-return').onclick=()=>upcMode(false);
-window.addEventListener('pagehide',()=>upcMode(false));
-window.addEventListener('storage',event=>{
-  if(location.hash==='#upc'&&!useSamples&&!byId('upc-simulation').hidden&&byId('upc-complete').hidden&&(!event.key||event.key.startsWith(prefix))){
-    populateUpc(false);
-    i18n.write(byId('upc-alert'),'upc.selectionChangedTab');
-  }
-});
+
 const settingsPage=byId('cai-dat');
 const settingsTabs=[...byId('settings-nav').querySelectorAll('[data-settings-group]')];
 const settingsPanels=[...settingsPage.querySelectorAll('[data-settings-panel]')];
@@ -4551,7 +4060,6 @@ document.addEventListener('click',event=>{
 });
 function route(focus=false){
   setMenu(false);
-  upcMode(false);
   if(location.hash!=='#tai-khoan'){
     byId('auth-form').reset();
     byId('security').reset();
@@ -5614,7 +5122,6 @@ function resetPrivateViews(){
   selected=localDay();
   feedback='';
   initDraft(selected);
-  upcMode(false);
   for(const id of ['entries','plot','calendar','old-samples','day-label'])byId(id).replaceChildren();
   for(const id of ['feedback','reset-status','reminder-text'])i18n.write(byId(id),'');
   byId('read-day').value='';
@@ -5747,7 +5254,6 @@ accountSubmit('privacy',async()=>{
     idle:Number(byId('idle-minutes').value),hiddenLock:Number(byId('hidden-lock-delay').value)});
   advanced?.observeHiddenLock();
   updateIdentity();
-  upcMode(false);
   accountMessage('account.privacySaved');
 });
 accountSubmit('security',async()=>{
@@ -5989,7 +5495,7 @@ advanced=(()=>{
   const draftKey='umh-journal-draft-v1';
   let draftEpoch=0,draftTimer,draftInfo=null;
   let privacyShown=false,privacyLocked=false,routedHash=location.hash;
-  const privateNotes='#note,#note-right,#entries .prose,#upc-days small,#upc-payload article p,#compose-preview-body article p';
+  const privateNotes='#note,#note-right,#entries .prose';
   let unloadWarning=false;
   const sessionOwner=()=>member?.id??null;
   const diarySurface=()=>isBookRoute()||location.hash==='#lich-su'||location.hash==='#upc';
@@ -6823,12 +6329,6 @@ window.addEventListener('umh-language-change',()=>{
   if(member)showDatePreview();
   advanced.draftUI();
   if(location.hash==='#cai-dat'&&!byId('settings-data').hidden)advanced.backupUI();
-  if(!byId('upc').hidden&&!byId('upc-simulation').hidden){
-    updateUpcCount();
-    if(reviewing)renderUpcReview();
-    else if(upcReceipt)byId('upc-receipt').textContent=t('upc.receipt',{contents:upcCount(...upcReceipt)});
-    else renderUpcOptions();
-  }
 });
 </script>
 <script src="supabase-config.js" defer></script>
@@ -6837,7 +6337,6 @@ window.addEventListener('umh-language-change',()=>{
 <script src="cloud-sync.js?v=c1" defer></script>
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
 <script src="journal-export.js?v=c3" defer></script>
-<script src="upc-compose.js?v=compact-tools" defer></script>
 <script src="upc-reference.js?v=pdf" defer></script>
 </body></html>
 
