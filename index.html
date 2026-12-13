@@ -423,6 +423,18 @@
     "history.dotNote": ["Ngày có dấu chấm là ngày đã có nhật ký.", "A dot marks a day with a journal entry."],
     "history.pickDate": ["Chọn ngày xem", "Choose a date to view"],
     "history.writeOnDate": ["Viết cho ngày này", "Write for this day"],
+    "diary.audio": ["Ghi âm nhật ký", "Journal recording"],
+    "diary.audioHelp": ["Tối đa 30 giây và 192 KiB mỗi bài. Bản ghi lưu cùng nhật ký và không có trong tệp chia sẻ UPC.", "Up to 30 seconds and 192 KiB per entry. The recording stays with your journal and is excluded from UPC exports."],
+    "diary.audioStart": ["Bắt đầu ghi âm", "Start recording"],
+    "diary.audioStop": ["Dừng ghi", "Stop recording"],
+    "diary.audioRemove": ["Bỏ bản ghi", "Remove recording"],
+    "diary.audioWait": ["Đang chờ quyền dùng micrô…", "Waiting for microphone permission…"],
+    "diary.audioLive": ["Đang ghi âm", "Recording"],
+    "diary.audioReady": ["Nghe lại trước khi lưu.", "Listen before saving."],
+    "diary.audioError": ["Không ghi được. Hãy kiểm tra quyền micrô hoặc thử trình duyệt khác.", "Could not record. Check microphone permissions or try another browser."],
+    "diary.audioSize": ["Bản ghi quá lớn. Hãy thử ghi ngắn hơn.", "The recording is too large. Try a shorter recording."],
+    "history.moodScore": ["Điểm tâm trạng: {score}/5", "Mood score: {score}/5"],
+    "upc.draftOnly": ["Bạn có thể chuẩn bị lời nhắn và chọn tài liệu ở đây. Để đăng ký lịch, hãy điền và gửi Google Form ở đầu trang.", "Draft a message and select files here. To request an appointment, complete and submit the Google Form at the top."],
     "history.weekMood": ["Cảm xúc trong tuần", "Mood this week"],
     "history.weekHelp": ["Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.", "Each day uses your last recorded mood. Days without an entry are blank. A score of 1 means very sad and 5 means very happy."],
     "history.samples": ["Nhật ký mẫu và các lần thử trước đây", "Sample journal and older demo entries"],
@@ -568,13 +580,13 @@
     "exercise.words.outBody": ["Thở ra từ từ, thầm nhắc “nhàng”. Để vai hạ xuống tự nhiên.", "Breathe out slowly and silently say “slow.” Let your shoulders drop naturally."],
     "upc.intro": ["Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể mở biểu mẫu đăng ký của ULIS hoặc soạn email kèm nhật ký tùy chọn trong UMH.", "The ULIS counseling center, Trung tâm Tư vấn và Phát triển Cá nhân, supports students through individual appointments. Open the ULIS booking form or draft an email in UMH with optional journal attachments."],
     "upc.officialForm": ["Mở biểu mẫu chính thức của UPC", "Open the official UPC form"],
-    "upc.openComposer": ["Soạn đơn trên UMH", "Draft a request in UMH"],
+    "upc.openComposer": ["Chuẩn bị nội dung chia sẻ", "Prepare what to share"],
     "upc.actions": ["Chọn hoạt động UPC", "UPC options"],
     "upc.booking": ["Đặt lịch tham vấn", "Book counseling"],
     "upc.simulate": ["Mô phỏng chia sẻ", "Try a sharing simulation"],
     "upc.studentBooking": ["Đăng ký dành cho sinh viên ULIS", "Booking for ULIS students"],
     "upc.openFormStep": ["Mở biểu mẫu của UPC.", "Open the UPC form."],
-    "upc.openFormDetail": ["Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Cognito Forms.", "The button at the top opens the form for ULIS students in Cognito Forms."],
+    "upc.openFormDetail": ["Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Google Forms.", "The button at the top opens the form for ULIS students in Google Forms."],
     "upc.formFields": ["Điền thông tin theo yêu cầu.", "Fill in the requested information."],
     "upc.formFieldsDetail": ["Kiểm tra kỹ kênh liên lạc để UPC có thể phản hồi. Nếu chưa biết bắt đầu từ đâu, bạn có thể ghi ngắn gọn điều muốn trao đổi.", "Check your contact details so UPC can reply. If you are unsure where to start, briefly describe what you would like to discuss."],
     "upc.formReview": ["Rà lại và gửi trên biểu mẫu.", "Review and submit the form."],
@@ -588,7 +600,7 @@
     "upc.prepare": ["Chuẩn bị cho buổi gặp", "Prepare for your appointment"],
     "upc.prepareDetail": ["Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.", "Choose what you would like to discuss and preview your daily mood chart. All of this happens on this device."],
     "upc.tryShare": ["Thử mô phỏng chia sẻ", "Try sharing with sample controls"],
-    "upc.composeTitle": ["Soạn đơn tham vấn", "Draft a counseling request"],
+    "upc.composeTitle": ["Chuẩn bị cho buổi tham vấn", "Prepare for counseling"],
     "upc.fullName": ["Họ tên", "Full name"],
     "upc.studentId": ["Mã sinh viên", "Student ID"],
     "upc.availability": ["Thời gian thuận tiện", "Availability"],
@@ -2402,6 +2414,13 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 .shortcut-list dd{margin:0}
 .shortcut-list kbd{border:1px solid var(--line);background:var(--mint);border-radius:5px;padding:2px 4px}
 @media(max-width:425px){.reminder-time-row,.shortcut-list div{grid-template-columns:minmax(0,1fr)}}
+#compose-attachments{border:1px solid var(--line);border-radius:14px;padding:12px}
+#compose-attachments summary{cursor:pointer;font-weight:700}
+#compose-attachments[open] summary{margin-bottom:12px}
+.journal-voice{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px}
+.journal-voice audio,.journal-saved-audio{width:min(100%,390px);max-width:100%}
+html:is([data-screen-privacy="blurred"],[data-screen-privacy="locked"]) :is(.journal-voice,.journal-saved-audio){display:none}
+.chart-score{font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 </style>
 <body>
 <a href="#main" class="skip-link" id="skip-to-main" data-i18n="access.skip">Bỏ qua tới nội dung</a>
@@ -2852,6 +2871,7 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 </div>
 <span class="sk-reader-status" id="book-day-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
 <div class="tools" id="bk-saved" hidden><label for="bk-list" data-i18n="diary.savedEntries">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit" data-i18n="diary.editShort">Sửa</button><button type="button" class="secondary" id="bk-delete" data-i18n="common.delete">Xóa</button><button type="button" class="secondary" id="bk-write-more" data-i18n="diary.more">Viết thêm</button></div>
+<div id="book-read-audio" hidden></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
 <div class="sk-cast ambient" aria-hidden="true"></div><div class="sk-cast contact" aria-hidden="true"></div><div class="sk-cast hair" aria-hidden="true"></div>
 <div class="sk-binding" aria-hidden="true">
@@ -2889,6 +2909,17 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 <div class="sk-actions"><p id="bk-hint" data-i18n="diary.moodOnlyAllowed">Bạn có thể để trống nếu chỉ muốn ghi cảm xúc.</p>
 <details><summary data-i18n="diary.trySample">Thử với một ghi chú mẫu</summary>
 <label class="field"><span data-i18n="diary.addSample">Chọn câu để thêm vào bài viết</span><select id="suggestion"><option value="" data-i18n="diary.chooseSample">Chọn ghi chú mẫu</option><option value="diary.sampleBusy" data-i18n="diary.sampleBusy">Hôm nay mình có nhiều bài phải làm.</option><option value="diary.sampleDone" data-i18n="diary.sampleDone">Mình vừa hoàn thành một việc đã trì hoãn.</option><option value="diary.sampleBreak" data-i18n="diary.sampleBreak">Mình dành thời gian nghỉ giữa các buổi học.</option></select></label></details>
+<fieldset class="stack journal-voice">
+  <legend data-i18n="diary.audio">Ghi âm nhật ký</legend>
+  <p id="journal-audio-help" class="muted" data-i18n="diary.audioHelp">Tối đa 30 giây và 192 KiB mỗi bài. Bản ghi lưu cùng nhật ký và không có trong tệp chia sẻ UPC.</p>
+  <div class="tools">
+    <button type="button" class="secondary" id="journal-audio-start" aria-describedby="journal-audio-help" data-i18n="diary.audioStart">Bắt đầu ghi âm</button>
+    <button type="button" class="secondary" id="journal-audio-stop" data-i18n="diary.audioStop" hidden>Dừng ghi</button>
+    <button type="button" class="secondary" id="journal-audio-remove" data-i18n="diary.audioRemove" hidden>Bỏ bản ghi</button>
+  </div>
+  <audio id="journal-audio-preview" controls preload="none" data-i18n-attr="aria-label:diary.audio" hidden></audio>
+  <p id="journal-audio-status" class="status" role="status"></p>
+</fieldset>
 <p id="journal-counts" class="muted" hidden></p>
 <div class="stack" id="draft-restore" hidden>
   <p class="muted" data-i18n="journalPrefs.draftReady">Tab này có bản nháp tự lưu cho ngày đang xem.</p><button type="button" class="secondary" id="restore-draft" data-i18n="journalPrefs.restoreDraft">Khôi phục bản nháp</button><button type="button" class="secondary" id="discard-draft" data-i18n="journalPrefs.discardDraft">Bỏ bản nháp tự lưu</button>
@@ -2962,8 +2993,8 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 <div class="upc-intro stack"><h2 data-i18n="nav.upc">Kết nối UPC</h2>
 <p data-i18n="upc.intro">Trung tâm Tư vấn và Phát triển Cá nhân tại ULIS hỗ trợ sinh viên qua các buổi tham vấn cá nhân. Bạn có thể mở biểu mẫu đăng ký của ULIS hoặc soạn email kèm nhật ký tùy chọn trong UMH.</p>
 <div class="tools">
-<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://www.cognitoforms.com/ULISVNUHanoi/%C4%90%C4%82NGK%C3%9DTHAMV%E1%BA%A4NC%C3%81NH%C3%82NC%C3%99NGCHUY%C3%8ANGIAUPCTh%E1%BA%A5uC%E1%BA%A3m%C4%90%E1%BB%93ngH%C3%A0nhPh%C3%A1tTri%E1%BB%83n" data-i18n="upc.officialForm">Mở biểu mẫu chính thức của UPC</a>
-<button type="button" class="secondary" id="upc-open-compose" data-i18n="upc.openComposer">Soạn đơn trên UMH</button>
+<a class="cta" id="upc-official" target="_blank" rel="noopener noreferrer" href="https://forms.gle/yfwdB5LkkoYn3oXM8" data-i18n="upc.officialForm">Mở biểu mẫu chính thức của UPC</a>
+<button type="button" class="secondary" id="upc-open-compose" data-i18n="upc.openComposer">Chuẩn bị nội dung chia sẻ</button>
 </div></div>
 <div class="tools" role="group" aria-label="Chọn hoạt động UPC" data-i18n-attr="aria-label:upc.actions">
 <button id="upc-book" class="secondary" aria-pressed="true" data-i18n="upc.booking">Đặt lịch tham vấn</button>
@@ -2972,7 +3003,7 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 <article class="panel stack">
 <h3 data-i18n="upc.studentBooking">Đăng ký dành cho sinh viên ULIS</h3>
 <ol class="steps">
-<li><b data-i18n="upc.openFormStep">Mở biểu mẫu của UPC.</b> <span data-i18n="upc.openFormDetail">Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Cognito Forms.</span></li>
+<li><b data-i18n="upc.openFormStep">Mở biểu mẫu của UPC.</b> <span data-i18n="upc.openFormDetail">Nút ở đầu trang mở biểu mẫu dành cho sinh viên ULIS trên Google Forms.</span></li>
 <li><b data-i18n="upc.formFields">Điền thông tin theo yêu cầu.</b> <span data-i18n="upc.formFieldsDetail">Kiểm tra kỹ kênh liên lạc để UPC có thể phản hồi. Nếu chưa biết bắt đầu từ đâu, bạn có thể ghi ngắn gọn điều muốn trao đổi.</span></li>
 <li><b data-i18n="upc.formReview">Rà lại và gửi trên biểu mẫu.</b> <span data-i18n="upc.formReviewDetail">Theo dõi phản hồi từ UPC để xác nhận thời gian và hình thức gặp. Khi cần đổi lịch, liên hệ trực tiếp với trung tâm.</span></li>
 </ol>
@@ -2985,7 +3016,8 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
 <details><summary data-i18n="upc.exampleHeading">Gợi ý lời nhắn xin lịch</summary><p data-i18n="upc.example">Em chào anh/chị, em là sinh viên ULIS và muốn đăng ký một buổi tham vấn cá nhân. Anh/chị có thể hướng dẫn em cách chọn lịch phù hợp được không ạ? Em cảm ơn anh/chị.</p></details></div>
 <div class="upc-note stack"><h3 data-i18n="upc.prepare">Chuẩn bị cho buổi gặp</h3><p data-i18n="upc.prepareDetail">Thử chọn những điều bạn muốn nói và xem trước biểu đồ theo ngày. Mọi thao tác đều diễn ra trên thiết bị này.</p><button class="secondary" id="try-sharing" data-i18n="upc.tryShare">Thử mô phỏng chia sẻ</button></div></aside>
 <form id="upc-compose" class="panel stack" aria-labelledby="upc-compose-title">
-  <h3 id="upc-compose-title" tabindex="-1" data-i18n="upc.composeTitle">Soạn đơn tham vấn</h3>
+  <h3 id="upc-compose-title" tabindex="-1" data-i18n="upc.composeTitle">Chuẩn bị cho buổi tham vấn</h3>
+  <p class="muted" data-i18n="upc.draftOnly">Bạn có thể chuẩn bị lời nhắn và chọn tài liệu ở đây. Để đăng ký lịch, hãy điền và gửi Google Form ở đầu trang.</p>
   <div class="upc-form-grid">
     <label class="field"><span data-i18n="upc.fullName">Họ tên</span><input id="upc-name" autocomplete="name" maxlength="100"></label>
     <label class="field"><span data-i18n="upc.studentId">Mã sinh viên</span><input id="upc-student" autocomplete="off" maxlength="30"></label>
@@ -2993,8 +3025,9 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
     <label class="field"><span data-i18n="upc.availability">Thời gian thuận tiện</span><input id="upc-availability" autocomplete="off" maxlength="120"></label>
   </div>
   <label class="field"><span data-i18n="upc.discussion">Điều muốn trao đổi</span><textarea id="upc-message" maxlength="2000"></textarea></label>
-  <fieldset class="stack">
-    <legend data-i18n="upc.attachmentsOpt">Chia sẻ kèm (tùy chọn)</legend>
+  <details id="compose-attachments">
+    <summary data-i18n="upc.attachmentsOpt">Chia sẻ kèm (tùy chọn)</summary>
+    <div class="stack">
     <label class="upc-check" id="compose-word-label"><input type="checkbox" id="compose-word"><span data-i18n="upc.wordAttachment">Bản Word của nhật ký</span></label>
     <label class="upc-check" id="compose-chart-label"><input type="checkbox" id="compose-chart"><span data-i18n="upc.chartInWord">Biểu đồ tâm trạng theo phạm vi đã chọn, kèm trong Word</span></label>
     <label class="upc-check"><input type="checkbox" id="compose-png"><span data-i18n="upc.separatePng">Thêm ảnh PNG biểu đồ riêng</span></label>
@@ -3008,7 +3041,8 @@ html:is([data-strong-focus="true"],[data-high-contrast="true"])[data-theme="dark
     <p id="compose-selection" aria-live="polite" data-i18n="upc.noSelection">Bạn chưa chọn dữ liệu nhật ký.</p>
     <p class="muted" data-i18n="upc.shareLess">Chọn chỉ biểu đồ và số liệu nếu bạn muốn hạn chế thông tin chia sẻ.</p>
     <button type="button" class="secondary" id="compose-preview" disabled data-i18n="common.preview">Xem trước</button>
-  </fieldset>
+    </div>
+  </details>
   <section class="panel stack" id="upc-compose-preview" aria-labelledby="compose-preview-heading" hidden>
     <h4 id="compose-preview-heading" data-i18n="upc.previewFile">Xem trước tệp</h4>
     <div class="stack" id="compose-preview-body"></div>
@@ -3235,7 +3269,7 @@ function captureFaces(){
   faceInputs.forEach((input,offset)=>{faces[first+offset]=input.value;});
 }
 function hasBookDraft(){
-  return !readingEntry&&(note.value||otherPage.value||faces.some(Boolean));
+  return !readingEntry&&(note.value||otherPage.value||faces.some(Boolean)||voiceClip);
 }
 function bookText(){
   captureFaces();
@@ -3373,6 +3407,124 @@ formatDates(i18n.locale());
 const prefix='umh-personal-v1:';
 let selected=localDay();
 let editing=null;
+const voiceLimit=192*1024;
+const voiceMime=new Set(['audio/webm','audio/mp4','audio/ogg','audio/aac','audio/mpeg','audio/x-m4a']);
+const voicePreview=byId('journal-audio-preview');
+const voiceStart=byId('journal-audio-start');
+const voiceStop=byId('journal-audio-stop');
+const voiceRemove=byId('journal-audio-remove');
+const voiceStatus=byId('journal-audio-status');
+let voiceClip=null, voiceCapture=null;
+
+function validVoice(clip){
+  return clip&&voiceMime.has(clip.type)&&typeof clip.data==='string'&&clip.data.length>0&&
+    clip.data.length<=voiceLimit*4/3&&/^[A-Za-z0-9+/]+={0,2}$/.test(clip.data);
+}
+function voiceSource(clip){return 'data:'+clip.type+';base64,'+clip.data;}
+function setVoiceClip(clip){
+  voiceClip=validVoice(clip)?clip:null;
+  voicePreview.pause();
+  if(voiceClip)voicePreview.src=voiceSource(voiceClip);
+  else voicePreview.removeAttribute('src');
+  voicePreview.hidden=!voiceClip;
+  voiceRemove.hidden=!voiceClip;
+  voiceStart.hidden=!!voiceClip;
+}
+function releaseVoice(capture){
+  clearTimeout(capture.timer);
+  capture.stream?.getTracks().forEach(track=>track.stop());
+  if(voiceCapture!==capture)return;
+  voiceCapture=null;
+  voiceStop.hidden=true;
+  voiceStart.disabled=false;
+  byId('save-entry').disabled=false;
+}
+function pauseJournalVoice(){
+  if(voiceCapture){
+    releaseVoice(voiceCapture);
+    i18n.write(voiceStatus,'');
+  }
+  document.querySelectorAll('#journal-audio-preview, .journal-saved-audio').forEach(audio=>audio.pause());
+}
+voiceStart.onclick=async()=>{
+  if(voiceCapture||voiceClip)return;
+  const capture={};
+  voiceCapture=capture;
+  voiceStart.disabled=true;
+  byId('save-entry').disabled=true;
+  i18n.write(voiceStatus,'diary.audioWait');
+  function fail(key='diary.audioError'){
+    if(voiceCapture!==capture)return;
+    releaseVoice(capture);
+    i18n.write(voiceStatus,key);
+  }
+  try{
+    if(typeof MediaRecorder!=='function'||!navigator.mediaDevices?.getUserMedia)throw Error('Recorder unavailable');
+    capture.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(voiceCapture!==capture){releaseVoice(capture);return;}
+    const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']
+      .find(type=>MediaRecorder.isTypeSupported(type));
+    const recorder=new MediaRecorder(capture.stream,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:32000});
+    capture.recorder=recorder;
+    const chunks=[];
+    recorder.ondataavailable=event=>{if(event.data.size)chunks.push(event.data);};
+    recorder.onerror=()=>fail();
+    recorder.onstop=()=>{
+      if(voiceCapture!==capture)return;
+      clearTimeout(capture.timer);
+      capture.stream.getTracks().forEach(track=>track.stop());
+      const type=(recorder.mimeType||chunks[0]?.type||'').split(';')[0].toLowerCase();
+      const blob=new Blob(chunks,{type});
+      if(!voiceMime.has(type)||!blob.size||blob.size>voiceLimit){
+        fail(blob.size>voiceLimit?'diary.audioSize':'diary.audioError');
+        return;
+      }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        if(voiceCapture!==capture)return;
+        releaseVoice(capture);
+        setVoiceClip({type,data:String(reader.result).split(',')[1]});
+        i18n.write(voiceStatus,voiceClip?'diary.audioReady':'diary.audioError');
+        advanced?.scheduleDraft();
+      };
+      reader.onerror=()=>fail();
+      reader.readAsDataURL(blob);
+    };
+    recorder.start();
+    voiceStop.hidden=false;
+    i18n.write(voiceStatus,'diary.audioLive');
+    capture.timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},30000);
+  }catch{fail();}
+};
+voiceStop.onclick=()=>{
+  if(voiceCapture?.recorder?.state==='recording')voiceCapture.recorder.stop();
+};
+voiceRemove.onclick=()=>{
+  setVoiceClip(null);
+  i18n.write(voiceStatus,'');
+  advanced?.scheduleDraft();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseJournalVoice();});
+function updateReadAudio(entry){
+  const box=byId('book-read-audio');
+  if(validVoice(entry?.audio)){
+    const source=voiceSource(entry.audio);
+    if(box.firstElementChild?.getAttribute('src')!==source)box.replaceChildren(savedJournalVoice(entry.audio));
+    box.hidden=false;
+  }else{
+    box.replaceChildren();
+    box.hidden=true;
+  }
+}
+function savedJournalVoice(clip){
+  const audio=element('audio','');
+  audio.className='journal-saved-audio';
+  audio.controls=true;
+  audio.preload='none';
+  audio.setAttribute('aria-label',t('diary.audio'));
+  audio.src=voiceSource(clip);
+  return audio;
+}
 let feedback='';
 let storageError=false;
 function records(){
@@ -3406,6 +3558,9 @@ function initDraft(day,item=null,forceWrite=false){
   activePage=note;
   form.querySelectorAll("details").forEach(d=>d.open=false);
   editing=item;
+  pauseJournalVoice();
+  setVoiceClip(item?.audio);
+  i18n.write(voiceStatus,'');
   writeDay.max=localDay();
   writeDay.value=day;
   if(forceWrite)writeDay.dataset.day=day;
@@ -3512,10 +3667,12 @@ function showWeek(days){
     if(!latest){chart+=wrap(dateLabel);previous=null;continue;}
     const y=189-(latest.mood-1)*40;
     if(previous)chart+='<line x1="'+previous.x+'" y1="'+previous.y+'" x2="'+x+'" y2="'+y+'" class="chart-connector" stroke="#205746" stroke-width="3"/>';
-    const title=label+' · '+moods[latest.mood-1];
+    const score=latest.mood+'/5';
+    const title=label+' · '+moods[latest.mood-1]+' · '+t('history.moodScore',{score:latest.mood});
     descriptions.push(title);
     point='<circle cx="'+x+'" cy="'+y+'" r="9" class="chart-marker" stroke="#205746" stroke-width="2" fill="'+faceColors[latest.mood-1]+'"><title>'+title+'</title></circle>';
-    chart+=wrap(point+dateLabel);
+    const scoreLabel='<text class="chart-score" x="'+x+'" y="'+(y-13)+'" text-anchor="middle" aria-hidden="true">'+score+'</text>';
+    chart+=wrap(point+scoreLabel+dateLabel);
     previous={x,y};
   }
   byId('week-dates').textContent=upcDate(monday)+' – '+upcDate(plusDays(monday,6));
@@ -3561,7 +3718,8 @@ function renderHistory(){
     line.className='entry-line';
     const mood=element('div','');
     mood.className='tools';
-    mood.append(drawFace(item.mood-1),element('strong',moods[item.mood-1]));
+    mood.append(drawFace(item.mood-1),element('strong',moods[item.mood-1]),
+      element('span',t('history.moodScore',{score:item.mood})));
     const time=element('span',clock.format(item.time));
     time.title=t('diary.createdAt',{time:dateFormat.format(item.time)});
     line.append(mood,time);
@@ -3574,7 +3732,9 @@ function renderHistory(){
     actions.append(action(t('diary.editEntry'),()=>startWriting(item.day,item)),remove);
     article.append(line);
     if(item.conflict)article.append(element('p',t('diary.conflict')));
-    article.append(prose,actions);
+    article.append(prose);
+    if(validVoice(item.audio))article.append(savedJournalVoice(item.audio));
+    article.append(actions);
     list.append(article);
   }
   const old=byId('old-samples');
@@ -4166,6 +4326,7 @@ function route(focus=false){
   stopClock();
   if(item)openPractice(item);
   const current=item?'practice':sections.some(section=>section.id===requested&&section!==practice)?requested:'trang-chu';
+  if(current!=='nhat-ky')pauseJournalVoice();
   const openingBook=current==='nhat-ky'&&byId('nhat-ky').hidden;
   sections.forEach(section=>{section.hidden=section.id!==current;});
   refreshSettingsAccount();
@@ -4905,6 +5066,7 @@ function showWrittenDate(){
     }
   }
   byId('bk-saved').hidden=!readingEntry;
+  updateReadAudio(readingEntry);
   form.querySelector('.sk-extra').hidden=!!readingEntry;
   updateBookPaper(day,allEntries);
   updateFaceDate();
@@ -4930,6 +5092,7 @@ byId('bk-list').onchange=event=>{
   readingEntry=entry;
   loadBookText(entry);
   updateFaceDate();
+  updateReadAudio(readingEntry);
 };
 function bookDayPosition(day,entries){
   let first=localDay(),older=0,newer=0;
@@ -4989,8 +5152,8 @@ form.addEventListener('submit',async event=>{
   event.preventDefault();
   const day=writeDay.value;
   const mood=Number(form.elements.mood.value);
-  if(bookTarget||readingEntry||!validBookDay(day)||!moods[mood-1])return;
-  const item={day,mood,...bookText(),time:editing?.time??Date.now()};
+  if(bookTarget||readingEntry||voiceCapture||!validBookDay(day)||!moods[mood-1])return;
+  const item={day,mood,...bookText(),time:editing?.time??Date.now(),...(voiceClip?{audio:voiceClip}:{})};
   const warning=byId('form-warning');
   try{
     if(editing && entryRaw(editing.id)!==editing.raw){
@@ -5595,6 +5758,7 @@ advanced=(()=>{
     if(readingEntry)return false;
     const mood=Number(form.elements.mood.value);
     if(editing){
+      if((voiceClip?.data??null)!==(editing.audio?.data??null))return true;
       const text=bookText();
       return text.note!==(editing.note||'')||(text.breakAt??null)!==(editing.breakAt??null)||mood!==editing.mood;
     }
@@ -5605,6 +5769,7 @@ advanced=(()=>{
     const active=i18n.getPrefs().screenPrivacy&&diarySurface();
     document.documentElement.dataset.screenPrivacy=active?(privacyShown?'revealed':privacyLocked?'locked':'blurred'):'off';
     byId('journal-privacy-bar').hidden=!active;
+    if(active&&!privacyShown)pauseJournalVoice();
     const toggle=byId('journal-privacy-toggle');
     i18n.write(toggle,privacyShown?'journalPrefs.hide':'journalPrefs.reveal');
     toggle.setAttribute('aria-pressed',String(privacyShown));
@@ -5675,7 +5840,8 @@ advanced=(()=>{
   async function saveDraft(token){
     const session=member;
     const data={day:writeDay.value,mood:Number(form.elements.mood.value),...bookText(),
-      editId:editing?.id??null,editRaw:editing?.raw??null};
+      editId:editing?.id??null,editRaw:editing?.raw??null,
+      ...(voiceClip?{audio:voiceClip}:{})};
     try{
       const stored=session ? {owner:session.id,vault:await encryptPart(session.secret,vaultAad(session.id,'draft'),
         vaultText.encode(JSON.stringify(data)))} : {owner:null,data};
@@ -5701,6 +5867,7 @@ advanced=(()=>{
       }
       initDraft(day,original,true);
       loadBookText(item);
+      setVoiceClip(item.audio);
       for(const radio of form.querySelectorAll('[name=mood]'))radio.checked=Number(radio.value)===item.mood;
       updateFaceDate();
       i18n.write(byId('book-feedback'),'journalPrefs.restored');
@@ -6111,6 +6278,10 @@ advanced=(()=>{
     if(Object.hasOwn(value,'breakAt'))item.breakAt=value.breakAt??null;
     if(typeof value.topic==='string')item.topic=value.topic;
     if(value.conflict===true)item.conflict=true;
+    if(Object.hasOwn(value,'audio')){
+      if(!validVoice(value.audio))throw i18n.error('backup.invalidFile');
+      item.audio={type:value.audio.type,data:value.audio.data};
+    }
     return item;
   }
   function sanitizeEntries(entries){
@@ -6377,7 +6548,7 @@ advanced=(()=>{
     privacyShown=privacyLocked=false;
     paintJournalPrivacy();
   }
-  return {isDirty,draftUI,clearDraft,onRoute,afterRoute,onPreferences,checkHiddenLock,observeHiddenLock,
+  return {isDirty,draftUI,scheduleDraft,clearDraft,onRoute,afterRoute,onPreferences,checkHiddenLock,observeHiddenLock,
     checkReminders,sessionStarted,sessionEnded,onLockSignal,refreshStrength,clearBackupInputs,backupUI,clearOtherGuestDraft};
 })();
 const preferredZoomIndex=()=>[80,90,100,110,120].indexOf(i18n.getPrefs().bookZoom);
