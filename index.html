@@ -702,7 +702,51 @@
     "account.dateRegional": ["Định dạng ngày và giờ", "Regional date and time format"],
     "account.dateRegionalEffect": ["Định dạng đã chọn áp dụng cho ngày giờ dạng số. Tên thứ và tháng theo ngôn ngữ giao diện.", "The selected format applies to numeric dates and times. Day and month names follow the site language."],
     "account.vietnamFormat": ["Việt Nam", "Vietnam"],
-    "account.usFormat": ["Hoa Kỳ", "United States"]
+    "account.usFormat": ["Hoa Kỳ", "United States"],
+    "settings.title": ["Cài đặt", "Settings"],
+    "settings.intro": ["Các tùy chọn giao diện áp dụng ngay trên trình duyệt này, cho cả khách và thành viên.", "Appearance preferences take effect immediately in this browser for guests and members."],
+    "settings.groups": ["Nhóm cài đặt", "Settings groups"],
+    "settings.appearance": ["Ngôn ngữ và giao diện", "Language and appearance"],
+    "settings.journal": ["Nhật ký", "Journal"],
+    "settings.reminders": ["Nhắc nhở", "Reminders"],
+    "settings.privacy": ["Quyền riêng tư và bảo mật", "Privacy and security"],
+    "settings.data": ["Dữ liệu và sao lưu", "Data and backups"],
+    "settings.accessibility": ["Trợ năng", "Accessibility"],
+    "settings.about": ["Giới thiệu và đặt lại", "About and reset"],
+    "settings.language": ["Ngôn ngữ", "Language"],
+    "settings.theme": ["Chủ đề", "Theme"],
+    "settings.light": ["Sáng", "Light"],
+    "settings.dark": ["Tối", "Dark"],
+    "settings.system": ["Theo hệ thống", "Use system setting"],
+    "settings.fontSize": ["Cỡ chữ", "Text size"],
+    "settings.small": ["Nhỏ", "Small"],
+    "settings.medium": ["Vừa", "Medium"],
+    "settings.large": ["Lớn", "Large"],
+    "settings.extraLarge": ["Rất lớn", "Very large"],
+    "settings.paper": ["Kiểu giấy", "Paper style"],
+    "settings.ruled": ["Kẻ dòng", "Ruled"],
+    "settings.grid": ["Kẻ ô ly", "Grid"],
+    "settings.plain": ["Trắng trơn", "Plain"],
+    "settings.density": ["Khoảng cách dòng", "Line spacing"],
+    "settings.tight": ["Sát", "Tight"],
+    "settings.relaxed": ["Thoáng", "Relaxed"],
+    "settings.zoom": ["Độ phóng mặc định của sổ", "Default book zoom"],
+    "settings.sound": ["Âm thanh lật trang", "Page-turn sound"],
+    "settings.motion": ["Chuyển động", "Motion"],
+    "settings.reduced": ["Giảm chuyển động", "Reduce motion"],
+    "settings.full": ["Đầy đủ", "Full motion"],
+    "settings.motionHelp": ["Giảm chuyển động để bỏ hiệu ứng lật giấy và giữ vòng tròn hít thở ở một kích thước. Đồng hồ bài tập vẫn chạy.", "Reduce motion to skip the page-turn animation and keep the breathing circle at a steady size. The exercise timer keeps running."],
+    "settings.sampleText": ["Hôm nay mình dành một chút thời gian cho bản thân.", "Today I took a little time for myself."],
+    "settings.signIn": ["Đăng nhập để chỉnh các tùy chọn của tài khoản.", "Log in to change your account settings."],
+    "settings.accountSave": ["Các biểu mẫu tài khoản lưu thay đổi khi bạn bấm nút Lưu tương ứng.", "Use the Save button on each account form to apply its changes."],
+    "settings.cloudAccount": ["Đăng nhập bằng tài khoản email UMH để quản lý bản đồng bộ đám mây.", "Log in with a UMH email account to manage cloud sync."],
+    "settings.useExports": ["Bạn có thể tải nhật ký và biểu đồ từ trang Lịch sử & biểu đồ.", "Download your journal and mood chart from History & charts."],
+    "settings.reset": ["Đặt lại cài đặt giao diện", "Reset appearance preferences"],
+    "settings.resetHelp": ["Thao tác này đưa tùy chọn giao diện về mặc định và giữ nguyên nhật ký, tài khoản.", "This restores appearance defaults and keeps your journal and accounts."],
+    "settings.resetConfirm": ["Đưa các tùy chọn giao diện trên thiết bị này về mặc định? Nhật ký và tài khoản vẫn được giữ.", "Restore the default appearance preferences on this device? Your journal and accounts will be kept."],
+    "settings.saved": ["Đã áp dụng cho trình duyệt này.", "Applied in this browser."],
+    "settings.sessionOnly": ["Đã áp dụng cho phiên này. Trình duyệt chưa lưu được tùy chọn.", "Applied for this session. Your browser could not save the preference."],
+    "settings.resetDone": ["Đã đặt lại cài đặt giao diện.", "Appearance preferences reset."]
   };
   const I18N = {
     vi: Object.fromEntries(Object.entries(messages).map(([key, [vi]]) => [key, vi])),
@@ -714,21 +758,58 @@
   const missing = new Set(), missingParams = new Set();
   const validLanguage = value => typeof value === 'string' && Object.hasOwn(I18N, value);
 
-  function getPrefs() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(localKey));
-      if (saved?.version === 1 && validLanguage(saved.language)) {
-        return { version: 1, language: saved.language };
-      }
-    } catch {
-      // The browser may disable local storage, or an older value may be invalid.
+  const legacyBookSoundKey = 'umh-book-sound-v1';
+  const browserLanguage = navigator.language?.toLowerCase() || '';
+  const defaults = Object.freeze({
+    version: 1,
+    language: ['vi', 'en'].find(code => browserLanguage.startsWith(code)) || 'vi',
+    theme: 'light', fontSize: 'medium', paper: 'ruled', density: 'normal',
+    motion: 'system', bookZoom: 100, bookSound: false
+  });
+  const preferenceValues = {
+    language: ['vi','en'], theme: ['light','dark','system'], fontSize: ['small','medium','large','extra'],
+    paper: ['ruled','grid','plain'], density: ['tight','normal','relaxed'],
+    motion: ['system','reduce','full'], bookZoom: [80,90,100,110,120], bookSound: [true,false]
+  };
+  const colorPreference = window.matchMedia?.('(prefers-color-scheme: dark)');
+  const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+  function cleanPrefs(value) {
+    const clean = {};
+    for (const [key, allowed] of Object.entries(preferenceValues)) {
+      if (allowed.includes(value?.[key])) clean[key] = value[key];
     }
-    const browserLanguage = navigator.language?.toLowerCase() || '';
-    return { version: 1, language: ['vi', 'en'].find(code => browserLanguage.startsWith(code)) || 'vi' };
+    return clean;
   }
 
-  let prefs = getPrefs();
+  function readPrefs() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(localKey)); }
+    catch { /* Keep the defaults when storage is blocked or invalid. */ }
+    const next = { ...defaults, ...cleanPrefs(saved?.version === 1 ? saved : null) };
+    try {
+      const legacy = localStorage.getItem(legacyBookSoundKey);
+      if (legacy !== null) {
+        if (typeof saved?.bookSound !== 'boolean') next.bookSound = legacy === 'on';
+        localStorage.setItem(localKey, JSON.stringify(next));
+        localStorage.removeItem(legacyBookSoundKey);
+      }
+    } catch { /* The legacy choice can still apply for this visit. */ }
+    return next;
+  }
+
+  let prefs = readPrefs();
+  const getPrefs = () => ({ ...prefs });
   const locale = (language = prefs.language) => language === 'en' ? 'en-US' : 'vi-VN';
+
+  function applyPrefs() {
+    root.lang = prefs.language;
+    root.dataset.theme = prefs.theme === 'system' ? (colorPreference?.matches ? 'dark' : 'light') : prefs.theme;
+    root.dataset.fontSize = prefs.fontSize;
+    root.dataset.paper = prefs.paper;
+    root.dataset.paperDensity = prefs.density;
+    root.dataset.motion = prefs.motion === 'system' ? (motionPreference?.matches ? 'reduce' : 'full') : prefs.motion;
+  }
 
   function t(key, params = {}, language = prefs.language) {
     const selected = validLanguage(language) ? language : prefs.language;
@@ -800,18 +881,42 @@
     delete root.dataset.i18nPending;
   }
 
+  function updatePrefs(next, reset = false) {
+    const previous = prefs;
+    prefs = next;
+    let stored = true;
+    try {
+      if (reset) localStorage.removeItem(localKey);
+      else localStorage.setItem(localKey, JSON.stringify(prefs));
+    } catch { stored = false; }
+    applyPrefs();
+    if (previous.language !== prefs.language) {
+      apply();
+      write(document.getElementById('language-announcement'), prefs.language === 'en' ? 'nav.changedEn' : 'nav.changedVi');
+      window.dispatchEvent(new Event('umh-language-change'));
+    }
+    window.dispatchEvent(new CustomEvent('umh-prefs-change', { detail: { previous: { ...previous } } }));
+    return stored;
+  }
+
   function setPrefs(changes) {
-    prefs = { ...prefs, ...changes };
-    try { localStorage.setItem(localKey, JSON.stringify(prefs)); }
-    catch { /* Keep the preference for the current visit. */ }
-    apply();
+    return updatePrefs({ ...prefs, ...cleanPrefs(changes) });
   }
 
   function setLanguage(language) {
-    if (!validLanguage(language) || language === prefs.language) return;
-    setPrefs({ language });
-    write(document.getElementById('language-announcement'), language === 'en' ? 'nav.changedEn' : 'nav.changedVi');
-    window.dispatchEvent(new Event('umh-language-change'));
+    return validLanguage(language) && (language === prefs.language || setPrefs({ language }));
+  }
+
+  function resetPrefs() {
+    return updatePrefs({ ...defaults }, true);
+  }
+
+  for (const [media, key] of [[colorPreference, 'theme'], [motionPreference, 'motion']]) {
+    media?.addEventListener?.('change', () => {
+      if (prefs[key] !== 'system') return;
+      applyPrefs();
+      window.dispatchEvent(new CustomEvent('umh-prefs-change', { detail: { previous: { ...prefs } } }));
+    });
   }
 
   function check() {
@@ -844,10 +949,10 @@
     return Object.assign(new Error(t(key)), { i18nKey: key });
   }
 
-  root.lang = prefs.language;
+  applyPrefs();
   if (prefs.language === 'en') root.dataset.i18nPending = '';
   document.title = t('site.title');
-  window.UMHI18n = Object.freeze({ t, write, apply, check, error, locale, setLanguage });
+  window.UMHI18n = Object.freeze({ t, write, apply, check, error, locale, setLanguage, getPrefs, setPrefs, resetPrefs });
 })();
 </script>
 <link rel="preload" href="./fonts/umh-display-medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -1033,7 +1138,6 @@ header .account{font-size:.85rem;padding:7px 10px}
 #instructions li[aria-current]{background:var(--mint);font-weight:600}
 .trainer button:disabled{opacity:.5;cursor:default}
 #comfort{font-size:.93rem}
-@media(prefers-reduced-motion:reduce){#pulse{transform:scale(.8)!important}}
 @media(max-width:890px){#care-list{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#care-list{grid-template-columns:minmax(0,1fr)}#care-filters{gap:6px}#care-filters button{padding:8px 12px}.trainer .tools button{padding:10px 14px}.trainer{min-height:0}.practice-layout aside{padding:18px}}
 
@@ -1690,7 +1794,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 }
 
 /* Dòng kẻ và lề giấy dùng chung kích thước với ảnh của tờ đang lật. */
-#entry-form{--line-h:27px;--face-lines:18;--book-rule-color:#92784c42;--book-margin-color:#b7685e48;--book-rule-inset:19px}
+#entry-form{--book-base-line:27px;--face-lines:18;--book-rule-color:#92784c42;--book-margin-color:#b7685e48;--book-rule-inset:19px}
 #nhat-ky #bk-cover{aspect-ratio:auto;min-height:0}
 #entry-form .leaf{
   padding:25px clamp(18px,4vw,45px) 14px;
@@ -1703,9 +1807,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 }
 #nhat-ky #entry-form .leaf textarea,
 #nhat-ky #entry-form .leaf textarea:is(:focus,:not(:placeholder-shown)){
-  background:
-    linear-gradient(90deg,transparent var(--book-rule-inset),var(--book-margin-color) var(--book-rule-inset) calc(var(--book-rule-inset) + 1px),transparent calc(var(--book-rule-inset) + 1px)),
-    repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),var(--book-rule-color) calc(var(--line-h) - 1px) var(--line-h));
+  background:var(--journal-paper);
   background-attachment:local;
 }
 #entry-form .folio{opacity:1}
@@ -1715,7 +1817,7 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
 .bk-faces{justify-content:center;margin:12px auto 20px}
 #book-feedback{text-align:center}
 @media(max-width:650px){
-  #entry-form{--line-h:24px;--face-lines:14;--book-rule-inset:14px}
+  #entry-form{--book-base-line:24px;--face-lines:14;--book-rule-inset:14px}
   #nhat-ky #bk-cover{grid-template-columns:minmax(0,1fr)}
   #bk-cover:not(.show-right) .leaf-2,#bk-cover.show-right .leaf-1{display:none}
   #entry-form .leaf{padding:20px 23px 12px}
@@ -1856,7 +1958,6 @@ main>section>h2{border-bottom:1px dashed #ab967a;padding-bottom:7px}
   #nhat-ky #entry-form .bk-forward:enabled::before{left:0;scale:-1 1}
   #nhat-ky #entry-form .bk-cover:not(.bk-grabbing):not([inert]) .bk-edge:enabled:is(:hover,:focus-visible)::before{opacity:.92;transform:translateY(0)}
 }
-@media(prefers-reduced-motion:reduce){#nhat-ky #entry-form .bk-edge::before{transition:none}}
 #lich-su .week-day-link{cursor:pointer}
 #lich-su .week-day-link:focus-visible text,#lich-su .week-day-link:hover text{text-decoration:underline}
 @media(max-width:650px){
@@ -1951,9 +2052,6 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
   }
   main > section :is(.panel,.trainer,.account-intro){padding-inline:14px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
 /* Language controls share the navigation's paper and ink. */
 html[data-i18n-pending] [data-i18n]{visibility:hidden}
 .language-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;align-self:center;justify-self:start;padding:2px;gap:2px}
@@ -1964,6 +2062,183 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
   .language-switch{margin:3px 0 4px 8px}
   .language-switch button{min-height:44px;min-width:44px}
 }
+/* Device preferences */
+:root{
+  --book-text-adjustment:0px;--book-density-adjustment:0px;
+  --action:#315449;--action-text:#fff;--chart-ink:#27493d;--chart-grid:#dce6df;--chart-accent:#205746;
+}
+:root[data-font-size="small"]{font-size:87.5%;--book-text-adjustment:-2px}
+:root[data-font-size="large"]{font-size:112.5%;--book-text-adjustment:3px}
+:root[data-font-size="extra"]{font-size:125%;--book-text-adjustment:6px}
+:root[data-paper-density="tight"]{--book-density-adjustment:-4px}
+:root[data-paper-density="relaxed"]{--book-density-adjustment:4px}
+#entry-form{
+  --line-h:max(calc(var(--book-base-line) + var(--book-density-adjustment)),calc(var(--book-write-size) + 4px));
+  --book-write-size:max(14px,calc(var(--write-size,19px) + var(--book-text-adjustment)));
+}
+#entry-form,.settings-paper-sample{
+  --journal-lines:repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px),var(--book-rule-color) calc(var(--line-h) - 1px) var(--line-h));
+  --journal-margin:linear-gradient(90deg,transparent var(--book-rule-inset),var(--book-margin-color) var(--book-rule-inset) calc(var(--book-rule-inset) + 1px),transparent calc(var(--book-rule-inset) + 1px));
+  --journal-cross:repeating-linear-gradient(90deg,transparent 0 calc(var(--line-h) - 1px),var(--book-rule-color) calc(var(--line-h) - 1px) var(--line-h));
+  --journal-paper:var(--journal-margin),var(--journal-lines);
+}
+html[data-paper="grid"] :is(#entry-form,.settings-paper-sample){--journal-paper:var(--journal-cross),var(--journal-lines)}
+html[data-paper="plain"] :is(#entry-form,.settings-paper-sample){--journal-paper:none}
+#nhat-ky #entry-form .leaf textarea{font-size:var(--book-write-size)}
+html[data-motion="reduce"] :is(#pulse){transform:scale(.8)!important}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{
+  scroll-behavior:auto!important;transition:none!important;animation:none!important
+}
+
+/* Settings page shares the paper, borders and typography of the journal. */
+#cai-dat{display:grid;gap:clamp(16px,2.8vw,30px);min-width:0}
+#cai-dat .settings-heading{gap:7px}
+#settings-account-feedback:empty,#settings-status:empty{display:none}
+.settings-layout{display:grid;grid-template-columns:minmax(190px,.85fr) minmax(0,2.1fr);align-items:start;gap:clamp(16px,3vw,30px)}
+.settings-content{min-width:0}
+#settings-nav{
+  display:grid;gap:5px;padding:10px;background:var(--grain),var(--paper);
+  border:1px solid var(--line);border-radius:15px;box-shadow:var(--edge-shadow)
+}
+#settings-nav button{width:100%;justify-content:flex-start;text-align:start;border-radius:9px;line-height:1.3}
+#settings-nav button[aria-pressed="true"]{background:var(--mint);border-color:#896c4d;color:var(--ink)}
+#cai-dat [data-settings-panel]{gap:19px;padding:clamp(19px,4vw,34px)}
+#cai-dat [data-settings-panel]>h3{font-size:clamp(1.5rem,2.6vw,2.05rem);padding-bottom:11px;border-bottom:1px solid var(--line)}
+.settings-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#cai-dat .settings-controls .field{align-content:start;font-weight:600}
+#cai-dat .settings-controls .account-check{align-self:end;min-height:44px;align-items:center}
+#cai-dat input:not([type="checkbox"]),#cai-dat select{
+  min-width:0;max-width:100%;width:100%;min-height:44px;
+  font:inherit;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px
+}
+#cai-dat input[type="checkbox"]{accent-color:var(--green)}
+.settings-sample{
+  min-width:0;gap:5px;padding:13px 15px;border:1px solid var(--line);
+  border-radius:12px;background:var(--paper);color:var(--ink)
+}
+.settings-paper-sample{
+  --line-h:calc(1.625rem + var(--book-density-adjustment));
+  --book-rule-inset:9px;--book-rule-color:#92784c42;--book-margin-color:#b7685e48;
+}
+.settings-paper-sample p{
+  min-height:calc(2 * var(--line-h));background:var(--journal-paper);
+  padding-inline:19px 6px;line-height:var(--line-h)
+}
+.settings-embedded{gap:19px}
+.settings-embedded>[data-account]{padding-top:18px;border-top:1px solid var(--line)}
+.settings-embedded>[data-account]+[data-account]{margin-top:3px}
+#cai-dat #account-status{margin:0}
+@media(max-width:760px){
+  .settings-layout{grid-template-columns:minmax(0,1fr)}
+  #settings-nav{grid-template-columns:minmax(0,1fr)}
+  #cai-dat [data-settings-panel]{scroll-margin-top:12px}
+}
+@media(max-width:510px){.settings-controls{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* Dark notebook palette. The downloadable chart and Word page retain their print palette. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --base:#1f1b16;--paper:#2b241d;--ink:#f1e5d0;--muted:#cbb99f;
+  --line:#6b5a49;--green:#b3d2b4;--mint:#434137;--deep:#504235;
+  --action:#38624f;--action-text:#fff8e9;
+  --grain:radial-gradient(circle at 1px 1px,#d3b88f17 .43px,transparent .68px) 0 0 / 5px 5px;
+  --rule:repeating-linear-gradient(to bottom,transparent 0 28px,#d3b88f12 28px 29px);
+  --margin:linear-gradient(to right,transparent 14px,#b47f6a42 14px 15px,transparent 15px);
+  --edge-shadow:0 2px #48382b,0 4px #201a15,0 12px 24px #0004;
+  --chart-ink:#f1e5d0;--chart-grid:#6b5a49;--chart-accent:#b3d2b4;
+}
+html[data-theme="dark"] body{
+  background:var(--grain),radial-gradient(ellipse at 10% 13rem,#54433358,transparent 36rem),var(--base)
+}
+html[data-theme="dark"] :is(body>header,footer){background:var(--grain),var(--paper);border-color:var(--line)}
+html[data-theme="dark"] header :is(.account,.menu-switch){background:var(--paper);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] header .nav a{color:var(--muted)}
+html[data-theme="dark"] header .nav a:is(:hover,[aria-current]){background:var(--mint);color:var(--ink);border-bottom-color:#c69e72}
+html[data-theme="dark"] :is(.cta,.language-switch button[aria-pressed="true"],.calendar button[aria-pressed=true],.account-avatar),
+html[data-theme="dark"] #entry-form .sk-actions #save-entry{background:var(--action);color:var(--action-text)}
+html[data-theme="dark"] :is(.secondary,.badge,.symbol,.exercise .symbol){background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .secondary:is(:hover,[aria-pressed="true"]){background:var(--mint);color:var(--ink)}
+html[data-theme="dark"] :is(.lead,.card p,.sk-guide,.face-date,.reach address b){color:var(--muted)}
+html[data-theme="dark"] #trang-chu .hero{background:var(--paper);border-color:var(--line);box-shadow:var(--edge-shadow)}
+html[data-theme="dark"] #trang-chu .hero .home-front{
+  background:var(--grain),linear-gradient(90deg,#34292a,#31271f 94%,#241e19)
+}
+html[data-theme="dark"] #trang-chu .home-index{
+  background:var(--grain),linear-gradient(90deg,#24201a,#312920 12%,#2c241d);border-color:var(--line)
+}
+html[data-theme="dark"] #trang-chu .home-index .card{border-color:var(--line)}
+html[data-theme="dark"] main>section:is(#lich-su,#tu-cham-soc,#practice,#upc,#gioi-thieu,#tai-khoan,#quyen-rieng-tu,#dieu-khoan){
+  --page-edge:linear-gradient(90deg,#5b473349,transparent 25px);
+  border-color:var(--line);box-shadow:var(--edge-shadow)
+}
+html[data-theme="dark"] main>section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.about-upc,.upc-note,.entry-line){
+  background-color:var(--paper);border-color:var(--line);box-shadow:none
+}
+html[data-theme="dark"] :is(.card,.goal-list article,.tour,.about-home,.reach){border-color:var(--line)}
+html[data-theme="dark"] :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.about-upc,.sk-extra){
+  --edge-shadow:0 2px #48382b,0 4px #201a15
+}
+html[data-theme="dark"] .about-upc address,
+html[data-theme="dark"] :is(.settings-details div,.settings-preview,.account-check,#upc-payload article,#upc .upc-check,#upc-compose th,#reminder-bar .tools){
+  background:#382f26;color:var(--ink);border-color:var(--line)
+}
+html[data-theme="dark"] #upc .upc-check:has(:checked),
+html[data-theme="dark"] #nhat-ky .sk-extra .moods label:has(:checked){background:var(--mint)}
+html[data-theme="dark"] #account-status:not(:empty){background:#382f26;color:var(--ink)}
+html[data-theme="dark"] #account-status.error{background:#4a2d28;color:#ffd5c6}
+html[data-theme="dark"] :is(#form-warning,.remove,.error){color:#ffc1ac}
+html[data-theme="dark"] :is(.date-input,.field select,.trainer select,#entry-form #bk-list),
+html[data-theme="dark"] :is(#tai-khoan,#upc-compose) input:not([type="checkbox"]),
+html[data-theme="dark"] #upc-compose textarea,
+html[data-theme="dark"] #upc-compose select,
+html[data-theme="dark"] #upc-date,html[data-theme="dark"] #compose-date{
+  background-color:var(--paper);color:var(--ink);border-color:var(--line)
+}
+html[data-theme="dark"] :is(main,header,footer) :focus-visible{outline-color:#f3c68e}
+html[data-theme="dark"] #member-nav button{background:transparent;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] #member-nav button[aria-pressed=true]{background:var(--mint)}
+html[data-theme="dark"] :is(main>section>h2,#care-list,#care-list .exercise,#trang-chu .home-index .card){border-color:var(--line)}
+html[data-theme="dark"] #care-list .exercise:hover{background:#493b2c6e}
+html[data-theme="dark"] :is(#step-index,#seconds){color:var(--ink)}
+html[data-theme="dark"] #practice #pulse{background:radial-gradient(circle,#928a6f,#455e4f 74%)}
+html[data-theme="dark"] #breath-orb{background:#65594777}
+html[data-theme="dark"] #lich-su .chart svg,
+html[data-theme="dark"] .chart svg{background:#30271f;border-color:var(--line)}
+html[data-theme="dark"] .chart svg text{fill:var(--chart-ink)}
+html[data-theme="dark"] .chart svg .chart-paper{fill:#30271f}
+html[data-theme="dark"] .chart svg .chart-grid-line{stroke:var(--chart-grid)}
+html[data-theme="dark"] .chart svg .chart-connector{stroke:var(--chart-accent)}
+html[data-theme="dark"] .chart svg .chart-marker{fill:#b3d2b4;stroke:#30271f}
+html[data-theme="dark"] .upc-bar div{background:#564c40}
+html[data-theme="dark"] .upc-bar i{background:var(--chart-accent)}
+html[data-theme="dark"] :is(#entry-form,.settings-paper-sample){--book-rule-color:#c6ae8051;--book-margin-color:#cc88736b}
+html[data-theme="dark"] #nhat-ky #bk-cover{--page-paper:#332a22;--page-ink:#f1e5d0}
+html[data-theme="dark"] #entry-form .leaf,
+html[data-theme="dark"] #entry-form .leaf-2{
+  background:var(--grain),linear-gradient(90deg,#3a3027,#332a22 84%,#30251e);
+  border-color:var(--line);box-shadow:none
+}
+html[data-theme="dark"] #entry-form .leaf-2{background:var(--grain),linear-gradient(90deg,#30251e,#332a22 14%,#3a3027)}
+html[data-theme="dark"] #entry-form .leaf :is(label,.face-date,.face-mood,.folio){color:var(--ink)}
+html[data-theme="dark"] #nhat-ky #entry-form .leaf textarea{color:var(--ink);caret-color:var(--ink)}
+html[data-theme="dark"] #nhat-ky #entry-form .leaf textarea:focus-visible{outline-color:#f3c68e}
+html[data-theme="dark"] .sk-stack{background:repeating-linear-gradient(0deg,#57483a 0 1px,#403429 1px 4px)}
+html[data-theme="dark"] #nhat-ky :is(.sk-extra,.sk-tools,#bk-saved){background:var(--grain),var(--paper);border-color:var(--line)}
+html[data-theme="dark"] #entry-form .sk-tools button{color:var(--ink)}
+html[data-theme="dark"] #nhat-ky :is(.moods label,.bk-bottom a){color:var(--ink)}
+html[data-theme="dark"] #entry-form #bk-topics button{background:var(--mint);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] #entry-form .bk-bar button{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] #entry-form .bk-bar :is(button:enabled,.bk-date):hover{background:var(--mint)}
+html[data-theme="dark"] #nhat-ky :is(.bk-date,.row a){color:var(--ink);border-color:var(--line)}
+@media(max-width:460px){
+  html:is([data-font-size="large"],[data-font-size="extra"]) #nhat-ky .bk-bar{
+    display:grid;grid-template-columns:44px minmax(0,1fr) 44px
+  }
+  html:is([data-font-size="large"],[data-font-size="extra"]) #entry-form #today-write{
+    grid-column:2;justify-self:center;white-space:nowrap;padding-inline:12px
+  }
+}
 </style>
 <body>
 <header><div class="wrap">
@@ -1971,6 +2246,7 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
 <button class="menu-switch" id="menu-switch" type="button" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span><span data-i18n="nav.menu">Menu</span></button>
 <nav class="nav" id="primary-nav" aria-label="Điều hướng" data-i18n-attr="aria-label:nav.primary"><a href="#trang-chu" data-i18n="nav.home">Trang chủ</a>
 <a href="#nhat-ky" data-i18n="nav.diary">Nhật ký</a><a href="#tu-cham-soc" data-i18n="nav.care">Chăm sóc bản thân</a><a href="#upc" data-i18n="nav.upc">Kết nối UPC</a><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a>
+<a href="#cai-dat" data-i18n="settings.title">Cài đặt</a>
 <div class="language-switch" role="group" aria-label="Ngôn ngữ giao diện" data-i18n-attr="aria-label:nav.language">
   <button type="button" data-language="vi" aria-label="Tiếng Việt" data-i18n-attr="aria-label:nav.viLabel" aria-pressed="true">VI</button>
   <button type="button" data-language="en" aria-label="Tiếng Anh" data-i18n-attr="aria-label:nav.enLabel" aria-pressed="false">EN</button>
@@ -2010,6 +2286,7 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
 <section id="tai-khoan" class="stack" hidden>
 <h2 id="account-heading" data-i18n="account.heading">Tài khoản cá nhân</h2>
 <p id="account-status" role="status" aria-live="polite"></p>
+<a href="#cai-dat" id="account-open-settings" data-i18n="settings.title">Cài đặt</a>
 <details id="legacy-account" open><summary data-i18n="account.legacy">Tài khoản cũ hoặc tài khoản chỉ lưu trên máy</summary>
 <div id="auth-area" class="account-layout">
   <div class="account-intro stack">
@@ -2076,7 +2353,7 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
     </nav>
     <button type="button" class="secondary" id="logout" data-i18n="account.logout">Đăng xuất</button>
   </div>
-  <div class="panel stack">
+  <div class="panel stack" id="account-forms">
     <form class="stack" id="profile" data-account>
       <h3 data-i18n="account.info">Thông tin tài khoản</h3>
       <dl class="settings-details">
@@ -2169,6 +2446,145 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
     </section>
   </div>
 </div>
+</section>
+<section id="cai-dat" class="stack" hidden>
+  <div class="settings-heading stack">
+    <h2 id="settings-title" data-i18n="settings.title">Cài đặt</h2>
+    <p class="muted" data-i18n="settings.intro">Các tùy chọn giao diện áp dụng ngay trên trình duyệt này, cho cả khách và thành viên.</p>
+  </div>
+  <p id="settings-status" class="status" role="status" aria-live="polite"></p>
+  <div id="settings-account-feedback"></div>
+  <div class="settings-layout">
+    <nav id="settings-nav" aria-label="Nhóm cài đặt" data-i18n-attr="aria-label:settings.groups">
+      <button type="button" class="secondary" data-settings-group="appearance" aria-pressed="true" aria-controls="settings-appearance" data-i18n="settings.appearance">Ngôn ngữ và giao diện</button>
+      <button type="button" class="secondary" data-settings-group="journal" aria-pressed="false" aria-controls="settings-journal" data-i18n="settings.journal">Nhật ký</button>
+      <button type="button" class="secondary" data-settings-group="reminders" aria-pressed="false" aria-controls="settings-reminders" data-i18n="settings.reminders">Nhắc nhở</button>
+      <button type="button" class="secondary" data-settings-group="privacy" aria-pressed="false" aria-controls="settings-privacy" data-i18n="settings.privacy">Quyền riêng tư và bảo mật</button>
+      <button type="button" class="secondary" data-settings-group="data" aria-pressed="false" aria-controls="settings-data" data-i18n="settings.data">Dữ liệu và sao lưu</button>
+      <button type="button" class="secondary" data-settings-group="accessibility" aria-pressed="false" aria-controls="settings-accessibility" data-i18n="settings.accessibility">Trợ năng</button>
+      <button type="button" class="secondary" data-settings-group="about" aria-pressed="false" aria-controls="settings-about" data-i18n="settings.about">Giới thiệu và đặt lại</button>
+    </nav>
+    <div class="settings-content">
+      <section id="settings-appearance" class="panel stack" data-settings-panel aria-labelledby="settings-appearance-title">
+        <h3 id="settings-appearance-title" data-i18n="settings.appearance">Ngôn ngữ và giao diện</h3>
+        <div class="settings-controls">
+          <label class="field"><span data-i18n="settings.language">Ngôn ngữ</span>
+            <select id="pref-language" data-pref="language">
+              <option value="vi" lang="vi">Tiếng Việt</option>
+              <option value="en" lang="en">English</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="settings.theme">Chủ đề</span>
+            <select id="pref-theme" data-pref="theme">
+              <option value="light" data-i18n="settings.light">Sáng</option>
+              <option value="dark" data-i18n="settings.dark">Tối</option>
+              <option value="system" data-i18n="settings.system">Theo hệ thống</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-sample stack">
+          <span class="muted" data-i18n="common.preview">Xem trước</span>
+          <p data-i18n="settings.sampleText">Hôm nay mình dành một chút thời gian cho bản thân.</p>
+        </div>
+        <div class="settings-embedded stack" id="settings-appearance-forms" data-settings-member hidden></div>
+      </section>
+      <section id="settings-journal" class="panel stack" data-settings-panel aria-labelledby="settings-journal-title" hidden>
+        <h3 id="settings-journal-title" data-i18n="settings.journal">Nhật ký</h3>
+        <div class="settings-controls">
+          <label class="field"><span data-i18n="settings.paper">Kiểu giấy</span>
+            <select id="pref-paper" data-pref="paper">
+              <option value="ruled" data-i18n="settings.ruled">Kẻ dòng</option>
+              <option value="grid" data-i18n="settings.grid">Kẻ ô ly</option>
+              <option value="plain" data-i18n="settings.plain">Trắng trơn</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="settings.density">Khoảng cách dòng</span>
+            <select id="pref-density" data-pref="density">
+              <option value="tight" data-i18n="settings.tight">Sát</option>
+              <option value="normal" data-i18n="settings.medium">Vừa</option>
+              <option value="relaxed" data-i18n="settings.relaxed">Thoáng</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="settings.zoom">Độ phóng mặc định của sổ</span>
+            <select id="pref-zoom" data-pref="bookZoom">
+              <option value="80">80%</option><option value="90">90%</option><option value="100">100%</option>
+              <option value="110">110%</option><option value="120">120%</option>
+            </select>
+          </label>
+          <label class="account-check" id="pref-sound-label">
+            <input id="pref-sound" type="checkbox" data-pref="bookSound"><span data-i18n="settings.sound">Âm thanh lật trang</span>
+          </label>
+        </div>
+        <div class="settings-sample settings-paper-sample stack">
+          <span class="muted" data-i18n="common.preview">Xem trước</span>
+          <p data-i18n="settings.sampleText">Hôm nay mình dành một chút thời gian cho bản thân.</p>
+        </div>
+        <a href="#nhat-ky" data-i18n="reminder.openJournal">Mở nhật ký</a>
+      </section>
+      <section id="settings-reminders" class="panel stack" data-settings-panel aria-labelledby="settings-reminders-title" hidden>
+        <h3 id="settings-reminders-title" data-i18n="settings.reminders">Nhắc nhở</h3>
+        <div class="stack" data-settings-guest>
+          <p data-i18n="settings.signIn">Đăng nhập để chỉnh các tùy chọn của tài khoản.</p><a href="#tai-khoan" data-i18n="account.login">Đăng nhập</a>
+        </div>
+        <div class="settings-embedded stack" id="settings-reminder-forms" data-settings-member hidden></div>
+      </section>
+      <section id="settings-privacy" class="panel stack" data-settings-panel aria-labelledby="settings-privacy-title" hidden>
+        <h3 id="settings-privacy-title" data-i18n="settings.privacy">Quyền riêng tư và bảo mật</h3>
+        <div class="stack" data-settings-guest>
+          <p data-i18n="settings.signIn">Đăng nhập để chỉnh các tùy chọn của tài khoản.</p><a href="#tai-khoan" data-i18n="account.login">Đăng nhập</a>
+        </div>
+        <p class="muted" data-settings-member hidden data-i18n="settings.accountSave">Các biểu mẫu tài khoản lưu thay đổi khi bạn bấm nút Lưu tương ứng.</p>
+        <div class="settings-embedded stack" id="settings-privacy-forms" data-settings-member hidden></div>
+        <a href="#quyen-rieng-tu" data-i18n="account.dataGuide">Cách UMH lưu dữ liệu</a>
+      </section>
+      <section id="settings-data" class="panel stack" data-settings-panel aria-labelledby="settings-data-title" hidden>
+        <h3 id="settings-data-title" data-i18n="settings.data">Dữ liệu và sao lưu</h3>
+        <p data-i18n="settings.useExports">Bạn có thể tải nhật ký và biểu đồ từ trang Lịch sử &amp; biểu đồ.</p>
+        <a href="#lich-su" data-i18n="home.viewHistory">Xem lịch sử và biểu đồ</a>
+        <div class="stack" id="settings-cloud-gate">
+          <p class="muted" data-i18n="settings.cloudAccount">Đăng nhập bằng tài khoản email UMH để quản lý bản đồng bộ đám mây.</p>
+          <a href="#tai-khoan" data-i18n="account.heading">Tài khoản cá nhân</a>
+        </div>
+        <div class="settings-embedded stack" id="settings-data-forms" hidden></div>
+      </section>
+      <section id="settings-accessibility" class="panel stack" data-settings-panel aria-labelledby="settings-accessibility-title" hidden>
+        <h3 id="settings-accessibility-title" data-i18n="settings.accessibility">Trợ năng</h3>
+        <div class="settings-controls">
+          <label class="field"><span data-i18n="settings.fontSize">Cỡ chữ</span>
+            <select id="pref-size" data-pref="fontSize">
+              <option value="small" data-i18n="settings.small">Nhỏ</option>
+              <option value="medium" data-i18n="settings.medium">Vừa</option>
+              <option value="large" data-i18n="settings.large">Lớn</option>
+              <option value="extra" data-i18n="settings.extraLarge">Rất lớn</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="settings.motion">Chuyển động</span>
+            <select id="pref-motion" data-pref="motion" aria-describedby="settings-motion-help">
+              <option value="system" data-i18n="settings.system">Theo hệ thống</option>
+              <option value="reduce" data-i18n="settings.reduced">Giảm chuyển động</option>
+              <option value="full" data-i18n="settings.full">Đầy đủ</option>
+            </select>
+          </label>
+        </div>
+        <p class="muted" id="settings-motion-help" data-i18n="settings.motionHelp">Giảm chuyển động để bỏ hiệu ứng lật giấy và giữ vòng tròn hít thở ở một kích thước. Đồng hồ bài tập vẫn chạy.</p>
+        <div class="settings-sample stack">
+          <span class="muted" data-i18n="common.preview">Xem trước</span>
+          <p data-i18n="settings.sampleText">Hôm nay mình dành một chút thời gian cho bản thân.</p>
+        </div>
+      </section>
+      <section id="settings-about" class="panel stack" data-settings-panel aria-labelledby="settings-about-title" hidden>
+        <h3 id="settings-about-title" data-i18n="settings.about">Giới thiệu và đặt lại</h3>
+        <div class="tools">
+          <a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a>
+          <a href="#quyen-rieng-tu" data-i18n="account.privacy">Quyền riêng tư</a>
+          <a href="#dieu-khoan" data-i18n="nav.terms">Điều khoản sử dụng</a>
+          <a href="#lien-he" data-i18n="nav.contact">Liên hệ UPC</a>
+        </div>
+        <p class="muted" data-i18n="settings.resetHelp">Thao tác này đưa tùy chọn giao diện về mặc định và giữ nguyên nhật ký, tài khoản.</p>
+        <button type="button" id="settings-reset" class="secondary" data-i18n="settings.reset">Đặt lại cài đặt giao diện</button>
+      </section>
+    </div>
+  </div>
 </section>
 <section id="dieu-khoan" class="stack" hidden><h2 data-i18n="terms.title">Điều khoản sử dụng bản demo</h2><p class="muted" data-i18n="legal.review">Bản tiếng Anh cần được người có chuyên môn rà soát trước khi công bố.</p><div class="panel stack"><p data-i18n="terms.purpose">UMH là bản thử nghiệm học tập của Nhóm 5. Bạn có thể lưu bài viết cá nhân và dùng thử ghi chú mẫu. Biểu đồ mô tả lựa chọn trong demo và không dùng để chẩn đoán.</p><p data-i18n="terms.share">UPC tiếp nhận đăng ký qua các kênh chính thức của trường. Chia sẻ nhật ký là tùy chọn. UMH tạo tệp từ phần bạn chọn. Tệp Word tải về không được mã hóa. Bạn tự đính kèm và gửi tệp qua kênh mình chọn.</p><a href="#quyen-rieng-tu" data-i18n="legal.manageEntries">Cách lưu và xóa nhật ký</a></div></section>
 <section id="nhat-ky" class="stack" hidden>
@@ -2641,7 +3057,7 @@ function setBookScale(i){
   clearBookTextures();
   scaleIndex=Math.max(0,Math.min(4,i));const amount=[80,90,100,110,120][scaleIndex];
   byId('sk-desk').style.setProperty('--book-w',amount*10.5+'px');
-  desk.style.setProperty('--write-size',amount*.19+'px');
+  form.style.setProperty('--write-size',amount*.19+'px');
   byId('zoom-reset').textContent=amount+'%';
   byId('zoom-less').disabled=!scaleIndex;
   byId('zoom-more').disabled=scaleIndex===4;
@@ -2808,7 +3224,7 @@ function showWeek(days){
   let chart='';
   for(let value=1;value<=5;value++){
     const y=189-(value-1)*40;
-    chart+='<path d="M38 '+y+'H566" stroke="#dce6df"/><text x="9" y="'+(y+6)+'">'+value+'</text>';
+    chart+='<path d="M38 '+y+'H566" class="chart-grid-line" stroke="#dce6df"/><text x="9" y="'+(y+6)+'">'+value+'</text>';
   }
   let previous=null;
   const descriptions=[];
@@ -2825,10 +3241,10 @@ function showWeek(days){
     let point='';
     if(!latest){chart+=wrap(dateLabel);previous=null;continue;}
     const y=189-(latest.mood-1)*40;
-    if(previous)chart+='<line x1="'+previous.x+'" y1="'+previous.y+'" x2="'+x+'" y2="'+y+'" stroke="#205746" stroke-width="3"/>';
+    if(previous)chart+='<line x1="'+previous.x+'" y1="'+previous.y+'" x2="'+x+'" y2="'+y+'" class="chart-connector" stroke="#205746" stroke-width="3"/>';
     const title=label+' · '+moods[latest.mood-1];
     descriptions.push(title);
-    point='<circle cx="'+x+'" cy="'+y+'" r="9" stroke="#205746" stroke-width="2" fill="'+faceColors[latest.mood-1]+'"><title>'+title+'</title></circle>';
+    point='<circle cx="'+x+'" cy="'+y+'" r="9" class="chart-marker" stroke="#205746" stroke-width="2" fill="'+faceColors[latest.mood-1]+'"><title>'+title+'</title></circle>';
     chart+=wrap(point+dateLabel);
     previous={x,y};
   }
@@ -3348,6 +3764,103 @@ window.addEventListener('storage',event=>{
     i18n.write(byId('upc-alert'),'upc.selectionChangedTab');
   }
 });
+const settingsPage=byId('cai-dat');
+const settingsTabs=[...byId('settings-nav').querySelectorAll('[data-settings-group]')];
+const settingsPanels=[...settingsPage.querySelectorAll('[data-settings-panel]')];
+const settingsControls=[...settingsPage.querySelectorAll('[data-pref]')];
+const settingsStatus=byId('settings-status');
+const accountForms=byId('account-forms');
+const accountStatus=byId('account-status');
+const settingsAccountSlots={
+  profile:'settings-appearance-forms',preferences:'settings-appearance-forms',
+  reminders:'settings-reminder-forms',privacy:'settings-privacy-forms',
+  security:'settings-privacy-forms','recovery-panel':'settings-privacy-forms','sync-panel':'settings-data-forms'
+};
+let settingsGroup='appearance', settingsAccountMounted=false;
+
+function clearSettingsSecrets(){
+  byId('security').reset();
+  byId('recovery-create').reset();
+  clearRecovery();
+  byId('sync-connect').reset();
+  byId('import-legacy-form').reset();
+  byId('import-legacy').open=false;
+}
+
+function showSettingsGroup(group, moveFocus=false){
+  if(group!==settingsGroup){
+    if(settingsGroup==='privacy'||settingsGroup==='data')clearSettingsSecrets();
+    if(settingsAccountMounted)accountMessage('');
+    i18n.write(settingsStatus,'');
+  }
+  settingsGroup=group;
+  for(const button of settingsTabs)button.setAttribute('aria-pressed',String(button.dataset.settingsGroup===group));
+  for(const panel of settingsPanels)panel.hidden=panel.id!=='settings-'+group;
+  if(moveFocus&&window.matchMedia?.('(max-width:760px)').matches){
+    const panel=byId('settings-'+group);
+    const heading=panel.querySelector('h3');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    panel.scrollIntoView?.({block:'start'});
+  }
+}
+
+function refreshSettingsAccount(){
+  const mount=location.hash==='#cai-dat'&&!!member;
+  if(mount!==settingsAccountMounted){
+    settingsAccountMounted=mount;
+    for(const [id,slot] of Object.entries(settingsAccountSlots)){
+      (mount?byId(slot):accountForms).append(byId(id));
+    }
+    if(mount)byId('settings-account-feedback').append(accountStatus);
+    else{
+      byId('account-heading').after(accountStatus);
+      clearSettingsSecrets();
+      const currentView=byId('member-nav').querySelector('[aria-pressed="true"]');
+      switchView(!member||!currentView||currentView.hidden?'profile':currentView.dataset.view);
+    }
+  }
+  for(const node of settingsPage.querySelectorAll('[data-settings-guest]'))node.hidden=!!member;
+  for(const node of settingsPage.querySelectorAll('[data-settings-member]'))node.hidden=!member;
+  byId('settings-cloud-gate').hidden=!!member?.unified;
+  byId('settings-data-forms').hidden=!member?.unified;
+  if(mount){
+    for(const id of Object.keys(settingsAccountSlots)){
+      byId(id).hidden=id==='sync-panel'?!member.unified:member.unified&&['security','recovery-panel'].includes(id);
+    }
+    if(!member.unified)recoveryStatus();
+  }
+}
+
+function accountPanelIsOpen(id){
+  if(location.hash==='#tai-khoan')return true;
+  return location.hash==='#cai-dat'&&settingsAccountMounted&&!byId(id).hidden&&
+    !byId(id).closest('[data-settings-panel]').hidden;
+}
+
+function syncSettingsControls(){
+  const prefs=i18n.getPrefs();
+  for(const control of settingsControls){
+    const value=prefs[control.dataset.pref];
+    if(control.type==='checkbox')control.checked=value;
+    else control.value=String(value);
+  }
+}
+
+for(const button of settingsTabs)button.onclick=()=>showSettingsGroup(button.dataset.settingsGroup,true);
+for(const control of settingsControls)control.addEventListener('change',()=>{
+  const key=control.dataset.pref;
+  const value=control.type==='checkbox'?control.checked:key==='bookZoom'?Number(control.value):control.value;
+  const saved=key==='language'?i18n.setLanguage(value):i18n.setPrefs({[key]:value});
+  i18n.write(settingsStatus,saved?'settings.saved':'settings.sessionOnly');
+});
+byId('settings-reset').onclick=()=>{
+  if(confirm(t('settings.resetConfirm'))){
+    const saved=i18n.resetPrefs();
+    i18n.write(settingsStatus,saved?'settings.resetDone':'settings.sessionOnly');
+  }
+};
+syncSettingsControls();
 const menuSwitch=byId('menu-switch');
 function setMenu(open){
   menuSwitch.setAttribute('aria-expanded',String(open));
@@ -3382,6 +3895,7 @@ function route(focus=false){
   const current=item?'practice':sections.some(section=>section.id===requested&&section!==practice)?requested:'trang-chu';
   const openingBook=current==='nhat-ky'&&byId('nhat-ky').hidden;
   sections.forEach(section=>{section.hidden=section.id!==current;});
+  refreshSettingsAccount();
   const navKey=current==='lich-su'?'nhat-ky':current==='practice'?'tu-cham-soc':current;
   document.querySelectorAll('nav a').forEach(link=>{
     if(link.hash==='#'+navKey)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
@@ -3449,7 +3963,7 @@ byId('suggestion').onchange=event=>{
  */
 let sheetDrag=null,deskFrame=0,deskScene=null,bookTarget=null,bookSequence=0,skipEdgeClick=false;
 const deskLayer=byId('bk-turn');
-const quietPaper=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const quietPaper=()=>document.documentElement.dataset.motion==='reduce';
 const canAnimatePaper=()=>!!window.requestAnimationFrame&&!quietPaper()&&!(navigator.deviceMemory>0&&navigator.deviceMemory<=2);
 const bound=v=>Math.min(1,Math.max(0,v));
 const curlStrips=18;
@@ -3459,18 +3973,22 @@ const bookGraphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefi
 let bookFontsReady=!document.fonts,bookWarmJob=null,bookTextureCanvas=null;
 
 const PaperAudio=window.AudioContext||window.webkitAudioContext;
-const bookSoundKey='umh-book-sound-v1';
 const bookSound=byId('book-sound');
-let bookSoundOn=false,bookAudio=null,paperNoise=null,lastPaperSound=-Infinity;
-try{bookSoundOn=localStorage.getItem(bookSoundKey)==='on';}catch{/* The preference can still be changed for this visit. */}
+let bookAudio=null,paperNoise=null,lastPaperSound=-Infinity;
 bookSound.hidden=!PaperAudio;
-bookSound.setAttribute('aria-pressed',String(bookSoundOn));
+byId('pref-sound-label').hidden=!PaperAudio;
+function refreshBookSound(){
+  const enabled=i18n.getPrefs().bookSound;
+  bookSound.setAttribute('aria-pressed',String(enabled));
+  if(!enabled||quietPaper())closeBookAudio();
+}
+refreshBookSound();
 function closeBookAudio(){
   if(bookAudio)bookAudio.close().catch(()=>{});
   bookAudio=null;paperNoise=null;
 }
 function unlockBookAudio(){
-  if(!PaperAudio||!bookSoundOn||!canAnimatePaper())return null;
+  if(!PaperAudio||!i18n.getPrefs().bookSound||!canAnimatePaper())return null;
   if(!bookAudio&&navigator.userActivation&&!navigator.userActivation.isActive)return null;
   try{
     bookAudio??=new PaperAudio();
@@ -3502,11 +4020,9 @@ function playBookSound(){
   }catch{/* Audio is optional. */}
 }
 bookSound.onclick=()=>{
-  bookSoundOn=!bookSoundOn;
-  bookSound.setAttribute('aria-pressed',String(bookSoundOn));
-  try{localStorage.setItem(bookSoundKey,bookSoundOn?'on':'off');}catch{/* Keep the setting for this visit. */}
-  if(bookSoundOn)unlockBookAudio();
-  else closeBookAudio();
+  const enabled=!i18n.getPrefs().bookSound;
+  i18n.setPrefs({bookSound:enabled});
+  if(enabled)unlockBookAudio();
 };
 window.addEventListener('pagehide',closeBookAudio);
 
@@ -3616,6 +4132,7 @@ function renderSpreadTexture(spread,geometry,ratio){
   cover.append(bank);
   try{
     ctx.scale(canvas.width/width,canvas.height/height);
+    const styleOfPaper=i18n.getPrefs().paper;
     const paper=spread.pages.map((page,index)=>{
       const leaf=faceInputs[index].parentElement.cloneNode(true);
       const [heading,input,folio]=leaf.children;
@@ -3634,13 +4151,17 @@ function renderSpreadTexture(spread,geometry,ratio){
       ctx.save();
       ctx.translate(index?widths[0]:0,0);
       const x=inputRect.left-origin.left,y=inputRect.top-origin.top;
-      if(lineHeight>0&&ink){
+      if(styleOfPaper!=='plain'&&lineHeight>0&&ink){
         const shift=page.scroll%lineHeight;
         ctx.fillStyle=ink;
         for(let row=lineHeight-shift;row<=inputRect.height+.01;row+=lineHeight)ctx.fillRect(x,y+row-1,inputRect.width,1);
+        if(styleOfPaper==='grid'){
+          for(let col=lineHeight;col<=inputRect.width+.01;col+=lineHeight)ctx.fillRect(x+col-1,y,1,inputRect.height);
+        }else{
+          ctx.fillStyle=inputStyle.getPropertyValue('--book-margin-color').trim();
+          ctx.fillRect(x+margin,y,1,inputRect.height);
+        }
       }
-      ctx.fillStyle=inputStyle.getPropertyValue('--book-margin-color').trim();
-      ctx.fillRect(x+margin,y,1,inputRect.height);
       paintBookText(ctx,bank,title,title.textContent,origin);
       paintBookText(ctx,bank,date,page.date,origin);
       if(!feeling.hidden){
@@ -4241,7 +4762,7 @@ function accountMessage(message,isError=false,params){
   const status=byId('account-status');
   i18n.write(status,message,params);
   status.classList.toggle('error',isError);
-  if(message&&location.hash==='#tai-khoan'&&status.getBoundingClientRect().top<0)status.scrollIntoView({block:'nearest'});
+  if(message&&(location.hash==='#tai-khoan'||settingsAccountMounted)&&status.getBoundingClientRect().top<0)status.scrollIntoView({block:'nearest'});
 }
 function entryRaw(id){
   return member?JSON.stringify(member.data.entries[id]):localStorage.getItem(id);
@@ -4374,6 +4895,7 @@ function setAuthMode(register){
 byId('sign-in').onclick=()=>setAuthMode(false);
 byId('sign-up').onclick=()=>setAuthMode(true);
 function switchView(id){
+  if(settingsAccountMounted)return;
   document.querySelectorAll('[data-account]').forEach(panel=>panel.hidden=panel.id!==id);
   document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===id)));
   if(id!=='security')byId('security').reset();
@@ -4406,6 +4928,7 @@ function updateIdentity(){
   i18n.write(byId('profile-type'),data?(unified?'account.emailType':'account.localType'):'');
   i18n.write(byId('journal-mode'),data?'account.encryptedMode':'account.guestMode');
   byId('reset').hidden=!!data;
+  refreshSettingsAccount();
   for(const view of ['security','recovery-panel']){
     document.querySelector('[data-view="'+view+'"]').hidden=!!member?.unified;
   }
@@ -4605,7 +5128,7 @@ accountSubmit('recovery-create',async()=>{
     const key=await getRecoveryKey(code,salt);
     const wrap={salt:bytes64(salt),...await encryptPart(key,vaultAad(previous.id,'recovery'),rawDek)};
     const currentView=byId('recovery-panel');
-    if(member!==previous||currentView.hidden||location.hash!=='#tai-khoan')return;
+    if(member!==previous||currentView.hidden||!accountPanelIsOpen('recovery-panel'))return;
     pendingRecovery={previous,wrap};
     byId('recovery-code').textContent=Array.from(code,byte=>byte.toString(16).padStart(2,'0')).join('').match(/.{4}/g).join('-').toUpperCase();
     byId('recovery-confirm-box').hidden=false;
@@ -4616,7 +5139,7 @@ accountSubmit('recovery-confirm-form',async()=>{
   const draft=pendingRecovery;
   if(!draft||member!==draft.previous)throw i18n.error('account.regenerateCode');
   if(!byId('recovery-saved').checked)throw i18n.error('account.confirmCodeSaved');
-  await saveMember({},{envelope:{...member.envelope,recovery:draft.wrap}},()=>pendingRecovery===draft&&location.hash==='#tai-khoan');
+  await saveMember({},{envelope:{...member.envelope,recovery:draft.wrap}},()=>pendingRecovery===draft&&accountPanelIsOpen('recovery-panel'));
   clearRecovery();
   recoveryStatus();
   accountMessage('account.recoveryActivated');
@@ -4720,7 +5243,7 @@ accountSubmit('import-legacy-form',async()=>{
   let old;
   try{old=await unlock(id,raw,password);}
   catch{throw i18n.error('account.legacyLoginFailed');}
-  if(member!==previous||location.hash!=='#tai-khoan')return;
+  if(member!==previous||!accountPanelIsOpen('sync-panel'))return;
   const entries=new Map(Object.entries(previous.data.entries));
   const matches=(a,b)=>a&&['day','time','note','mood','breakAt'].every(key=>a[key]===b[key]);
   let count=0;
@@ -4734,8 +5257,8 @@ accountSubmit('import-legacy-form',async()=>{
     entries.set(copyKey,item);
     count++;
   }
-  if(member!==previous||location.hash!=='#tai-khoan')return;
-  if(count)await saveMember({entries:Object.fromEntries(entries)},{},()=>location.hash==='#tai-khoan');
+  if(member!==previous||!accountPanelIsOpen('sync-panel'))return;
+  if(count)await saveMember({entries:Object.fromEntries(entries)},{},()=>accountPanelIsOpen('sync-panel'));
   window.dispatchEvent(new Event('umh-local-entry'));
   byId('import-legacy-form').reset();
   accountMessage(count?'account.oldCopied':'account.oldAlreadyCopied',false,{n:count});
@@ -4802,7 +5325,21 @@ window.UMHLocalVault=Object.freeze({
 });
 
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);route(true);});
+const preferredZoomIndex=()=>[80,90,100,110,120].indexOf(i18n.getPrefs().bookZoom);
+setBookScale(preferredZoomIndex());
 route();
+window.addEventListener('umh-prefs-change',event=>{
+  const before=event.detail.previous;
+  const next=i18n.getPrefs();
+  syncSettingsControls();
+  refreshBookSound();
+  if(before.bookZoom!==next.bookZoom)setBookScale(preferredZoomIndex());
+  else{
+    if(sheetDrag||deskScene||bookTarget)cancelBookTurn(true);
+    clearBookTextures();
+    if(before.fontSize!==next.fontSize||before.density!==next.density)fitBookToScreen();
+  }
+});
 window.addEventListener('umh-language-change',()=>{
   updateIdentity();
   recoveryStatus();
@@ -4829,7 +5366,7 @@ window.addEventListener('umh-language-change',()=>{
 <script src="cloud-merge.js" defer></script>
 <script src="cloud-sync.js?v=c1" defer></script>
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
-<script src="journal-export.js?v=c2" defer></script>
+<script src="journal-export.js?v=c3" defer></script>
 <script src="upc-compose.js?v=c2" defer></script>
 </body></html>
 

@@ -74,7 +74,7 @@
     const y = score => 34 + (5 - score) * 57;
     const marks = [];
     for (let mood = 1; mood <= 5; mood++) {
-      marks.push('<path d="M70 '+y(mood)+'H770" stroke="#d6c8ae"/><text x="56" y="'+(y(mood)+5)+'" text-anchor="end">'+mood+'</text>');
+      marks.push('<path d="M70 '+y(mood)+'H770" class="chart-grid-line" stroke="#d6c8ae"/><text x="56" y="'+(y(mood)+5)+'" text-anchor="end">'+mood+'</text>');
     }
     const tickCount = Math.min(5, Math.round(range / DAY) + 1);
     for (let i = 0; i < tickCount; i++) {
@@ -84,16 +84,16 @@
     let previous;
     for (const point of report.points) {
       if (previous && point.first - previous.last <= 7 * DAY) {
-        marks.push('<path d="M'+x(previous.stamp)+' '+y(previous.score)+'L'+x(point.stamp)+' '+y(point.score)+'" stroke="#736745" stroke-width="2"/>');
+        marks.push('<path d="M'+x(previous.stamp)+' '+y(previous.score)+'L'+x(point.stamp)+' '+y(point.score)+'" class="chart-connector" stroke="#736745" stroke-width="2"/>');
       }
-      marks.push('<circle cx="'+x(point.stamp)+'" cy="'+y(point.score)+'" r="4.5" fill="#315449" stroke="#fff9eb"><title>'+
+      marks.push('<circle cx="'+x(point.stamp)+'" cy="'+y(point.score)+'" r="4.5" class="chart-marker" fill="#315449" stroke="#fff9eb"><title>'+
         point.label+', '+number.format(point.score)+'/5</title></circle>');
       previous = point;
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="'+WIDTH+'" height="'+HEIGHT+'" viewBox="0 0 '+WIDTH+' '+HEIGHT+
       '" role="img" aria-labelledby="umh-export-title umh-export-desc" font-family="Georgia, Times New Roman, serif" font-size="16" fill="#302b24">'+
       '<title id="umh-export-title">'+t('export.chart')+'</title><desc id="umh-export-desc">'+report.method+' '+t('export.scaleShort')+'</desc>'+
-      '<rect width="'+WIDTH+'" height="'+HEIGHT+'" fill="#fbf5e7"/>'+marks.join('')+'</svg>';
+      '<rect class="chart-paper" width="'+WIDTH+'" height="'+HEIGHT+'" fill="#fbf5e7"/>'+marks.join('')+'</svg>';
   }
 
   async function chartPng(report) {
