@@ -136,19 +136,19 @@
 
   function chartSvg(report) {
     const svg = svgNode('svg', { viewBox: '0 0 680 215', role: 'img', 'aria-label': t('upcRef.chart'),
-      'font-family': 'system-ui, sans-serif', 'font-size': 13 });
+      'font-size': 13 });
     const x = index => report.points.length < 2 ? 374 : 104 + 544 * index / (report.points.length - 1);
     const y = score => 172 - 34 * (score - 1);
     for (let score = 1; score <= 5; score++) {
-      svg.append(svgNode('line', { x1: 104, x2: 648, y1: y(score), y2: y(score), stroke: '#a9bdd3' }),
+      svg.append(svgNode('line', { x1: 104, x2: 648, y1: y(score), y2: y(score), class: 'ref-chart-grid', stroke: '#d9cdb8' }),
         svgNode('text', { x: 0, y: y(score) + 4, fill: 'currentColor' }, score + ' · ' + moods[score - 1]));
     }
     svg.append(svgNode('polyline', { points: report.points.map((point, index) => x(index) + ',' + y(point.score)).join(' '),
-      fill: 'none', stroke: '#438de0', 'stroke-width': 3 }));
+      fill: 'none', class: 'ref-chart-trend', stroke: '#315449', 'stroke-width': 3 }));
     const last = report.points.length - 1;
     const tickStep = Math.max(1, Math.ceil(last / 4));
     report.points.forEach((point, index) => {
-      const marker = svgNode('circle', { cx: x(index), cy: y(point.score), r: 5, fill: '#1976d2', stroke: '#e3f1fc', 'stroke-width': 1 });
+      const marker = svgNode('circle', { cx: x(index), cy: y(point.score), r: 5, class: 'ref-chart-point', fill: '#315449', stroke: '#fbf7ed', 'stroke-width': 1 });
       marker.append(svgNode('title', {}, point.label + ' · ' + formatScore(point.score) + '/5'));
       svg.append(marker);
       if (index === last || (index % tickStep === 0 && last - index >= tickStep)) {
@@ -222,7 +222,7 @@
     viewport.content = 'width=device-width, initial-scale=1';
     doc.head.append(viewport);
     const style = doc.createElement('style');
-    style.textContent = 'body{margin:2rem auto;padding:0 1rem;max-width:720px;color:#0f2942;font:16px/1.5 system-ui} article{margin-bottom:1rem;border-left:4px solid #1976d2;background:#f3f8fd;padding:1rem} p{white-space:pre-wrap;overflow-wrap:anywhere} svg{display:block;width:100%;height:auto;margin:1rem 0}';
+    style.textContent = 'body{margin:2rem auto;padding:0 1rem;max-width:720px;color:#302b24;background:#fbf7ed;font:16px/1.55 Georgia,serif} article{margin-bottom:1rem;border-left:3px solid #315449;background:#f4f0e6;padding:1rem} p{white-space:pre-wrap;overflow-wrap:anywhere} svg{display:block;width:100%;height:auto;margin:1rem 0}';
     doc.head.append(style);
     doc.body.append(...[...payload.children].map(node => doc.importNode(node, true)));
     if (plot.firstElementChild) {
