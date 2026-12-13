@@ -8,6 +8,8 @@
   const rangeButtons = [...panel.querySelectorAll('[data-range]')];
   const dateInput = byId('upc-ref-date');
   const note = byId('upc-ref-note');
+  const chartOnly = byId('upc-ref-chart-only');
+  const withNotes = byId('upc-ref-with-notes');
   const includeChart = byId('upc-ref-include-chart');
   const plot = byId('upc-ref-plot');
   const payload = byId('upc-ref-payload');
@@ -162,8 +164,12 @@
     return article;
   }
 
+  function showChart() {
+    return chartOnly.checked || includeChart.checked;
+  }
+
   function reportFor(entries) {
-    return includeChart.checked && entries.length ? window.UMHJournalExport.buildReport(entries) : null;
+    return showChart() && entries.length ? window.UMHJournalExport.buildReport(entries) : null;
   }
 
   function renderPreview() {
@@ -173,7 +179,9 @@
     i18n.write(byId('upc-ref-count'), 'upcRef.count', { n: count });
     byId('upc-ref-required').hidden = count > 0;
     for (const button of actions) button.disabled = !count;
-    byId('upc-ref-chart').hidden = !includeChart.checked;
+    byId('upc-ref-chart').hidden = !showChart();
+    byId('upc-ref-chart-option').hidden = chartOnly.checked;
+    byId('upc-ref-share-help').hidden = !chartOnly.checked;
     const badge = byId('upc-ref-average');
     badge.textContent = report ? chartAverage(report) : t('upcRef.chartEmpty');
     byId('upc-ref-chart-help').textContent = report ? report.method : t('upcRef.chartEmptyHelp');
@@ -182,7 +190,7 @@
     const date = dateInput.value ? upcDate(dateInput.value) : t('upcRef.flexible');
     const parts = [card(t('upcRef.sheet'), [t('upcRef.payloadDate', { date })])];
     if (chosenTopics.length) parts.push(card(t('upcRef.topics'), chosenTopics));
-    if (entries.length) {
+    if (withNotes.checked && entries.length) {
       parts.push(...entries.map(entry => card(entryTitle(entry), [entry.note || t('upcRef.noNotes')])));
     }
     if (note.value.trim()) parts.push(card(t('upcRef.note'), [note.value.trim()]));
@@ -217,7 +225,7 @@
     style.textContent = 'body{margin:2rem auto;padding:0 1rem;max-width:720px;color:#0f2942;font:16px/1.5 system-ui} article{margin-bottom:1rem;border-left:4px solid #1976d2;background:#f3f8fd;padding:1rem} p{white-space:pre-wrap;overflow-wrap:anywhere} svg{display:block;width:100%;height:auto;margin:1rem 0}';
     doc.head.append(style);
     doc.body.append(...[...payload.children].map(node => doc.importNode(node, true)));
-    if (includeChart.checked && plot.firstElementChild) {
+    if (plot.firstElementChild) {
       doc.body.append(element('h2', t('upcRef.chart')), element('p', byId('upc-ref-average').textContent),
         doc.importNode(plot.firstElementChild, true), element('p', byId('upc-ref-chart-help').textContent));
     }
@@ -248,6 +256,7 @@
     range = '7';
     dateInput.value = '';
     note.value = '';
+    chartOnly.checked = true;
     includeChart.checked = true;
     i18n.write(formStatus, '');
     render();
@@ -260,7 +269,7 @@
   };
   dateInput.onchange = renderPreview;
   note.oninput = renderPreview;
-  includeChart.onchange = renderPreview;
+  chartOnly.onchange = withNotes.onchange = includeChart.onchange = renderPreview;
   actions[0].onclick = () => {
     if (renderPreview()) download(standaloneHtml(), 'text/html;charset=utf-8', 'html');
   };

@@ -592,6 +592,10 @@
     "upcRef.count": ["Đã chọn {n} mục chia sẻ",{"one":"{n} item selected","other":"{n} items selected"}],
     "upcRef.required": ["Hãy chọn ít nhất một chủ đề hoặc một nhật ký để sao chép hoặc tải phiếu.","Select at least one topic or journal entry to copy or download the sheet."],
     "upcRef.review": ["2. Bản xem trước đơn tham vấn UPC (kèm biểu đồ cảm xúc chọn lọc)","2. Preview your UPC counseling sheet and selected mood chart"],
+    "upcRef.shareMode": ["Nội dung lấy từ nhật ký", "What to include from your journal"],
+    "upcRef.chartOnly": ["Chỉ chia sẻ biểu đồ", "Share chart only"],
+    "upcRef.withNotes": ["Kèm nội dung nhật ký đã chọn", "Include the selected journal notes"],
+    "upcRef.chartOnlyHelp": ["Phiếu dùng ngày và điểm cảm xúc từ nhật ký. Chủ đề và lời nhắn bạn nhập vẫn có trong phiếu.", "The sheet uses only the dates and mood scores from your journal. Topics and anything you type in the message field are still included."],
     "upcRef.includeChart": ["Kèm biểu đồ chỉ số cảm xúc của các nhật ký đã chọn chia sẻ","Include a mood chart for the selected journal entries"],
     "upcRef.chart": ["Biểu đồ diễn biến chỉ số cảm xúc (theo nhật ký đã tích chia sẻ)","Mood trends for the selected journal entries"],
     "upcRef.chartEmpty": ["Chưa tích chọn nhật ký chia sẻ","No journal entries selected"],
@@ -2576,6 +2580,8 @@ html[data-theme="dark"] #upc-reference{
 #upc-reference .ref-check:hover,#upc-reference .ref-check:has(:checked){background:var(--ref-selected);border-color:var(--ref-focus)}
 #upc-reference :is(.ref-check,.ref-chart-toggle) input{accent-color:var(--ref-green);width:19px;height:19px;margin:3px 0 0;flex:none}
 #upc-reference .ref-check small{display:block;white-space:pre-wrap;color:var(--ref-muted);margin-top:4px}
+#upc-reference .ref-share-modes{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+#upc-reference .ref-share-modes legend{padding:0;margin-bottom:8px;font-weight:700}
 #upc-reference .ref-chart-toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:700;width:fit-content}
 #upc-reference :is(.ref-chart,.ref-form-link){padding:clamp(16px,2.8vw,24px);border:1px solid var(--ref-line);border-radius:20px}
 #upc-reference .ref-chart svg{width:100%;height:auto;display:block;overflow:visible}
@@ -3176,6 +3182,7 @@ html[data-theme="dark"] #upc-reference{
     <p class="ref-eyebrow">ULIS Psychological Counseling (UPC)</p>
     <h2 data-i18n="upcRef.title" tabindex="-1">Kết nối với chuyên viên tham vấn tại trường</h2>
     <p class="ref-lead" data-i18n="upcRef.intro">Tích chọn chủ đề và các nhật ký bạn muốn chia sẻ bên dưới. Biểu đồ cảm xúc và phiếu chuẩn bị sẽ cập nhật theo lựa chọn của bạn.</p>
+    <a class="ref-cta" id="upc-ref-form-top" href="https://forms.gle/yfwdB5LkkoYn3oXM8" target="_blank" rel="noopener noreferrer" data-i18n="upcRef.open">Mở Google Form đặt lịch ↗</a>
   </div>
 
   <div class="ref-columns">
@@ -3202,7 +3209,19 @@ html[data-theme="dark"] #upc-reference{
 
       <section class="ref-panel ref-stack" aria-labelledby="upc-ref-review-title">
         <h3 id="upc-ref-review-title" data-i18n="upcRef.review">2. Bản xem trước đơn tham vấn UPC (kèm biểu đồ cảm xúc chọn lọc)</h3>
-        <label class="ref-chart-toggle">
+        <fieldset class="ref-share-modes" aria-describedby="upc-ref-share-help">
+          <legend data-i18n="upcRef.shareMode">Nội dung lấy từ nhật ký</legend>
+          <label class="ref-check">
+            <input type="radio" id="upc-ref-chart-only" name="upc-ref-share-mode" value="chart" checked>
+            <span data-i18n="upcRef.chartOnly">Chỉ chia sẻ biểu đồ</span>
+          </label>
+          <label class="ref-check">
+            <input type="radio" id="upc-ref-with-notes" name="upc-ref-share-mode" value="notes">
+            <span data-i18n="upcRef.withNotes">Kèm nội dung nhật ký đã chọn</span>
+          </label>
+        </fieldset>
+        <p id="upc-ref-share-help" class="ref-muted" data-i18n="upcRef.chartOnlyHelp">Phiếu dùng ngày và điểm cảm xúc từ nhật ký. Chủ đề và lời nhắn bạn nhập vẫn có trong phiếu.</p>
+        <label class="ref-chart-toggle" id="upc-ref-chart-option" hidden>
           <input type="checkbox" id="upc-ref-include-chart" checked>
           <span data-i18n="upcRef.includeChart">Kèm biểu đồ chỉ số cảm xúc của các nhật ký đã chọn chia sẻ</span>
         </label>
@@ -6887,7 +6906,7 @@ window.addEventListener('umh-language-change',()=>{
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
 <script src="journal-export.js?v=c3" defer></script>
 <script src="upc-compose.js?v=upc-flow" defer></script>
-<script src="upc-reference.js" defer></script>
+<script src="upc-reference.js?v=share-mode" defer></script>
 </body></html>
 
 
