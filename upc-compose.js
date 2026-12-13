@@ -35,7 +35,7 @@
 
   for (const id of ['compose-word-label', 'compose-chart-label', 'compose-summary-label']) byId(id).hidden = !canMakeWord;
   byId('compose-library').hidden = canMakeWord;
-  byId('compose-official').href = byId('upc-official').href;
+  byId('compose-official').href = byId('upc-ref-form-top').href;
   const recipient = byId('upc-email-address').getAttribute('href');
 
   const active = () => location.hash === '#upc' && !byId('upc-booking').hidden;
@@ -402,15 +402,6 @@
   };
   byId('compose-create').onclick = () => createFiles();
   byId('compose-download-preview').onclick = () => createFiles(true);
-  byId('upc-copy-form').onclick = async () => {
-    const feedback = byId('upc-form-status');
-    try {
-      await navigator.clipboard.writeText(byId('upc-official').href);
-      i18n.write(feedback, 'upc.linkCopied');
-    } catch {
-      i18n.write(feedback, 'upc.copyFormError');
-    }
-  };
   copyMessage.onclick = async () => {
     const text = message.value.trim();
     if (!active() || !text) return;
@@ -466,7 +457,6 @@
     }
   });
   window.addEventListener('hashchange', event => {
-    if (!active()) i18n.write(byId('upc-form-status'), '');
     if (event.oldURL.endsWith('#upc') && !event.newURL.endsWith('#upc')) reset();
   });
   window.UMHUpcCompose = Object.freeze({ reset });
