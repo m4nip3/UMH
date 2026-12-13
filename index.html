@@ -359,7 +359,217 @@
     "privacy.history": ["Lịch sử và biểu đồ", "History and charts"],
     "privacy.deletePart1": [", chọn ngày, bấm Xóa ở bài muốn xóa rồi xác nhận. Để xóa bản mã trên Supabase, vào", ", choose a date, select Delete for the entry, and confirm. To remove the encrypted copy from Supabase, open"],
     "privacy.deletePart2": ["và chọn Xóa dữ liệu đám mây. Thao tác này giữ bản trên từng thiết bị.", "and select Delete cloud data. Copies on each device are kept."],
-    "privacy.clearLegacy": ["Xóa các lần thử của phiên bản cũ", "Clear older demo entries"]
+    "privacy.clearLegacy": ["Xóa các lần thử của phiên bản cũ", "Clear older demo entries"],
+    "diary.record": ["Ghi nhật ký", "Write"],
+    "diary.previousDay": ["Ngày trước", "Previous day"],
+    "diary.date": ["Ngày viết", "Entry date"],
+    "diary.nextDay": ["Ngày sau", "Next day"],
+    "date.today": ["Hôm nay", "Today"],
+    "diary.savedEntries": ["Bài đã lưu", "Saved entries"],
+    "diary.editShort": ["Sửa", "Edit"],
+    "diary.editEntry": ["Chỉnh sửa", "Edit entry"],
+    "common.delete": ["Xóa", "Delete"],
+    "diary.more": ["Viết thêm", "Write another"],
+    "diary.left": ["Trang trái", "Left page"],
+    "diary.right": ["Trang phải", "Right page"],
+    "diary.bookTools": ["Công cụ xem sổ", "Journal display controls"],
+    "diary.zoomOut": ["Thu nhỏ", "Zoom out"],
+    "diary.zoomReset": ["Đặt lại kích thước", "Reset zoom"],
+    "diary.zoomIn": ["Phóng to", "Zoom in"],
+    "diary.sound": ["Âm thanh lật giấy", "Page-turn sound"],
+    "diary.dragDesktop": ["Kéo trang trái sang phải để xem ngày cũ, kéo trang phải sang trái để đến ngày mới hơn. Giữ Alt khi kéo trên vùng chữ đang soạn hoặc đang chọn.", "Drag the left page right to go back a day, or the right page left to advance. Hold Alt when dragging over text you are editing or selecting."],
+    "diary.dragMobile": ["Kéo sang phải để xem ngày cũ, kéo sang trái để đến ngày mới hơn. Khi đang viết, kéo ở mép giấy.", "Swipe right for an earlier date or left for a later one. While writing, swipe from the edge of the page."],
+    "diary.turnFace": ["Lật mặt giấy trong bài", "Switch sides of this entry"],
+    "diary.front": ["Mặt trước", "Previous side"],
+    "diary.back": ["Mặt sau", "Next side"],
+    "diary.face": ["Mặt {n}", "Side {n}"],
+    "diary.feelings": ["Bạn cảm thấy thế nào?", "How do you feel?"],
+    "diary.topics": ["Điều gì tác động đến bạn?", "What affected how you felt?"],
+    "diary.topicsHelp": ["Chọn chủ đề để bắt đầu viết.", "Choose a topic to start writing."],
+    "topic.study": ["Học tập", "Study"],
+    "topic.friends": ["Bạn bè", "Friends"],
+    "topic.family": ["Gia đình", "Family"],
+    "topic.health": ["Sức khỏe", "Health"],
+    "topic.relationships": ["Tình cảm", "Relationships"],
+    "topic.self": ["Bản thân", "Self"],
+    "diary.moodOnlyAllowed": ["Bạn có thể để trống nếu chỉ muốn ghi cảm xúc.", "Leave the pages blank if you only want to log your mood."],
+    "diary.trySample": ["Thử với một ghi chú mẫu", "Try a sample note"],
+    "diary.addSample": ["Chọn câu để thêm vào bài viết", "Choose a line to add to your entry"],
+    "diary.chooseSample": ["Chọn ghi chú mẫu", "Choose a sample note"],
+    "diary.sampleBusy": ["Hôm nay mình có nhiều bài phải làm.", "I had a lot of schoolwork today."],
+    "diary.sampleDone": ["Mình vừa hoàn thành một việc đã trì hoãn.", "I finished something I had been putting off."],
+    "diary.sampleBreak": ["Mình dành thời gian nghỉ giữa các buổi học.", "I took a break between classes."],
+    "diary.cancelEdit": ["Hủy chỉnh sửa", "Cancel editing"],
+    "diary.guestInitial": ["Bạn đang viết ở chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.", "You are writing as a guest. Anyone who shares this browser can read this entry."],
+    "diary.saveEdit": ["Lưu thay đổi", "Save changes"],
+    "diary.noNote": ["Chỉ ghi tâm trạng.", "Mood only."],
+    "diary.createdAt": ["Tạo lúc {time}", "Created at {time}"],
+    "diary.conflict": ["Bản chỉnh sửa từ thiết bị khác", "Edited version from another device"],
+    "diary.pickDay": ["Chọn ngày", "Choose a date"],
+    "diary.viewingDay": ["Đang xem {date}", "Viewing {date}"],
+    "diary.pageLabel": ["Trang {page}", "Page {page}"],
+    "diary.dragEarlier": ["Kéo mép trái sang phải hoặc bấm để về ngày trước", "Drag the left edge right, or click to go to the previous day"],
+    "diary.dragLater": ["Kéo mép phải sang trái hoặc bấm để đến ngày sau", "Drag the right edge left, or click to go to the next day"],
+    "mood.verySad": ["Rất buồn", "Very sad"],
+    "mood.somewhatSad": ["Hơi buồn", "A little sad"],
+    "mood.neutral": ["Bình thường", "Neutral"],
+    "mood.somewhatHappy": ["Khá vui", "Fairly happy"],
+    "mood.veryHappy": ["Rất vui", "Very happy"],
+    "sample.note1": ["Một buổi học nhiều việc.", "A busy day of classes."],
+    "sample.note2": ["Đã sắp xếp lại việc cần làm.", "I reorganized my to-do list."],
+    "sample.note3": ["Có thời gian nghỉ giữa buổi.", "I had time for a break between classes."],
+    "sample.label1": ["Mẫu 1", "Sample 1"],
+    "sample.label2": ["Mẫu 2", "Sample 2"],
+    "sample.label3": ["Mẫu 3", "Sample 3"],
+    "history.prevMonth": ["Tháng trước", "Previous month"],
+    "history.nextMonth": ["Tháng sau", "Next month"],
+    "history.dotNote": ["Ngày có dấu chấm là ngày đã có nhật ký.", "A dot marks a day with a journal entry."],
+    "history.pickDate": ["Chọn ngày xem", "Choose a date to view"],
+    "history.writeOnDate": ["Viết cho ngày này", "Write for this day"],
+    "history.weekMood": ["Cảm xúc trong tuần", "Mood this week"],
+    "history.weekHelp": ["Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.", "Each day uses your last recorded mood. Days without an entry are blank. A score of 1 means very sad and 5 means very happy."],
+    "history.samples": ["Nhật ký mẫu và các lần thử trước đây", "Sample journal and older demo entries"],
+    "history.samplesHelp": ["Các mục mẫu được tách khỏi lịch và biểu đồ cá nhân.", "Sample entries are kept separate from your personal calendar and charts."],
+    "history.emptyWeek": ["Tuần này chưa có nhật ký. Chọn ngày thuộc tuần khác hoặc viết nhật ký để xem biểu đồ.", "There are no entries this week. Choose a date in another week or write an entry to see a chart."],
+    "history.noWeeklyEntries": ["Tuần này chưa có bài viết", "No entries this week"],
+    "history.entryCount": ["{n} bài", {"one": "{n} entry", "other": "{n} entries"}],
+    "export.download": ["Tải xuống", "Download"],
+    "export.fullChart": ["Biểu đồ tâm trạng từ trước đến nay", "All-time mood chart"],
+    "export.png": ["Tải biểu đồ PNG", "Download chart as PNG"],
+    "export.word": ["Tải bản Word", "Download Word file"],
+    "export.includeNotes": ["Kèm nội dung nhật ký trong bản Word", "Include journal text in the Word file"],
+    "export.wordInfo": ["Bản Word chứa biểu đồ và số liệu tổng quan. Tệp tải về không được mã hóa.", "The Word file contains the chart and summary figures. The downloaded file is unencrypted."],
+    "care.intro": ["Giữa hai tiết học, bạn có thể thử một nhịp thở nhẹ, thả lỏng vai hoặc lắng nghe âm thanh quanh mình.", "Between classes, try a gentle breathing exercise, relax your shoulders, or listen to the sounds around you."],
+    "care.tryCircle": ["Thử thở theo vòng tròn", "Try the breathing circle"],
+    "care.filter": ["Lọc nhóm bài tập", "Filter exercise categories"],
+    "care.exerciseList": ["Danh sách bài tập", "Exercise list"],
+    "care.pace": ["Nhịp", "Pace"],
+    "care.seconds3": ["3 giây mỗi thì", "3 seconds per phase"],
+    "care.seconds4": ["4 giây mỗi thì", "4 seconds per phase"],
+    "care.seconds5": ["5 giây mỗi thì", "5 seconds per phase"],
+    "care.duration": ["Thời lượng", "Duration"],
+    "care.minute1": ["1 phút", "1 minute"],
+    "care.minute2": ["2 phút", "2 minutes"],
+    "care.minute5": ["5 phút", "5 minutes"],
+    "care.progress": ["Tiến độ bài tập", "Exercise progress"],
+    "care.prevStep": ["Bước trước", "Previous step"],
+    "care.start": ["Bắt đầu", "Start"],
+    "care.restart": ["Tập lại", "Start again"],
+    "care.writeAfter": ["Ghi lại cảm xúc sau khi tập", "Record how you feel after the exercise"],
+    "care.stepGuide": ["Hướng dẫn từng bước", "Step-by-step guide"],
+    "care.all": ["Tất cả", "All"],
+    "care.breathing": ["Hít thở", "Breathing"],
+    "care.relax": ["Thả lỏng cơ", "Muscle relaxation"],
+    "care.ground": ["Về hiện tại", "Grounding"],
+    "care.sourceNhs": ["NHS · Thở nhẹ nhàng", "NHS · Gentle breathing"],
+    "care.sourceOrthopedic": ["Royal National Orthopaedic Hospital · Thư giãn", "Royal National Orthopaedic Hospital · Relaxation"],
+    "care.sourceSherwood": ["Sherwood Forest Hospitals · Thở theo ngón tay (PDF)", "Sherwood Forest Hospitals · Finger breathing (PDF)"],
+    "care.sourceInform": ["NHS inform · Trở về hiện tại", "NHS inform · Grounding"],
+    "care.sourceCambridge": ["Cambridge University Hospitals · Thở và thư giãn", "Cambridge University Hospitals · Breathing and relaxation"],
+    "care.paced": ["Tập theo nhịp", "Paced exercise"],
+    "care.steps": ["Xem {n} bước", {"one": "See {n} step", "other": "See {n} steps"}],
+    "care.comfortPace": ["Chọn nhịp bạn thấy thoải mái", "Choose a pace that feels comfortable"],
+    "care.advanceWhenReady": ["Tự chuyển bước khi sẵn sàng", "Move to the next step when you are ready"],
+    "care.prepare": ["Chuẩn bị", "Get ready"],
+    "care.safetyBreathing": ["Thở theo mức dễ chịu, không cố hít sâu hoặc nín thở. Nếu chóng mặt hay khó chịu, hãy dừng và trở lại nhịp tự nhiên.", "Breathe at a comfortable pace without forcing a deep breath or holding it. If you feel dizzy or uncomfortable, stop and return to your usual breathing."],
+    "care.safetyRelax": ["Giữ nhịp thở tự nhiên. Bỏ qua vùng bị đau hoặc chấn thương và dừng nếu thấy khó chịu.", "Keep breathing naturally. Skip any area that hurts or is injured, and stop if you feel uncomfortable."],
+    "care.safetyGround": ["Bạn có thể mở mắt, bỏ qua bất kỳ bước nào hoặc dừng lại khi muốn.", "You can open your eyes, skip a step, or stop whenever you like."],
+    "care.done": ["Hoàn thành", "Finish"],
+    "care.finished": ["Đã hoàn thành", "Complete"],
+    "care.wrapUp": ["Trở về nhịp thở tự nhiên. Hãy dành một chút thời gian để cảm nhận cơ thể trước khi tiếp tục.", "Return to your usual breathing. Take a moment to notice how your body feels before moving on."],
+    "care.stepCount": ["Bước {n} / {total}", "Step {n} of {total}"],
+    "care.nextStep": ["Bước tiếp", "Next step"],
+    "care.minutes": ["{n} phút", {"one": "{n} minute", "other": "{n} minutes"}],
+    "care.seconds": ["{n} giây", {"one": "{n} second", "other": "{n} seconds"}],
+    "care.remaining": ["Còn {time}", "{time} remaining"],
+    "care.continue": ["Tiếp tục", "Resume"],
+    "care.paused": ["Đang tạm dừng", "Paused"],
+    "care.pauseBody": ["Thở tự nhiên. Bấm Tiếp tục khi bạn sẵn sàng.", "Breathe naturally. Select Resume when you are ready."],
+    "care.pause": ["Tạm dừng", "Pause"],
+    "exercise.circle.title": ["Thở theo vòng tròn", "Breathing with the circle"],
+    "exercise.circle.intro": ["Theo dõi vòng tròn lớn dần khi hít vào và nhỏ lại khi thở ra.", "Follow the circle as it grows when you inhale and shrinks when you exhale."],
+    "exercise.circle.sit": ["Ngồi thoải mái", "Sit comfortably"],
+    "exercise.circle.sitBody": ["Tựa lưng vào ghế, đặt hai chân trên sàn và thả vai. Chọn nhịp vừa sức trước khi bắt đầu.", "Lean back, put both feet on the floor, and relax your shoulders. Choose a comfortable pace before you start."],
+    "exercise.inhale": ["Hít vào", "Breathe in"],
+    "exercise.exhale": ["Thở ra", "Breathe out"],
+    "exercise.circle.inBody": ["Hít nhẹ qua mũi khi vòng tròn mở rộng. Chỉ lấy lượng hơi thấy dễ chịu.", "Breathe in gently through your nose as the circle expands. Take only as much air as feels comfortable."],
+    "exercise.circle.outBody": ["Thở nhẹ qua miệng theo vòng tròn thu nhỏ. Chuyển sang hơi tiếp theo một cách tự nhiên.", "Breathe out gently through your mouth as the circle shrinks. Let the next breath come naturally."],
+    "exercise.shoulders.title": ["Thả lỏng hai vai", "Relax your shoulders"],
+    "exercise.shoulders.intro": ["Nghỉ tay sau khi dùng máy tính hoặc ngồi học lâu.", "Take a break after working at a computer or sitting for a long time."],
+    "exercise.shoulders.rest": ["Đặt tay xuống", "Rest your hands"],
+    "exercise.shoulders.restBody": ["Tựa lưng vào ghế, đặt cẳng tay lên đùi. Cảm nhận vị trí hai vai khi bạn đang ngồi.", "Lean back and rest your forearms on your thighs. Notice where your shoulders are as you sit."],
+    "exercise.shoulders.lift": ["Nhấc vai nhẹ nhàng", "Lift your shoulders gently"],
+    "exercise.shoulders.liftBody": ["Hít vào tự nhiên và nhấc hai vai một chút về phía tai. Giữ đầu thẳng, không rướn cổ.", "Breathe in naturally and lift your shoulders slightly toward your ears. Keep your head upright without straining your neck."],
+    "exercise.shoulders.release": ["Để vai hạ xuống", "Let your shoulders drop"],
+    "exercise.shoulders.releaseBody": ["Khi thở ra, buông lỏng hai vai ngay. Để trọng lượng cánh tay tự kéo vai về vị trí dễ chịu.", "As you breathe out, relax both shoulders. Let the weight of your arms bring them back to a comfortable position."],
+    "exercise.shoulders.notice": ["Cảm nhận sự thay đổi", "Notice the change"],
+    "exercise.shoulders.noticeBody": ["Thở bình thường. So sánh cảm giác hai bên vai, rồi lặp lại động tác nếu bạn muốn.", "Breathe normally. Notice how each shoulder feels, then repeat if you like."],
+    "exercise.senses.title": ["Neo mình bằng 5 giác quan", "Grounding with five senses"],
+    "exercise.senses.intro": ["Dùng những gì bạn nhìn thấy, chạm vào và nghe được để chú ý đến xung quanh.", "Focus on your surroundings through what you can see, touch, and hear."],
+    "exercise.senses.see": ["5 điều bạn nhìn thấy", "5 things you can see"],
+    "exercise.senses.seeBody": ["Đặt chân vững trên sàn. Nhìn quanh và gọi tên năm thứ, chẳng hạn cửa sổ, cây bút hay bóng nắng.", "Plant your feet on the floor. Look around and name five things, such as a window, a pen, or a patch of sunlight."],
+    "exercise.senses.feel": ["4 điều bạn cảm nhận", "4 things you can feel"],
+    "exercise.senses.feelBody": ["Chú ý đến bốn điểm tiếp xúc như chân với sàn, tay với vải áo, lưng với ghế và gió trên da.", "Notice four sensations, such as your feet on the floor, your hand on your shirt, your back against the chair, or air on your skin."],
+    "exercise.senses.hear": ["3 âm thanh", "3 sounds"],
+    "exercise.senses.hearBody": ["Lắng nghe và phân biệt ba âm thanh ở gần hoặc ở xa.", "Listen for three distinct sounds, close by or far away."],
+    "exercise.senses.smell": ["2 mùi hương", "2 smells"],
+    "exercise.senses.smellBody": ["Nhận ra hai mùi quanh bạn nếu có. Có thể bỏ qua bước này khi khó nhận ra mùi.", "Notice two smells if you can. Skip this step if smells are hard to pick out."],
+    "exercise.senses.taste": ["1 vị", "1 taste"],
+    "exercise.senses.tasteBody": ["Để ý vị đang có trong miệng hoặc nhấp một ngụm nước. Nhìn lại căn phòng khi bạn sẵn sàng.", "Notice any taste in your mouth or take a sip of water. Look back around the room when you are ready."],
+    "exercise.belly.title": ["Thở bụng nhẹ nhàng", "Gentle belly breathing"],
+    "exercise.belly.intro": ["Đặt tay lên bụng để cảm nhận chuyển động của từng hơi thở.", "Place a hand on your belly to feel each breath move."],
+    "exercise.belly.sit": ["Tìm tư thế dễ chịu", "Find a comfortable position"],
+    "exercise.belly.sitBody": ["Ngồi tựa lưng hoặc nằm thoải mái. Đặt một tay lên bụng, tay còn lại lên ngực.", "Sit with your back supported or lie down comfortably. Put one hand on your belly and the other on your chest."],
+    "exercise.belly.inBody": ["Hít nhẹ qua mũi. Cảm nhận tay trên bụng nhô lên một chút, để vai thư giãn.", "Breathe in gently through your nose. Feel the hand on your belly rise slightly while your shoulders stay relaxed."],
+    "exercise.belly.outBody": ["Thở ra nhẹ qua miệng và cảm nhận tay trên bụng hạ xuống. Để bụng tự mềm lại.", "Breathe out gently through your mouth and feel the hand on your belly lower. Let your belly soften naturally."],
+    "exercise.hands.title": ["Nghỉ tay sau khi viết", "Rest your hands after writing"],
+    "exercise.hands.intro": ["Tập nhận ra sự khác biệt giữa lúc bàn tay đang nắm và khi được thả lỏng.", "Notice how it feels to close your hand and then let it relax."],
+    "exercise.hands.pen": ["Buông bút", "Put down your pen"],
+    "exercise.hands.penBody": ["Đặt cẳng tay lên đùi hoặc mặt bàn, cổ tay ở tư thế thoải mái.", "Rest your forearm on your thigh or the table and keep your wrist comfortable."],
+    "exercise.hands.open": ["Khép rồi mở bàn tay", "Close and open your hand"],
+    "exercise.hands.openBody": ["Khép nhẹ các ngón thành nắm tay lỏng, rồi thả ra ngay khi thở ra. Tránh siết mạnh.", "Gently curl your fingers into a loose fist, then let them go as you breathe out. Avoid squeezing hard."],
+    "exercise.hands.rest": ["Để các ngón nghỉ", "Let your fingers rest"],
+    "exercise.hands.restBody": ["Để các ngón tay tự duỗi và hơi cong tự nhiên. Cảm nhận nơi bàn tay chạm mặt bàn.", "Let your fingers extend and curve naturally. Notice where your hand touches the table."],
+    "exercise.hands.return": ["Trở lại động tác viết", "Return to writing"],
+    "exercise.hands.returnBody": ["Cử động nhẹ từng ngón. Khi cầm bút trở lại, thử giảm lực ở ngón cái và ngón trỏ.", "Move each finger gently. When you pick up the pen again, try using less pressure with your thumb and index finger."],
+    "exercise.quiet.title": ["Góc yên tĩnh của bạn", "Your quiet place"],
+    "exercise.quiet.intro": ["Hình dung một nơi quen thuộc qua màu sắc, âm thanh và cảm giác trên da.", "Picture a familiar place through its colors, sounds, and how it feels on your skin."],
+    "exercise.quiet.choose": ["Chọn một nơi", "Choose a place"],
+    "exercise.quiet.chooseBody": ["Ngồi thoải mái. Nghĩ đến một nơi bạn thấy dễ chịu, như góc đọc sách, khu vườn hoặc bờ biển.", "Sit comfortably. Think of a place you find pleasant, like a reading nook, a garden, or the beach."],
+    "exercise.quiet.look": ["Nhìn quanh trong trí tưởng tượng", "Look around in your imagination"],
+    "exercise.quiet.lookBody": ["Hình dung ánh sáng ở đó. Chọn một vật và để ý màu sắc, đường nét của nó.", "Picture the light there. Choose one object and notice its color and shape."],
+    "exercise.quiet.listen": ["Lắng nghe", "Listen"],
+    "exercise.quiet.listenBody": ["Tưởng tượng tiếng lá, tiếng sóng hoặc âm thanh quen thuộc của nơi đó.", "Imagine leaves, waves, or another sound that belongs to that place."],
+    "exercise.quiet.feel": ["Cảm nhận", "Notice what you feel"],
+    "exercise.quiet.feelBody": ["Hình dung nhiệt độ không khí và bề mặt dưới tay. Dừng ở chi tiết bạn thích.", "Imagine the air temperature and the surface under your hand. Take a moment with a detail you like."],
+    "exercise.quiet.return": ["Quay lại căn phòng", "Return to the room"],
+    "exercise.quiet.returnBody": ["Chuyển sự chú ý về bàn chân, cử động ngón tay và gọi tên một vật trước mặt.", "Bring your attention back to your feet, move your fingers, and name one object in front of you."],
+    "exercise.fingers.title": ["Thở theo năm ngón tay", "Five-finger breathing"],
+    "exercise.fingers.intro": ["Dùng bàn tay để theo nhịp thở khi bạn muốn rời mắt khỏi màn hình.", "Use your hand to follow your breath when you want to look away from the screen."],
+    "exercise.fingers.open": ["Mở bàn tay", "Open your hand"],
+    "exercise.fingers.openBody": ["Xòe nhẹ một bàn tay. Đặt ngón trỏ tay kia ở cạnh ngoài gốc ngón cái.", "Gently spread the fingers of one hand. Put the other index finger at the outside base of your thumb."],
+    "exercise.fingers.up": ["Đi lên khi hít vào", "Trace up as you breathe in"],
+    "exercise.fingers.upBody": ["Đưa ngón trỏ từ gốc lên đầu ngón cái theo nhịp hít vào tự nhiên.", "Slide your index finger from the base to the tip of your thumb as you breathe in naturally."],
+    "exercise.fingers.down": ["Đi xuống khi thở ra", "Trace down as you breathe out"],
+    "exercise.fingers.downBody": ["Lướt dọc cạnh còn lại xuống kẽ ngón khi thở ra. Điều chỉnh tốc độ ngón tay theo hơi thở.", "Trace down the other side as you breathe out. Let your breathing guide the speed of your finger."],
+    "exercise.fingers.finish": ["Tiếp tục đến ngón út", "Continue to your little finger"],
+    "exercise.fingers.finishBody": ["Lặp lại với từng ngón còn lại. Khi tới cạnh ngoài ngón út, đặt hai tay xuống và thở như bình thường.", "Repeat for each finger. When you reach the outside of your little finger, put your hands down and breathe normally."],
+    "exercise.feet.title": ["Thư giãn bàn chân", "Relax your feet"],
+    "exercise.feet.intro": ["Tạm nghỉ ngay trên ghế và cảm nhận bàn chân tiếp xúc với sàn.", "Take a short break in your chair and feel your feet make contact with the floor."],
+    "exercise.feet.ground": ["Đặt chân vững", "Put your feet on the floor"],
+    "exercise.feet.groundBody": ["Ngồi tựa lưng, để cả hai bàn chân chạm sàn. Chú ý gót chân và phần trước bàn chân.", "Sit back and let both feet touch the floor. Notice your heels and the balls of your feet."],
+    "exercise.feet.curl": ["Co rồi thả", "Curl and release"],
+    "exercise.feet.curlBody": ["Co nhẹ các ngón chân trong phạm vi dễ chịu, sau đó buông ra ngay. Vẫn thở tự nhiên.", "Curl your toes as far as feels comfortable, then release them straight away. Keep breathing naturally."],
+    "exercise.feet.rest": ["Để bàn chân nghỉ", "Let your feet rest"],
+    "exercise.feet.restBody": ["Để các ngón chân trải ra tự nhiên. Nhận biết sự khác nhau giữa hai bàn chân.", "Let your toes spread naturally. Notice any difference between the two feet."],
+    "exercise.feet.finish": ["Kết thúc", "Finish the exercise"],
+    "exercise.feet.finishBody": ["Dịch nhẹ vị trí bàn chân để tìm tư thế thoải mái rồi trở lại hoạt động của bạn.", "Shift your feet slightly to find a comfortable position, then return to what you were doing."],
+    "exercise.words.title": ["Thở cùng lời nhắc", "Breathing with short cues"],
+    "exercise.words.intro": ["Kết hợp nhịp thở với hai từ ngắn để giữ sự chú ý.", "Pair your breathing with two short words to stay focused."],
+    "exercise.words.choose": ["Chọn lời nhắc", "Choose your words"],
+    "exercise.words.chooseBody": ["Ngồi thoải mái, thả lỏng hàm và vai. Bạn có thể dùng hai từ “nhẹ” và “nhàng”.", "Sit comfortably and relax your jaw and shoulders. Try two simple words such as “soft” and “slow.”"],
+    "exercise.words.inBody": ["Hít vào êm, thầm nhắc “nhẹ”. Nếu tâm trí đi nơi khác, quay về từ này.", "Breathe in gently and silently say “soft.” If your mind wanders, return to that word."],
+    "exercise.words.outBody": ["Thở ra từ từ, thầm nhắc “nhàng”. Để vai hạ xuống tự nhiên.", "Breathe out slowly and silently say “slow.” Let your shoulders drop naturally."]
   };
   const I18N = {
     vi: Object.fromEntries(Object.entries(messages).map(([key, [vi]]) => [key, vi])),
@@ -1817,17 +2027,17 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
 </section>
 <section id="dieu-khoan" class="stack" hidden><h2 data-i18n="terms.title">Điều khoản sử dụng bản demo</h2><p class="muted" data-i18n="legal.review">Bản tiếng Anh cần được người có chuyên môn rà soát trước khi công bố.</p><div class="panel stack"><p data-i18n="terms.purpose">UMH là bản thử nghiệm học tập của Nhóm 5. Bạn có thể lưu bài viết cá nhân và dùng thử ghi chú mẫu. Biểu đồ mô tả lựa chọn trong demo và không dùng để chẩn đoán.</p><p data-i18n="terms.share">UPC tiếp nhận đăng ký qua các kênh chính thức của trường. Chia sẻ nhật ký là tùy chọn. UMH tạo tệp từ phần bạn chọn. Tệp Word tải về không được mã hóa. Bạn tự đính kèm và gửi tệp qua kênh mình chọn.</p><a href="#quyen-rieng-tu" data-i18n="legal.manageEntries">Cách lưu và xóa nhật ký</a></div></section>
 <section id="nhat-ky" class="stack" hidden>
-<div class="bk-head"><h2>Nhật ký tâm trạng</h2><div class="row"><a class="cta" href="#nhat-ky" aria-current="page">Ghi nhật ký</a><a class="secondary" href="#lich-su" id="see-history">Lịch sử &amp; biểu đồ</a></div></div>
+<div class="bk-head"><h2 data-i18n="diary.heading">Nhật ký tâm trạng</h2><div class="row"><a class="cta" href="#nhat-ky" aria-current="page" data-i18n="diary.record">Ghi nhật ký</a><a class="secondary" href="#lich-su" id="see-history" data-i18n="history.title">Lịch sử &amp; biểu đồ</a></div></div>
 <p id="write-sync-status" class="muted" role="status" hidden></p>
 <form id="entry-form">
 <div class="bk-bar">
-<button type="button" class="bk-arrow" id="bk-prev" aria-label="Ngày trước" title="Ngày trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-<label class="bk-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="written-date"></span><input name="day" id="write-day" type="date" aria-label="Ngày viết" min="0001-01-01" required></label>
-<button type="button" class="bk-arrow" id="bk-next" aria-label="Ngày sau" title="Ngày sau"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-<button class="secondary" type="button" id="today-write">Hôm nay</button>
+<button type="button" class="bk-arrow" id="bk-prev" aria-label="Ngày trước" title="Ngày trước" data-i18n-attr="aria-label:diary.previousDay;title:diary.previousDay"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<label class="bk-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="written-date"></span><input name="day" id="write-day" type="date" aria-label="Ngày viết" min="0001-01-01" required data-i18n-attr="aria-label:diary.date"></label>
+<button type="button" class="bk-arrow" id="bk-next" aria-label="Ngày sau" title="Ngày sau" data-i18n-attr="aria-label:diary.nextDay;title:diary.nextDay"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="secondary" type="button" id="today-write" data-i18n="date.today">Hôm nay</button>
 </div>
 <span class="sk-reader-status" id="book-day-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
-<div class="tools" id="bk-saved" hidden><label for="bk-list">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit">Sửa</button><button type="button" class="secondary" id="bk-delete">Xóa</button><button type="button" class="secondary" id="bk-write-more">Viết thêm</button></div>
+<div class="tools" id="bk-saved" hidden><label for="bk-list" data-i18n="diary.savedEntries">Bài đã lưu</label><select id="bk-list"></select><button type="button" class="secondary" id="bk-edit" data-i18n="diary.editShort">Sửa</button><button type="button" class="secondary" id="bk-delete" data-i18n="common.delete">Xóa</button><button type="button" class="secondary" id="bk-write-more" data-i18n="diary.more">Viết thêm</button></div>
 <div id="sk-desk"><div class="bk-cover" id="bk-cover">
 <div class="sk-cast ambient" aria-hidden="true"></div><div class="sk-cast contact" aria-hidden="true"></div><div class="sk-cast hair" aria-hidden="true"></div>
 <div class="sk-binding" aria-hidden="true">
@@ -1836,97 +2046,97 @@ html[data-i18n-pending] [data-i18n]{visibility:hidden}
 </div>
 <div class="leaf leaf-1">
   <div class="sk-page-heading">
-    <label for="note">Trang trái</label><p class="face-date"></p>
+    <label for="note" data-i18n="diary.left">Trang trái</label><p class="face-date"></p>
     <p class="face-mood" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></p>
   </div>
-  <textarea id="note" name="note" dir="ltr" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea>
+  <textarea id="note" name="note" dir="ltr" aria-label="Trang trái" spellcheck="true" placeholder=" " aria-describedby="bk-hint" data-i18n-attr="aria-label:diary.left"></textarea>
   <span class="folio" aria-hidden="true"></span>
 </div>
 <div class="leaf leaf-2">
   <div class="sk-page-heading">
-    <label for="note-right">Trang phải</label><p class="face-date"></p>
+    <label for="note-right" data-i18n="diary.right">Trang phải</label><p class="face-date"></p>
     <p class="face-mood" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></p>
   </div>
-  <textarea id="note-right" name="note-right" dir="ltr" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint"></textarea>
+  <textarea id="note-right" name="note-right" dir="ltr" aria-label="Trang phải" spellcheck="true" placeholder=" " aria-describedby="bk-hint" data-i18n-attr="aria-label:diary.right"></textarea>
   <span class="folio" aria-hidden="true"></span>
 </div>
 <div id="bk-turn" aria-hidden="true"></div></div></div>
-<div class="sk-tools" role="group" aria-label="Công cụ xem sổ">
-<button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
-<button type="button" id="zoom-reset" aria-label="Đặt lại kích thước">100%</button>
-<button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
-<button type="button" id="book-sound" aria-pressed="false" title="Âm thanh lật giấy" aria-label="Âm thanh lật giấy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sk-sound-waves" d="M16 9q3 3 0 6m2-8q5 5 0 10"/><path class="sk-muted-line" d="m16 10 4 4m0-4-4 4"/></svg></button>
-</div><p class="sk-guide"><span class="sk-guide-desktop">Kéo trang trái sang phải để xem ngày cũ, kéo trang phải sang trái để đến ngày mới hơn. Giữ Alt khi kéo trên vùng chữ đang soạn hoặc đang chọn.</span><span class="sk-guide-mobile">Kéo sang phải để xem ngày cũ, kéo sang trái để đến ngày mới hơn. Khi đang viết, kéo ở mép giấy.</span></p>
-<div class="tools bk-faces" aria-label="Lật mặt giấy trong bài"><button type="button" class="secondary" id="face-prev">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next">Mặt sau</button></div>
+<div class="sk-tools" role="group" aria-label="Công cụ xem sổ" data-i18n-attr="aria-label:diary.bookTools">
+<button type="button" title="Thu nhỏ" aria-label="Thu nhỏ" id="zoom-less" data-i18n-attr="aria-label:diary.zoomOut;title:diary.zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg></button>
+<button type="button" id="zoom-reset" aria-label="Đặt lại kích thước" data-i18n-attr="aria-label:diary.zoomReset">100%</button>
+<button type="button" title="Phóng to" aria-label="Phóng to" id="zoom-more" data-i18n-attr="aria-label:diary.zoomIn;title:diary.zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
+<button type="button" id="book-sound" aria-pressed="false" title="Âm thanh lật giấy" aria-label="Âm thanh lật giấy" hidden data-i18n-attr="aria-label:diary.sound;title:diary.sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sk-sound-waves" d="M16 9q3 3 0 6m2-8q5 5 0 10"/><path class="sk-muted-line" d="m16 10 4 4m0-4-4 4"/></svg></button>
+</div><p class="sk-guide"><span class="sk-guide-desktop" data-i18n="diary.dragDesktop">Kéo trang trái sang phải để xem ngày cũ, kéo trang phải sang trái để đến ngày mới hơn. Giữ Alt khi kéo trên vùng chữ đang soạn hoặc đang chọn.</span><span class="sk-guide-mobile" data-i18n="diary.dragMobile">Kéo sang phải để xem ngày cũ, kéo sang trái để đến ngày mới hơn. Khi đang viết, kéo ở mép giấy.</span></p>
+<div class="tools bk-faces" aria-label="Lật mặt giấy trong bài" data-i18n-attr="aria-label:diary.turnFace"><button type="button" class="secondary" id="face-prev" data-i18n="diary.front">Mặt trước</button><span id="face-number" aria-live="polite"></span><button type="button" class="secondary" id="face-next" data-i18n="diary.back">Mặt sau</button></div>
 <p id="book-feedback" class="status" role="status"></p>
-<div class="sk-extra"><fieldset><legend>Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
-<div class="bk-ideas"><h3>Điều gì tác động đến bạn?</h3><p>Chọn chủ đề để bắt đầu viết.</p>
-<div id="bk-topics"><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V19Q17 17 12 20Q7 17 3 19ZM12 6V20"/></svg>Học tập</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 19v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6m1 2q5 0 5 6"/></svg>Bạn bè</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11M5 10V21H10V15H14V21H19V10"/></svg>Gia đình</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H7L10 5 14 19 17 12H22"/></svg>Sức khỏe</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 1 12 7 16 1 26 4 20 12Z"/></svg>Tình cảm</button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21Q2 20 3 10Q11 11 12 21Q13 11 21 10Q22 20 12 21ZM8 11Q8 7 12 3Q16 7 16 11"/></svg>Bản thân</button></div></div>
-<div class="sk-actions"><p id="bk-hint">Bạn có thể để trống nếu chỉ muốn ghi cảm xúc.</p>
-<details><summary>Thử với một ghi chú mẫu</summary>
-<label class="field">Chọn câu để thêm vào bài viết<select id="suggestion"><option value="">Chọn ghi chú mẫu</option><option>Hôm nay mình có nhiều bài phải làm.</option><option>Mình vừa hoàn thành một việc đã trì hoãn.</option><option>Mình dành thời gian nghỉ giữa các buổi học.</option></select></label></details>
+<div class="sk-extra"><fieldset><legend data-i18n="diary.feelings">Bạn cảm thấy thế nào?</legend><div class="moods" id="moods"></div></fieldset>
+<div class="bk-ideas"><h3 data-i18n="diary.topics">Điều gì tác động đến bạn?</h3><p data-i18n="diary.topicsHelp">Chọn chủ đề để bắt đầu viết.</p>
+<div id="bk-topics"><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V19Q17 17 12 20Q7 17 3 19ZM12 6V20"/></svg><span data-i18n="topic.study">Học tập</span></button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 19v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8 4a3 3 0 1 0 .01 0M16 5a3 3 0 0 1 0 6m1 2q5 0 5 6"/></svg><span data-i18n="topic.friends">Bạn bè</span></button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11M5 10V21H10V15H14V21H19V10"/></svg><span data-i18n="topic.family">Gia đình</span></button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12H7L10 5 14 19 17 12H22"/></svg><span data-i18n="topic.health">Sức khỏe</span></button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 1 12 7 16 1 26 4 20 12Z"/></svg><span data-i18n="topic.relationships">Tình cảm</span></button><button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21Q2 20 3 10Q11 11 12 21Q13 11 21 10Q22 20 12 21ZM8 11Q8 7 12 3Q16 7 16 11"/></svg><span data-i18n="topic.self">Bản thân</span></button></div></div>
+<div class="sk-actions"><p id="bk-hint" data-i18n="diary.moodOnlyAllowed">Bạn có thể để trống nếu chỉ muốn ghi cảm xúc.</p>
+<details><summary data-i18n="diary.trySample">Thử với một ghi chú mẫu</summary>
+<label class="field"><span data-i18n="diary.addSample">Chọn câu để thêm vào bài viết</span><select id="suggestion"><option value="" data-i18n="diary.chooseSample">Chọn ghi chú mẫu</option><option value="diary.sampleBusy" data-i18n="diary.sampleBusy">Hôm nay mình có nhiều bài phải làm.</option><option value="diary.sampleDone" data-i18n="diary.sampleDone">Mình vừa hoàn thành một việc đã trì hoãn.</option><option value="diary.sampleBreak" data-i18n="diary.sampleBreak">Mình dành thời gian nghỉ giữa các buổi học.</option></select></label></details>
 <p id="form-warning" role="alert" class="status"></p>
-<div class="tools"><button class="secondary" type="button" id="cancel-edit" hidden>Hủy chỉnh sửa</button><button class="cta" type="submit" id="save-entry">Lưu nhật ký</button></div>
+<div class="tools"><button class="secondary" type="button" id="cancel-edit" hidden data-i18n="diary.cancelEdit">Hủy chỉnh sửa</button><button class="cta" type="submit" id="save-entry" data-i18n="diary.save">Lưu nhật ký</button></div>
 </div></div>
-<div class="bk-bottom"><p class="muted"><span id="journal-mode">Bạn đang viết ở chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.</span> <a href="#quyen-rieng-tu">Quyền riêng tư</a></p>
+<div class="bk-bottom"><p class="muted"><span id="journal-mode" data-i18n="diary.guestInitial">Bạn đang viết ở chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.</span> <a href="#quyen-rieng-tu" data-i18n="account.privacy">Quyền riêng tư</a></p>
 </div>
 </form></section>
 <section id="lich-su" class="stack" hidden>
-<h2>Lịch sử &amp; biểu đồ</h2><p class="status" id="feedback" role="status"></p>
+<h2 data-i18n="history.title">Lịch sử &amp; biểu đồ</h2><p class="status" id="feedback" role="status"></p>
 <div id="history-sync" class="tools" hidden>
   <span id="history-sync-status" class="muted" role="status"></span>
   <button id="history-sync-now" class="secondary" type="button" disabled data-i18n="sync.now">Đồng bộ ngay</button>
 </div>
-<div class="row"><a class="secondary" href="#nhat-ky">Ghi nhật ký</a><a class="cta" href="#lich-su" aria-current="page">Lịch sử &amp; biểu đồ</a></div>
+<div class="row"><a class="secondary" href="#nhat-ky" data-i18n="diary.record">Ghi nhật ký</a><a class="cta" href="#lich-su" aria-current="page" data-i18n="history.title">Lịch sử &amp; biểu đồ</a></div>
 <div class="diary-grid">
 <div class="panel stack">
-<div class="month-title"><button id="prev-month" class="secondary" aria-label="Tháng trước">‹</button><h3 id="month-label"></h3><button id="next-month" class="secondary" aria-label="Tháng sau">›</button></div>
+<div class="month-title"><button id="prev-month" class="secondary" aria-label="Tháng trước" data-i18n-attr="aria-label:history.prevMonth">‹</button><h3 id="month-label"></h3><button id="next-month" class="secondary" aria-label="Tháng sau" data-i18n-attr="aria-label:history.nextMonth">›</button></div>
 <div class="calendar" id="calendar"></div>
-<p class="calendar-note muted">Ngày có dấu chấm là ngày đã có nhật ký.</p>
-<div class="tools"><input type="date" class="date-input" aria-label="Chọn ngày xem" id="read-day"><button class="secondary" id="today-read">Hôm nay</button></div>
+<p class="calendar-note muted" data-i18n="history.dotNote">Ngày có dấu chấm là ngày đã có nhật ký.</p>
+<div class="tools"><input type="date" class="date-input" aria-label="Chọn ngày xem" id="read-day" data-i18n-attr="aria-label:history.pickDate"><button class="secondary" id="today-read" data-i18n="date.today">Hôm nay</button></div>
 </div>
-<div class="day-summary stack"><div id="day-panel" class="panel stack"><h3 aria-live="polite" id="day-label"></h3><div id="entries"></div><div><button class="cta" id="add-day">Viết cho ngày này</button></div></div>
-<figure class="panel chart"><div><h3>Cảm xúc trong tuần</h3><p id="week-dates" class="muted"></p></div><div id="plot"></div><figcaption>Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.</figcaption></figure></div></div>
-<details class="panel"><summary>Nhật ký mẫu và các lần thử trước đây</summary><div id="old-samples"></div><p class="muted">Các mục mẫu được tách khỏi lịch và biểu đồ cá nhân.</p></details>
+<div class="day-summary stack"><div id="day-panel" class="panel stack"><h3 aria-live="polite" id="day-label"></h3><div id="entries"></div><div><button class="cta" id="add-day" data-i18n="history.writeOnDate">Viết cho ngày này</button></div></div>
+<figure class="panel chart"><div><h3 data-i18n="history.weekMood">Cảm xúc trong tuần</h3><p id="week-dates" class="muted"></p></div><div id="plot"></div><figcaption data-i18n="history.weekHelp">Mỗi ngày hiển thị cảm xúc của lần ghi cuối cùng. Ngày chưa ghi để trống. Mức 1 là rất buồn, mức 5 là rất vui.</figcaption></figure></div></div>
+<details class="panel"><summary data-i18n="history.samples">Nhật ký mẫu và các lần thử trước đây</summary><div id="old-samples"></div><p class="muted" data-i18n="history.samplesHelp">Các mục mẫu được tách khỏi lịch và biểu đồ cá nhân.</p></details>
 <section class="panel stack" aria-labelledby="export-heading">
-  <h3 id="export-heading">Tải xuống</h3>
-  <h4>Biểu đồ tâm trạng từ trước đến nay</h4>
+  <h3 id="export-heading" data-i18n="export.download">Tải xuống</h3>
+  <h4 data-i18n="export.fullChart">Biểu đồ tâm trạng từ trước đến nay</h4>
   <figure class="chart" id="export-chart" hidden><div id="export-plot"></div><figcaption id="export-method"></figcaption></figure>
   <div class="tools">
-    <button type="button" class="secondary" id="export-png" disabled>Tải biểu đồ PNG</button>
-    <button type="button" class="cta" id="export-word" disabled>Tải bản Word</button>
+    <button type="button" class="secondary" id="export-png" disabled data-i18n="export.png">Tải biểu đồ PNG</button>
+    <button type="button" class="cta" id="export-word" disabled data-i18n="export.word">Tải bản Word</button>
   </div>
-  <label class="account-check" id="export-notes-label" hidden><input type="checkbox" id="export-notes"> Kèm nội dung nhật ký trong bản Word</label>
-  <p class="muted" id="export-word-note">Bản Word chứa biểu đồ và số liệu tổng quan. Tệp tải về không được mã hóa.</p>
+  <label class="account-check" id="export-notes-label" hidden><input type="checkbox" id="export-notes"> <span data-i18n="export.includeNotes">Kèm nội dung nhật ký trong bản Word</span></label>
+  <p class="muted" id="export-word-note" data-i18n="export.wordInfo">Bản Word chứa biểu đồ và số liệu tổng quan. Tệp tải về không được mã hóa.</p>
   <p id="export-status" role="status" aria-live="polite"></p>
 </section>
 </section>
 <section id="tu-cham-soc" class="stack" hidden>
 <div class="care-intro">
-<div class="stack"><h2>Chăm sóc bản thân</h2>
-<p>Giữa hai tiết học, bạn có thể thử một nhịp thở nhẹ, thả lỏng vai hoặc lắng nghe âm thanh quanh mình.</p>
-<a class="cta" href="#bai-tho">Thử thở theo vòng tròn</a></div>
+<div class="stack"><h2 data-i18n="nav.care">Chăm sóc bản thân</h2>
+<p data-i18n="care.intro">Giữa hai tiết học, bạn có thể thử một nhịp thở nhẹ, thả lỏng vai hoặc lắng nghe âm thanh quanh mình.</p>
+<a class="cta" href="#bai-tho" data-i18n="care.tryCircle">Thử thở theo vòng tròn</a></div>
 </div>
-<div id="care-filters" class="tools" role="group" aria-label="Lọc nhóm bài tập"></div>
+<div id="care-filters" class="tools" role="group" aria-label="Lọc nhóm bài tập" data-i18n-attr="aria-label:care.filter"></div>
 <div id="care-list"></div>
 </section>
 <section id="practice" class="stack" hidden>
-<div><a href="#tu-cham-soc" class="home-link">Danh sách bài tập</a></div>
+<div><a href="#tu-cham-soc" class="home-link" data-i18n="care.exerciseList">Danh sách bài tập</a></div>
 <h2 id="practice-name"></h2>
 <div class="practice-layout">
 <div class="trainer stack">
 <div id="pace-settings" class="tools">
-<label>Nhịp <select id="pace"><option value="3">3 giây mỗi thì</option><option value="4">4 giây mỗi thì</option><option value="5">5 giây mỗi thì</option></select></label>
-<label>Thời lượng <select id="length"><option value="60">1 phút</option><option value="120">2 phút</option><option value="300">5 phút</option></select></label>
+<label><span data-i18n="care.pace">Nhịp</span> <select id="pace"><option value="3" data-i18n="care.seconds3">3 giây mỗi thì</option><option value="4" data-i18n="care.seconds4">4 giây mỗi thì</option><option value="5" data-i18n="care.seconds5">5 giây mỗi thì</option></select></label>
+<label><span data-i18n="care.duration">Thời lượng</span> <select id="length"><option value="60" data-i18n="care.minute1">1 phút</option><option value="120" data-i18n="care.minute2">2 phút</option><option value="300" data-i18n="care.minute5">5 phút</option></select></label>
 </div>
 <div id="breath-orb" hidden><div id="pulse"></div><strong id="seconds"></strong></div>
 <div id="step-index"></div>
 <div class="stack" aria-live="polite" aria-atomic="true"><h3 id="cue-title"></h3><p id="cue-body"></p></div>
-<progress id="practice-progress" value="0" max="1" aria-label="Tiến độ bài tập"></progress>
-<div class="tools"><button class="secondary" id="back-step">Bước trước</button><button class="cta" id="advance">Bắt đầu</button><button class="secondary" id="restart">Tập lại</button></div>
-<a href="#nhat-ky" id="after-practice" hidden>Ghi lại cảm xúc sau khi tập</a>
+<progress id="practice-progress" value="0" max="1" aria-label="Tiến độ bài tập" data-i18n-attr="aria-label:care.progress"></progress>
+<div class="tools"><button class="secondary" id="back-step" data-i18n="care.prevStep">Bước trước</button><button class="cta" id="advance" data-i18n="care.start">Bắt đầu</button><button class="secondary" id="restart" data-i18n="care.restart">Tập lại</button></div>
+<a href="#nhat-ky" id="after-practice" hidden data-i18n="care.writeAfter">Ghi lại cảm xúc sau khi tập</a>
 </div>
-<aside class="panel stack"><h3>Hướng dẫn từng bước</h3><ol id="instructions" class="steps"></ol>
+<aside class="panel stack"><h3 data-i18n="care.stepGuide">Hướng dẫn từng bước</h3><ol id="instructions" class="steps"></ol>
 <p id="comfort" class="muted"></p><a id="care-source" target="_blank" rel="noopener noreferrer"></a></aside>
 </div>
 </section>
@@ -2102,7 +2312,8 @@ for(const button of document.querySelectorAll('[data-language]')){
   button.addEventListener('click',()=>i18n.setLanguage(button.dataset.language));
 }
 'use strict';
-const moods=['Rất buồn','Hơi buồn','Bình thường','Khá vui','Rất vui'];
+const moodKeys=['mood.verySad','mood.somewhatSad','mood.neutral','mood.somewhatHappy','mood.veryHappy'];
+let moods=moodKeys.map(key=>t(key));
 const bookMoodMouths=['M7 16q5-5 10 0','M8 15q4-3 8 0','M8 14h8','M8 13q4 5 8 0','M7 12h10q-1 5-5 5t-5-5z'];
 const faceColors=['#5b557d','#485f80','#715219','#3d6b57','#285644'];
 function drawFace(index){
@@ -2114,10 +2325,11 @@ function drawFace(index){
   return face;
 }
 const samples=[
-  {mood:2,note:'Một buổi học nhiều việc.',label:'Mẫu 1'},
-  {mood:3,note:'Đã sắp xếp lại việc cần làm.',label:'Mẫu 2'},
-  {mood:4,note:'Có thời gian nghỉ giữa buổi.',label:'Mẫu 3'}
+  {mood:2,note:'sample.note1',label:'sample.label1'},
+  {mood:3,note:'sample.note2',label:'sample.label2'},
+  {mood:4,note:'sample.note3',label:'sample.label3'}
 ];
+const sampleEntries=()=>samples.map(item=>({...item,note:t(item.note),label:t(item.label)}));
 const key='umh-demo-journal-v1';
 const sections=Array.from(document.querySelectorAll('main > section'));
 const byId=id=>document.getElementById(id);
@@ -2224,7 +2436,7 @@ function showFace(index,focus=false){
     input.scrollTop=0;
   });
   activePage=faceInputs[index%2];
-  byId('face-number').textContent='Mặt '+(index+1);
+  i18n.write(byId('face-number'),'diary.face',{n:index+1});
   byId('face-prev').disabled=index===0;
   byId('face-next').disabled=readingEntry?index+1>=faces.length:index+1>=Math.max(2,faces.findLastIndex(Boolean)+2);
   if(focus){
@@ -2316,10 +2528,11 @@ const dateLocales={
   'en-US':['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 };
 let dateFormat,clock,dayFormat,monthFormat,shortDayFormat,upcDateLabel,calendarLabels;
-function formatDates(locale){
-  const language=Object.hasOwn(dateLocales,locale)?locale:'vi-VN';
-  dateFormat=new Intl.DateTimeFormat(language,{dateStyle:'short',timeStyle:'short'});
-  clock=new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit'});
+function formatDates(region=i18n.locale()){
+  const language=i18n.locale();
+  const numericLocale=Object.hasOwn(dateLocales,region)?region:language;
+  dateFormat=new Intl.DateTimeFormat(numericLocale,{dateStyle:'short',timeStyle:'short'});
+  clock=new Intl.DateTimeFormat(numericLocale,{hour:'2-digit',minute:'2-digit'});
   dayFormat=new Intl.DateTimeFormat(language,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   monthFormat=new Intl.DateTimeFormat(language,{month:'long',year:'numeric'});
   shortDayFormat=new Intl.DateTimeFormat(language,{day:'numeric',month:'numeric'});
@@ -2369,7 +2582,7 @@ function initDraft(day,item=null,forceWrite=false){
   loadBookText(item);
   if(item)form.elements.mood.value=String(item.mood);
   showWrittenDate();
-  byId('save-entry').textContent=item?'Lưu thay đổi':'Lưu nhật ký';
+  i18n.write(byId('save-entry'),item?'diary.saveEdit':'diary.save');
   byId('cancel-edit').hidden=!item;
   i18n.write(byId('form-warning'),'');
 }
@@ -2384,11 +2597,13 @@ function element(name,text){
   node.textContent=text;
   return node;
 }
-moods.forEach((name,index)=>{
+moodKeys.forEach((key,index)=>{
   const label=element('label','');
   const input=document.createElement('input');
   Object.assign(input,{type:'radio',name:'mood',value:String(index+1),required:true});
-  label.append(input,drawFace(index),document.createTextNode(name));
+  const description=element('span','');
+  i18n.write(description,key);
+  label.append(input,drawFace(index),description);
   document.querySelector('#moods').append(label);
 });
 function action(text,handler){
@@ -2435,7 +2650,7 @@ function calendarView(days){
     const cell=action(first.getDate(),()=>openBookDay(day));
     cell.className=count?'written':'';
     cell.disabled=day>today;
-    cell.setAttribute('aria-label',dayFormat.format(first)+' · '+count+' bài');
+    cell.setAttribute('aria-label',dayFormat.format(first)+' · '+t('history.entryCount',{n:count}));
     cell.setAttribute('aria-pressed',String(day===selected));
     if(day===today)cell.setAttribute('aria-current','date');
     calendar.append(cell);
@@ -2472,8 +2687,13 @@ function showWeek(days){
     previous={x,y};
   }
   byId('week-dates').textContent=upcDate(monday)+' – '+upcDate(plusDays(monday,6));
-  if(!descriptions.length){byId('plot').innerHTML='<p class="week-empty">Tuần này chưa có nhật ký. Chọn ngày thuộc tuần khác hoặc viết nhật ký để xem biểu đồ.</p>';return;}
-  byId('plot').innerHTML='<svg viewBox="0 0 590 240" role="group" font-size="19" fill="#27493d" aria-label="'+(descriptions.join(', ')||'Tuần này chưa có bài viết')+'">'+chart+'</svg>';
+  if(!descriptions.length){
+    const empty=element('p',t('history.emptyWeek'));
+    empty.className='week-empty';
+    byId('plot').replaceChildren(empty);
+    return;
+  }
+  byId('plot').innerHTML='<svg viewBox="0 0 590 240" role="group" font-size="19" fill="#27493d" aria-label="'+(descriptions.join(', '))+'">'+chart+'</svg>';
 }
 async function removeEntry(item){
   if(!confirm(t('diary.deleteConfirm')))return;
@@ -2511,23 +2731,23 @@ function renderHistory(){
     mood.className='tools';
     mood.append(drawFace(item.mood-1),element('strong',moods[item.mood-1]));
     const time=element('span',clock.format(item.time));
-    time.title='Tạo lúc '+dateFormat.format(item.time);
+    time.title=t('diary.createdAt',{time:dateFormat.format(item.time)});
     line.append(mood,time);
-    const prose=element('p',item.note||'Chỉ ghi tâm trạng.');
+    const prose=element('p',item.note||t('diary.noNote'));
     prose.className='prose';
     const actions=element('div','');
     actions.className='tools';
-    const remove=action('Xóa',()=>removeEntry(item));
+    const remove=action(t('common.delete'),()=>removeEntry(item));
     remove.classList.add('remove');
-    actions.append(action('Chỉnh sửa',()=>startWriting(item.day,item)),remove);
+    actions.append(action(t('diary.editEntry'),()=>startWriting(item.day,item)),remove);
     article.append(line);
-    if(item.conflict)article.append(element('p','Bản chỉnh sửa từ thiết bị khác'));
+    if(item.conflict)article.append(element('p',t('diary.conflict')));
     article.append(prose,actions);
     list.append(article);
   }
   const old=byId('old-samples');
   old.replaceChildren();
-  for(const item of samples)old.append(element('p',item.label+' · '+moods[item.mood-1]+' — '+item.note));
+  for(const item of sampleEntries())old.append(element('p',item.label+' · '+moods[item.mood-1]+' — '+item.note));
   try{
     const legacy=member?[]:JSON.parse(localStorage.getItem(key)||'[]');
     if(Array.isArray(legacy))for(const item of legacy){
@@ -2537,62 +2757,62 @@ function renderHistory(){
 }
 
 const careSources={
-  nhs:['NHS · Thở nhẹ nhàng','https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/'],
-  relax:['Royal National Orthopaedic Hospital · Thư giãn','https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/relaxation-techniques-pain-management'],
-  hand:['Sherwood Forest Hospitals · Thở theo ngón tay (PDF)','https://www.sfh-tr.nhs.uk/media/o3fpizwx/breathing-exercises-leaflet.pdf'],
-  ground:['NHS inform · Trở về hiện tại','https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/'],
-  word:['Cambridge University Hospitals · Thở và thư giãn','https://www.cuh.nhs.uk/patient-information/introduction-to-relaxation/']
+  nhs:['care.sourceNhs','https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/'],
+  relax:['care.sourceOrthopedic','https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/relaxation-techniques-pain-management'],
+  hand:['care.sourceSherwood','https://www.sfh-tr.nhs.uk/media/o3fpizwx/breathing-exercises-leaflet.pdf'],
+  ground:['care.sourceInform','https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/'],
+  word:['care.sourceCambridge','https://www.cuh.nhs.uk/patient-information/introduction-to-relaxation/']
 };
 const categories=[
-  ['Hít thở','#ddf2e8','#145b49','M3 8h11a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M3 16h10a3 3 0 1 1-3 3'],
-  ['Thả lỏng cơ','#fff0d9','#784a18','M12 3v3M4 7l2 2M20 7l-2 2M2 17h20M5 17a7 7 0 0 1 14 0M6 21h12'],
-  ['Về hiện tại','#eeeafb','#594085','M12 21C4 17 2 12 3 6q7 1 9 8Q14 7 21 6q1 10-9 15ZM9 7l3-5 3 5']
+  ['care.breathing','#ddf2e8','#145b49','M3 8h11a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M3 16h10a3 3 0 1 1-3 3'],
+  ['care.relax','#fff0d9','#784a18','M12 3v3M4 7l2 2M20 7l-2 2M2 17h20M5 17a7 7 0 0 1 14 0M6 21h12'],
+  ['care.ground','#eeeafb','#594085','M12 21C4 17 2 12 3 6q7 1 9 8Q14 7 21 6q1 10-9 15ZM9 7l3-5 3 5']
 ];
 const exercises=[
-  {id:'bai-tho',group:0,title:'Thở theo vòng tròn',intro:'Theo dõi vòng tròn lớn dần khi hít vào và nhỏ lại khi thở ra.',source:'nhs',paced:true,steps:[
-    ['Ngồi thoải mái','Tựa lưng vào ghế, đặt hai chân trên sàn và thả vai. Chọn nhịp vừa sức trước khi bắt đầu.'],
-    ['Hít vào','Hít nhẹ qua mũi khi vòng tròn mở rộng. Chỉ lấy lượng hơi thấy dễ chịu.'],
-    ['Thở ra','Thở nhẹ qua miệng theo vòng tròn thu nhỏ. Chuyển sang hơi tiếp theo một cách tự nhiên.']]},
-  {id:'bai-vai',group:1,title:'Thả lỏng hai vai',intro:'Nghỉ tay sau khi dùng máy tính hoặc ngồi học lâu.',source:'relax',steps:[
-    ['Đặt tay xuống','Tựa lưng vào ghế, đặt cẳng tay lên đùi. Cảm nhận vị trí hai vai khi bạn đang ngồi.'],
-    ['Nhấc vai nhẹ nhàng','Hít vào tự nhiên và nhấc hai vai một chút về phía tai. Giữ đầu thẳng, không rướn cổ.'],
-    ['Để vai hạ xuống','Khi thở ra, buông lỏng hai vai ngay. Để trọng lượng cánh tay tự kéo vai về vị trí dễ chịu.'],
-    ['Cảm nhận sự thay đổi','Thở bình thường. So sánh cảm giác hai bên vai, rồi lặp lại động tác nếu bạn muốn.']]},
-  {id:'bai-giac-quan',group:2,title:'Neo mình bằng 5 giác quan',intro:'Dùng những gì bạn nhìn thấy, chạm vào và nghe được để chú ý đến xung quanh.',source:'ground',steps:[
-    ['5 điều bạn nhìn thấy','Đặt chân vững trên sàn. Nhìn quanh và gọi tên năm thứ, chẳng hạn cửa sổ, cây bút hay bóng nắng.'],
-    ['4 điều bạn cảm nhận','Chú ý đến bốn điểm tiếp xúc như chân với sàn, tay với vải áo, lưng với ghế và gió trên da.'],
-    ['3 âm thanh','Lắng nghe và phân biệt ba âm thanh ở gần hoặc ở xa.'],
-    ['2 mùi hương','Nhận ra hai mùi quanh bạn nếu có. Có thể bỏ qua bước này khi khó nhận ra mùi.'],
-    ['1 vị','Để ý vị đang có trong miệng hoặc nhấp một ngụm nước. Nhìn lại căn phòng khi bạn sẵn sàng.']]},
-  {id:'bai-tho-bung',group:0,title:'Thở bụng nhẹ nhàng',intro:'Đặt tay lên bụng để cảm nhận chuyển động của từng hơi thở.',source:'relax',paced:true,steps:[
-    ['Tìm tư thế dễ chịu','Ngồi tựa lưng hoặc nằm thoải mái. Đặt một tay lên bụng, tay còn lại lên ngực.'],
-    ['Hít vào','Hít nhẹ qua mũi. Cảm nhận tay trên bụng nhô lên một chút, để vai thư giãn.'],
-    ['Thở ra','Thở ra nhẹ qua miệng và cảm nhận tay trên bụng hạ xuống. Để bụng tự mềm lại.']]},
-  {id:'bai-tay',group:1,title:'Nghỉ tay sau khi viết',intro:'Tập nhận ra sự khác biệt giữa lúc bàn tay đang nắm và khi được thả lỏng.',source:'relax',steps:[
-    ['Buông bút','Đặt cẳng tay lên đùi hoặc mặt bàn, cổ tay ở tư thế thoải mái.'],
-    ['Khép rồi mở bàn tay','Khép nhẹ các ngón thành nắm tay lỏng, rồi thả ra ngay khi thở ra. Tránh siết mạnh.'],
-    ['Để các ngón nghỉ','Để các ngón tay tự duỗi và hơi cong tự nhiên. Cảm nhận nơi bàn tay chạm mặt bàn.'],
-    ['Trở lại động tác viết','Cử động nhẹ từng ngón. Khi cầm bút trở lại, thử giảm lực ở ngón cái và ngón trỏ.']]},
-  {id:'bai-hinh-dung',group:2,title:'Góc yên tĩnh của bạn',intro:'Hình dung một nơi quen thuộc qua màu sắc, âm thanh và cảm giác trên da.',source:'relax',steps:[
-    ['Chọn một nơi','Ngồi thoải mái. Nghĩ đến một nơi bạn thấy dễ chịu, như góc đọc sách, khu vườn hoặc bờ biển.'],
-    ['Nhìn quanh trong trí tưởng tượng','Hình dung ánh sáng ở đó. Chọn một vật và để ý màu sắc, đường nét của nó.'],
-    ['Lắng nghe','Tưởng tượng tiếng lá, tiếng sóng hoặc âm thanh quen thuộc của nơi đó.'],
-    ['Cảm nhận','Hình dung nhiệt độ không khí và bề mặt dưới tay. Dừng ở chi tiết bạn thích.'],
-    ['Quay lại căn phòng','Chuyển sự chú ý về bàn chân, cử động ngón tay và gọi tên một vật trước mặt.']]},
-  {id:'bai-ngon-tay',group:0,title:'Thở theo năm ngón tay',intro:'Dùng bàn tay để theo nhịp thở khi bạn muốn rời mắt khỏi màn hình.',source:'hand',steps:[
-    ['Mở bàn tay','Xòe nhẹ một bàn tay. Đặt ngón trỏ tay kia ở cạnh ngoài gốc ngón cái.'],
-    ['Đi lên khi hít vào','Đưa ngón trỏ từ gốc lên đầu ngón cái theo nhịp hít vào tự nhiên.'],
-    ['Đi xuống khi thở ra','Lướt dọc cạnh còn lại xuống kẽ ngón khi thở ra. Điều chỉnh tốc độ ngón tay theo hơi thở.'],
-    ['Tiếp tục đến ngón út','Lặp lại với từng ngón còn lại. Khi tới cạnh ngoài ngón út, đặt hai tay xuống và thở như bình thường.']]},
-  {id:'bai-chan',group:1,title:'Thư giãn bàn chân',intro:'Tạm nghỉ ngay trên ghế và cảm nhận bàn chân tiếp xúc với sàn.',source:'relax',steps:[
-    ['Đặt chân vững','Ngồi tựa lưng, để cả hai bàn chân chạm sàn. Chú ý gót chân và phần trước bàn chân.'],
-    ['Co rồi thả','Co nhẹ các ngón chân trong phạm vi dễ chịu, sau đó buông ra ngay. Vẫn thở tự nhiên.'],
-    ['Để bàn chân nghỉ','Để các ngón chân trải ra tự nhiên. Nhận biết sự khác nhau giữa hai bàn chân.'],
-    ['Kết thúc','Dịch nhẹ vị trí bàn chân để tìm tư thế thoải mái rồi trở lại hoạt động của bạn.']]},
-  {id:'bai-tho-tu',group:0,title:'Thở cùng lời nhắc',intro:'Kết hợp nhịp thở với hai từ ngắn để giữ sự chú ý.',source:'word',paced:true,steps:[
-    ['Chọn lời nhắc','Ngồi thoải mái, thả lỏng hàm và vai. Bạn có thể dùng hai từ “nhẹ” và “nhàng”.'],
-    ['Hít vào','Hít vào êm, thầm nhắc “nhẹ”. Nếu tâm trí đi nơi khác, quay về từ này.'],
-    ['Thở ra','Thở ra từ từ, thầm nhắc “nhàng”. Để vai hạ xuống tự nhiên.']]}
+  {id:'bai-tho',group:0,title:'exercise.circle.title',intro:'exercise.circle.intro',source:'nhs',paced:true,steps:[
+    ['exercise.circle.sit','exercise.circle.sitBody'],
+    ['exercise.inhale','exercise.circle.inBody'],
+    ['exercise.exhale','exercise.circle.outBody']]},
+  {id:'bai-vai',group:1,title:'exercise.shoulders.title',intro:'exercise.shoulders.intro',source:'relax',steps:[
+    ['exercise.shoulders.rest','exercise.shoulders.restBody'],
+    ['exercise.shoulders.lift','exercise.shoulders.liftBody'],
+    ['exercise.shoulders.release','exercise.shoulders.releaseBody'],
+    ['exercise.shoulders.notice','exercise.shoulders.noticeBody']]},
+  {id:'bai-giac-quan',group:2,title:'exercise.senses.title',intro:'exercise.senses.intro',source:'ground',steps:[
+    ['exercise.senses.see','exercise.senses.seeBody'],
+    ['exercise.senses.feel','exercise.senses.feelBody'],
+    ['exercise.senses.hear','exercise.senses.hearBody'],
+    ['exercise.senses.smell','exercise.senses.smellBody'],
+    ['exercise.senses.taste','exercise.senses.tasteBody']]},
+  {id:'bai-tho-bung',group:0,title:'exercise.belly.title',intro:'exercise.belly.intro',source:'relax',paced:true,steps:[
+    ['exercise.belly.sit','exercise.belly.sitBody'],
+    ['exercise.inhale','exercise.belly.inBody'],
+    ['exercise.exhale','exercise.belly.outBody']]},
+  {id:'bai-tay',group:1,title:'exercise.hands.title',intro:'exercise.hands.intro',source:'relax',steps:[
+    ['exercise.hands.pen','exercise.hands.penBody'],
+    ['exercise.hands.open','exercise.hands.openBody'],
+    ['exercise.hands.rest','exercise.hands.restBody'],
+    ['exercise.hands.return','exercise.hands.returnBody']]},
+  {id:'bai-hinh-dung',group:2,title:'exercise.quiet.title',intro:'exercise.quiet.intro',source:'relax',steps:[
+    ['exercise.quiet.choose','exercise.quiet.chooseBody'],
+    ['exercise.quiet.look','exercise.quiet.lookBody'],
+    ['exercise.quiet.listen','exercise.quiet.listenBody'],
+    ['exercise.quiet.feel','exercise.quiet.feelBody'],
+    ['exercise.quiet.return','exercise.quiet.returnBody']]},
+  {id:'bai-ngon-tay',group:0,title:'exercise.fingers.title',intro:'exercise.fingers.intro',source:'hand',steps:[
+    ['exercise.fingers.open','exercise.fingers.openBody'],
+    ['exercise.fingers.up','exercise.fingers.upBody'],
+    ['exercise.fingers.down','exercise.fingers.downBody'],
+    ['exercise.fingers.finish','exercise.fingers.finishBody']]},
+  {id:'bai-chan',group:1,title:'exercise.feet.title',intro:'exercise.feet.intro',source:'relax',steps:[
+    ['exercise.feet.ground','exercise.feet.groundBody'],
+    ['exercise.feet.curl','exercise.feet.curlBody'],
+    ['exercise.feet.rest','exercise.feet.restBody'],
+    ['exercise.feet.finish','exercise.feet.finishBody']]},
+  {id:'bai-tho-tu',group:0,title:'exercise.words.title',intro:'exercise.words.intro',source:'word',paced:true,steps:[
+    ['exercise.words.choose','exercise.words.chooseBody'],
+    ['exercise.inhale','exercise.words.inBody'],
+    ['exercise.exhale','exercise.words.outBody']]}
 ];
 const practice=byId('practice');
 const careList=byId('care-list');
@@ -2623,23 +2843,24 @@ function filterCare(group){
     const tag=element('div','');
     tag.className='kind';
     tag.innerHTML='<span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+categories[item.group][3]+'"/></svg></span>';
-    tag.append(categories[item.group][0]);
-    const mode=element('span',item.paced?'Tập theo nhịp':('Xem '+item.steps.length+' bước'));
+    tag.append(t(categories[item.group][0]));
+    const mode=element('span',t(item.paced?'care.paced':'care.steps',{n:item.steps.length}));
     mode.className='mode';
-    link.append(tag,element('h3',item.title),element('p',item.intro),mode);
+    link.append(tag,element('h3',t(item.title)),element('p',t(item.intro)),mode);
     careList.append(link);
   }
 }
-['Tất cả',...categories.map(c=>c[0])].forEach((label,i)=>{
-  const button=action(label,()=>filterCare(i-1));
+['care.all',...categories.map(c=>c[0])].forEach((key,i)=>{
+  const button=action('',()=>filterCare(i-1));
+  i18n.write(button,key);
   button.value=String(i-1);
   byId('care-filters').append(button);
 });
 filterCare(-1);
 function cue(index,title,body){
   step=index;
-  byId('cue-title').textContent=title;
-  byId('cue-body').textContent=body;
+  i18n.write(byId('cue-title'),title);
+  i18n.write(byId('cue-body'),body);
   Array.from(byId('instructions').children).forEach((li,i)=>{
     if(i===index)li.setAttribute('aria-current','step');
     else li.removeAttribute('aria-current');
@@ -2658,51 +2879,54 @@ function resetPractice(){
   byId('breath-orb').hidden=!exercise.paced;
   byId('seconds').textContent='';
   pulse.style.transform='scale(.6)';
-  byId('step-index').textContent=exercise.paced?'Chọn nhịp bạn thấy thoải mái':'Tự chuyển bước khi sẵn sàng';
-  cue(-1,'Chuẩn bị',exercise.paced?exercise.steps[0][1]:exercise.intro);
+  i18n.write(byId('step-index'),exercise.paced?'care.comfortPace':'care.advanceWhenReady');
+  cue(-1,'care.prepare',exercise.paced?exercise.steps[0][1]:exercise.intro);
   byId('back-step').hidden=byId('restart').hidden=byId('after-practice').hidden=true;
-  advance.textContent='Bắt đầu';
+  i18n.write(advance,'care.start');
   progress.value=0;
 }
-function openPractice(item){
-  exercise=item;
+function renderPractice(item){
   setTheme(practice,item.group);
-  byId('practice-name').textContent=item.title;
+  i18n.write(byId('practice-name'),item.title);
   const list=byId('instructions');
   list.replaceChildren();
   for(const [title,body] of item.steps){
     const li=element('li','');
-    li.append(element('strong',title+'. '),body);
+    const label=element('strong',t(title)+'. ');
+    li.append(label,t(body));
+    if(list.children.length===step)li.setAttribute('aria-current','step');
     list.append(li);
   }
-  byId('comfort').textContent=[
-    'Thở theo mức dễ chịu, không cố hít sâu hoặc nín thở. Nếu chóng mặt hay khó chịu, hãy dừng và trở lại nhịp tự nhiên.',
-    'Giữ nhịp thở tự nhiên. Bỏ qua vùng bị đau hoặc chấn thương và dừng nếu thấy khó chịu.',
-    'Bạn có thể mở mắt, bỏ qua bất kỳ bước nào hoặc dừng lại khi muốn.'
-  ][item.group];
+  i18n.write(byId('comfort'),['care.safetyBreathing','care.safetyRelax','care.safetyGround'][item.group]);
   const source=byId('care-source');
-  [source.textContent,source.href]=careSources[item.source];
+  const [sourceKey,href]=careSources[item.source];
+  i18n.write(source,sourceKey);
+  source.href=href;
+}
+function openPractice(item){
+  exercise=item;
   resetPractice();
+  renderPractice(item);
 }
 function finishPractice(){
   stopClock();
   state='done';
   progress.value=1;
   byId('breath-orb').hidden=byId('pace-settings').hidden=byId('back-step').hidden=byId('restart').hidden=true;
-  byId('step-index').textContent='Hoàn thành';
-  cue(-1,'Bạn cảm thấy thế nào?','Trở về nhịp thở tự nhiên. Hãy dành một chút thời gian để cảm nhận cơ thể trước khi tiếp tục.');
-  advance.textContent='Tập lại';
+  i18n.write(byId('step-index'),'care.finished');
+  cue(-1,'diary.feelings','care.wrapUp');
+  i18n.write(advance,'care.restart');
   byId('after-practice').hidden=false;
 }
 function manualStep(index){
   if(index>=exercise.steps.length)return finishPractice();
   state='manual';
   cue(index,...exercise.steps[index]);
-  byId('step-index').textContent='Bước '+(index+1)+' / '+exercise.steps.length;
+  i18n.write(byId('step-index'),'care.stepCount',{n:index+1,total:exercise.steps.length});
   progress.value=(index+1)/exercise.steps.length;
   byId('back-step').hidden=index===0;
   byId('restart').hidden=false;
-  advance.textContent=index===exercise.steps.length-1?'Hoàn thành':'Bước tiếp';
+  i18n.write(advance,index===exercise.steps.length-1?'care.done':'care.nextStep');
 }
 function updateDurations(){
   const cycle=Number(pace.value)*2;
@@ -2710,7 +2934,11 @@ function updateDurations(){
     const duration=Math.floor(minutes*60/cycle)*cycle;
     const option=lengthChoice.options[i];
     option.value=String(duration);
-    option.textContent=duration%60===0?minutes+' phút':(duration>=60?Math.floor(duration/60)+' phút ':'')+(duration%60)+' giây';
+    i18n.write(option,'');
+    const parts=[];
+    if(duration>=60)parts.push(t('care.minutes',{n:Math.floor(duration/60)}));
+    if(duration%60)parts.push(t('care.seconds',{n:duration%60}));
+    option.textContent=parts.join(' ');
   }
 }
 pace.onchange=updateDurations;
@@ -2725,7 +2953,7 @@ function tickCare(){
   const index=inhale?1:2;
   if(step!==index)cue(index,...exercise.steps[index]);
   const remaining=Math.ceil(duration-seconds);
-  byId('step-index').textContent='Còn '+Math.floor(remaining/60)+':'+pad(remaining%60);
+  i18n.write(byId('step-index'),'care.remaining',{time:Math.floor(remaining/60)+':'+pad(remaining%60)});
   byId('seconds').textContent=Math.ceil(Math.min(period-part,duration-seconds));
   pulse.style.transform='scale('+(.6+.4*(inhale?part/period:1-part/period))+')';
   progress.value=seconds/duration;
@@ -2735,9 +2963,9 @@ function pauseCare(){
   elapsed=performance.now()-started;
   stopClock();
   state='paused';
-  advance.textContent='Tiếp tục';
+  i18n.write(advance,'care.continue');
   byId('seconds').textContent='';
-  cue(-1,'Đang tạm dừng','Thở tự nhiên. Bấm Tiếp tục khi bạn sẵn sàng.');
+  cue(-1,'care.paused','care.pauseBody');
 }
 advance.onclick=()=>{
   if(state==='done')return resetPractice();
@@ -2745,7 +2973,7 @@ advance.onclick=()=>{
   if(state==='running')return pauseCare();
   state='running';
   started=performance.now()-elapsed;
-  advance.textContent='Tạm dừng';
+  i18n.write(advance,'care.pause');
   pace.disabled=lengthChoice.disabled=true;
   byId('restart').hidden=false;
   timer=setInterval(tickCare,60);
@@ -2829,7 +3057,7 @@ function populateUpc(sampleMode){
   useSamples=sampleMode||!!restricted;
   byId('personal-mode').setAttribute('aria-pressed',String(!useSamples));
   byId('sample-mode').setAttribute('aria-pressed',String(useSamples));
-  const items=useSamples?samples.map((sample,i)=>({...sample,id:'example-'+i,day:plusDays(localDay(),i-2)})).reverse():records();
+  const items=useSamples?sampleEntries().map((sample,i)=>({...sample,id:'example-'+i,day:plusDays(localDay(),i-2)})).reverse():records();
   for(const item of items){
     if(!upcDays.has(item.day))upcDays.set(item.day,[]);
     upcDays.get(item.day).push(item);
@@ -2907,7 +3135,7 @@ function previewUpc(){
       for(const item of upcDays.get(day)){
         if(!chosenNotes.has(item.id))continue;
         const article=element('article','');
-        article.append(element('strong',upcDate(day)+' · '+upcTime(item)+' · '+moods[item.mood-1]),element('p',item.note||'Chỉ ghi tâm trạng.'));
+        article.append(element('strong',upcDate(day)+' · '+upcTime(item)+' · '+moods[item.mood-1]),element('p',item.note||t('diary.noNote')));
         payload.append(article);
       }
     }
@@ -3036,7 +3264,7 @@ function route(focus=false){
   }
 }
 byId('suggestion').onchange=event=>{
-  if(event.target.value)appendToPage(event.target.value);
+  if(event.target.value)appendToPage(t(event.target.value));
   event.target.value='';
 };
 /*
@@ -3495,7 +3723,7 @@ function attachBookGestures(){
     const edge=document.createElement('button');
     edge.type='button';edge.className='bk-edge '+(dir<0?'bk-back':'bk-forward');
     edge.id=dir<0?'bk-back':'bk-forward';
-    edge.title=dir<0?'Kéo mép trái sang phải hoặc bấm để về ngày trước':'Kéo mép phải sang trái hoặc bấm để đến ngày sau';
+    edge.title=t(dir<0?'diary.dragEarlier':'diary.dragLater');
     edge.setAttribute('aria-label',edge.title);
     edge.onclick=()=>{if(!sheetDrag&&!skipEdgeClick)stepBook(dir)};
     cover.append(edge);
@@ -3709,10 +3937,10 @@ function showWrittenDate(){
   const day=writeDay.value;
   if(day!==writeDay.dataset.day&&!hasBookDraft()&&!editing)writingMore=false;
   writeDay.max=localDay();
-  const formatted=day?dayFormat.format(toDate(day)):'Chọn ngày';
+  const formatted=day?dayFormat.format(toDate(day)):t('diary.pickDay');
   byId('written-date').textContent=formatted;
   if(day&&!bookTarget){
-    const announcement=byId('book-day-announcement'),message='Đang xem '+formatted;
+    const announcement=byId('book-day-announcement'),message=t('diary.viewingDay',{date:formatted});
     if(announcement.textContent!==message)announcement.textContent=message;
   }
   updateBookDateButtons(bookTarget||day);
@@ -3760,7 +3988,7 @@ function bookDayPosition(day,entries){
     if(recorded>day)newer++;
   }
   const number=day&&day>=first?Math.round((Date.parse(day)-Date.parse(first))/86400000)+1:0;
-  return {older,newer,folio:number?'Trang '+String(number).padStart(2,'0'):''};
+  return {older,newer,folio:number?t('diary.pageLabel',{page:String(number).padStart(2,'0')}):''};
 }
 function updateBookPaper(day,entries){
   const {older,newer,folio}=bookDayPosition(day,entries);
@@ -4415,10 +4643,15 @@ route();
 window.addEventListener('umh-language-change',()=>{
   updateIdentity();
   recoveryStatus();
-  if(!member)formatDates(i18n.locale());
+  moods=moodKeys.map(key=>t(key));
+  formatDates(member?.data.datesLocale||i18n.locale());
   clearBookTextures();
   if(isBookRoute()&&!byId('nhat-ky').hidden)showWrittenDate();
   if(location.hash==='#lich-su')renderHistory();
+  const selectedFilter=byId('care-filters').querySelector('[aria-pressed="true"]');
+  filterCare(Number(selectedFilter?.value??-1));
+  if(exercise&&!practice.hidden)renderPractice(exercise);
+  updateDurations();
 });
 </script>
 <script src="supabase-config.js" defer></script>
