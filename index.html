@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ULIS Mental Hub — Bản demo</title>
-<link rel="preload" href="./fonts/cormorant-garamond-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/umh-display-medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{color-scheme:light;--ink:#152925;--muted:#4b6159;--line:#d3e1d9;--paper:#fff;--base:#f4f8f4;--green:#205746;--deep:#153e34;--lime:#e0f2b8;--mint:#e6f1e8;font:16px/1.55 system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(2rem,5vw,3.75rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.12rem}a{color:var(--green)}button,a,select{-webkit-tap-highlight-color:transparent}button,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #778e0b;outline-offset:4px}.wrap{max-width:1100px;margin:auto;padding-inline:clamp(16px,4vw,40px)}header{border-bottom:1px solid var(--line);background:var(--paper)}header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 26px;flex-wrap:wrap;padding-block:15px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;text-decoration:none;color:var(--ink)}.mark{background:var(--deep);color:var(--lime);border-radius:13px;padding:7px 9px;font-size:.85rem}.nav{display:flex;gap:5px;flex-wrap:wrap}.nav a{padding:8px 11px;color:var(--muted);text-decoration:none;border-radius:9px;font-size:.94rem}.nav a[aria-current]{background:var(--mint);color:var(--deep);font-weight:700}main{min-height:72vh;padding-block:32px 48px}section[hidden]{display:none!important}.hero{overflow:hidden;position:relative;isolation:isolate;display:grid;align-items:center;grid-template-columns:1.2fr .8fr;gap:22px;padding:clamp(24px,6vw,60px);border-radius:28px;background:var(--deep);color:#fff}.hero p{color:#d9ebe1;max-width:46ch}.hero .cta{background:var(--lime);color:#1d3825}.art{min-height:235px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#8bae68 0, #426e55 37%,transparent 68%)}.orb{width:min(100%,236px);aspect-ratio:1;border-radius:45% 55% 62% 38%;background:linear-gradient(140deg,#eff7be,#9ebf85 55%,#527d60);transform:rotate(-17deg);box-shadow:0 10px 65px #101e2766}.orb::before,.orb::after{content:"";position:absolute;border:1px solid #f3f8dcaa;border-radius:50%;inset:20%;transform:rotate(22deg) scaleX(1.7)}.orb::after{inset:31%;transform:rotate(-38deg) scaleY(1.65)}.stack{display:grid;gap:15px}.lead{max-width:66ch;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,25px)}.card{display:grid;align-content:start;gap:10px}.card p,.muted{color:var(--muted)}.eyebrow{font-size:.85rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.badge{background:var(--mint);padding:4px 10px;border-radius:20px;font-size:.88rem;width:fit-content}.hero .badge{background:#ffffff23}.cta,.secondary{display:inline-flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;width:fit-content;min-height:43px;border-radius:10px;padding:9px 15px;font-weight:700;border:1px solid transparent}.cta{background:var(--green);color:white}.secondary{background:var(--paper);color:var(--deep);border-color:var(--line)}.cta:hover,.secondary:hover{filter:brightness(.95)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:6px}.field select{width:100%;max-width:420px;padding:10px;border:1px solid #aebeb7;background:white;color:var(--ink);border-radius:10px}.moods{display:flex;gap:8px;flex-wrap:wrap}.moods label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:7px 10px}.moods label:has(:checked){background:var(--mint);border-color:var(--green)}fieldset{border:0;margin:0;padding:0}legend{margin-bottom:8px;font-weight:700}.chart{margin:0}.chart svg{display:block;width:100%;height:auto;max-height:235px;background:var(--base);border-radius:12px}.chart figcaption{margin-top:8px;font-size:.9rem;color:var(--muted)}details{border-bottom:1px solid var(--line);padding:10px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:650}details p{padding:8px 0}.steps{padding-left:22px;margin:0}.steps li+li{margin-top:8px}footer{border-top:1px solid var(--line);background:var(--paper)}.status{min-height:0;color:var(--green)}.status:empty{display:none} [hidden]{display:none!important}@media(max-width:630px){.hero{grid-template-columns:1fr}.art{min-height:140px}.orb{width:125px}header .wrap{gap:7px}.nav a{padding:7px 8px}main{padding-top:20px}}
@@ -705,9 +705,10 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
   font-weight:400 700;
   font-display:swap;
 }
+/* UMH Display: bundled Playfair Display subset. See fonts/playfair-display.OFL.txt. */
 @font-face{
-  font-family:"Cormorant Garamond";
-  src:url("./fonts/cormorant-garamond-medium.woff2") format("woff2");
+  font-family:"UMH Display";
+  src:url("./fonts/umh-display-medium.woff2") format("woff2");
   font-style:normal;
   font-weight:500;
   font-display:swap;
@@ -719,7 +720,7 @@ body:has(#nhat-ky:not([hidden])) main.wrap{overflow-x:clip}
   --rule:repeating-linear-gradient(to bottom,transparent 0 28px,#88775913 28px 29px);
   --margin:linear-gradient(to right,transparent 14px,#b1585336 14px 15px,transparent 15px);
   --edge-shadow:0 2px #fffaf0,0 3px #dcd0b9,0 9px 22px #503c2210;
-  --heading-font:"Cormorant Garamond","Times New Roman",serif;
+  --heading-font:"UMH Display","Times New Roman",serif;
   --body-font:"UMH Journal Serif","Times New Roman",serif;
   font:16px/1.6 var(--body-font);
 }
@@ -768,7 +769,8 @@ footer{background:#efe7d7}
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;padding:0;
   background:var(--paper);border-radius:21px;box-shadow:0 2px #fdf8ee,0 4px #ded2bb,0 20px 37px -20px #50402a75;
 }
-#trang-chu .hero h1{font-size:clamp(2.4rem,4.3vw,3.5rem);line-height:1.12;text-wrap:balance}
+#trang-chu .hero h1{font-size:clamp(2.15rem,4.3vw,3.25rem);line-height:1.2;text-wrap:balance}
+#trang-chu .hero h1 span{display:block}
 #trang-chu .hero .home-front,#trang-chu .home-index{
   min-width:0;padding:clamp(27px,4.1vw,58px);
 }
@@ -780,7 +782,7 @@ footer{background:#efe7d7}
 #trang-chu .home-index{
   background:var(--grain),linear-gradient(90deg,#ede3d0,#fdf8ec 10%,#fbf6eb);
 }
-.home-index h2{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.18}
+.home-index h2{font-size:clamp(1.55rem,2.65vw,2.1rem);line-height:1.21;text-wrap:balance}
 #trang-chu .home-index .grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:14px}
 #trang-chu .home-index .card{
   display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto;column-gap:12px;row-gap:5px;
@@ -1118,7 +1120,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <section id="trang-chu">
 <div class="hero"><div class="stack home-front">
 <p class="eyebrow">ULIS Mental Hub</p>
-<h1>Hôm nay bạn cảm thấy thế nào?</h1>
+<h1>Hôm nay bạn <span>cảm thấy thế nào?</span></h1>
 <p>Dành một chút thời gian cho mình giữa những giờ học. Bạn có thể ghi lại cảm xúc hoặc tìm người lắng nghe tại ULIS.</p>
 <div class="home-actions"><a class="cta" href="#nhat-ky">Ghi lại tâm trạng</a><a href="#huong-dan">Xem hướng dẫn</a></div>
 </div>
@@ -2806,7 +2808,7 @@ function warmBookTextures(){
   bookWarmJob=window.requestIdleCallback?window.requestIdleCallback(warm):window.setTimeout(warm,0);
 }
 if(document.fonts){
-  Promise.allSettled([document.fonts.ready,document.fonts.load('500 1.32rem "Cormorant Garamond"'),document.fonts.load('19px "UMH Journal Serif"')]).then(()=>{
+  Promise.allSettled([document.fonts.ready,document.fonts.load('500 1.32rem "UMH Display"'),document.fonts.load('19px "UMH Journal Serif"')]).then(()=>{
     bookFontsReady=true;
     clearBookTextures();
     warmBookTextures();
