@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const i18n = window.UMHI18n;
   const byId = id => document.getElementById(id);
   const panel = byId('cloud-auth');
   const form = byId('cloud-form');
@@ -16,7 +17,7 @@
   const legacy = byId('legacy-account');
   legacy.before(panel);
   legacy.open = false;
-  const feedback = message => { status.textContent = message; };
+  const feedback = key => i18n.write(status, key);
   const storageKey = 'umh-cloud-auth:' + project.hostname;
   const verifierKey = storageKey + '-code-verifier';
   const sessionStore = new Map();
@@ -96,7 +97,7 @@
     byId('cloud-confirm-row').hidden = !register;
     byId('cloud-email-help').hidden = !register;
     byId('cloud-confirm').required = register;
-    byId('cloud-submit').textContent = register ? 'Tạo tài khoản UMH' : 'Đăng nhập UMH';
+    i18n.write(byId('cloud-submit'), register ? 'cloud.create' : 'cloud.login');
     byId('cloud-password').value = '';
     byId('cloud-confirm').value = '';
     byId('cloud-consent').checked = false;
@@ -106,27 +107,27 @@
   byId('cloud-register').onclick = () => { if (!busy) setMode(true); };
 
   function authFeedback(error) {
-    if (navigator.onLine === false) return 'Bạn đang ngoại tuyến. Bạn vẫn có thể dùng chế độ khách hoặc tài khoản trên máy.';
+    if (navigator.onLine === false) return 'cloud.offline';
     switch (error?.code) {
       case 'email_address_not_authorized':
-        return 'Email này chưa được máy chủ gửi thư cho phép. Để thử UMH, hãy dùng email thuộc tổ chức UMH Lab.';
+        return 'cloud.emailUnavailable';
       case 'over_email_send_rate_limit':
       case 'over_request_rate_limit':
-        return 'Supabase đang giới hạn số lần gửi hoặc thử đăng nhập. Hãy đợi rồi thử lại.';
+        return 'cloud.rateLimited';
       case 'email_not_confirmed':
-        return 'Hãy mở thư xác nhận UMH rồi quay lại đăng nhập.';
+        return 'cloud.confirmEmail';
       case 'invalid_credentials':
-        return 'Email hoặc mật khẩu UMH chưa đúng. Nếu chưa có tài khoản, chọn Đăng ký.';
+        return 'cloud.badCredentials';
       case 'signup_disabled':
-        return 'Đăng ký đang bị tắt trong dự án Supabase.';
+        return 'cloud.signupDisabled';
       case 'email_address_invalid':
-        return 'Địa chỉ email chưa hợp lệ. Hãy kiểm tra và nhập lại.';
+        return 'cloud.badEmail';
       case 'otp_expired':
-        return 'Liên kết xác nhận đã hết hạn hoặc đã dùng. Nếu đã xác nhận email, chọn Đăng nhập.';
+        return 'cloud.expired';
       case 'umh_missing_verifier':
-        return 'UMH không mở được phiên từ liên kết này. Nếu bạn đã xác nhận email, hãy đăng nhập bằng email và mật khẩu vừa đặt.';
+        return 'cloud.noSession';
       default:
-        return 'Chưa thể xác thực qua email. Kiểm tra kết nối, thông tin đăng nhập và xác nhận email trước khi thử lại.';
+        return 'cloud.authFailed';
     }
   }
   async function run(action) {
@@ -134,7 +135,7 @@
     busy = true;
     byId('cloud-submit').disabled = true;
     byId('cloud-logout').disabled = true;
-    feedback('Đang xử lý…');
+    feedback('common.working');
     try { await action(); }
     catch (error) { feedback(authFeedback(error)); }
     finally {
@@ -146,7 +147,7 @@
   const onAccount = () => location.hash === '#tai-khoan';
   function acceptSession() {
     showSignedIn(true);
-    feedback('Đã xác thực tài khoản email. Nhật ký vẫn lưu trên thiết bị này.');
+    feedback('cloud.authenticated');
   }
   async function openUnified(session, email, password, isCurrent) {
     const local = window.UMHLocalVault;
@@ -167,7 +168,7 @@
   }
   byId('cloud-logout').onclick = () => run(async () => {
     await signOut();
-    feedback('Đã đăng xuất tài khoản email.');
+    feedback('cloud.loggedOut');
   });
   window.UMHEmailSession = Object.freeze({
     async forSync() {
@@ -192,11 +193,11 @@
     const confirmation = byId('cloud-confirm').value;
     const revision = routeRevision;
     if (password.length < 10) {
-      feedback('Mật khẩu email cần ít nhất 10 ký tự.');
+      feedback('cloud.minPassword');
       return;
     }
     if (registering && password !== confirmation) {
-      feedback('Hai mật khẩu chưa trùng nhau.');
+      feedback('account.passwordMismatch');
       return;
     }
     byId('cloud-password').value = '';
@@ -224,7 +225,7 @@
       }
       if (registering && !result.data.session) {
         setMode(false);
-        feedback('Nếu đây là tài khoản mới, hãy mở liên kết xác nhận trong email bằng trình duyệt đã đăng ký. Nếu email đã xác nhận, hãy đăng nhập bằng mật khẩu đã đặt.');
+        feedback('cloud.signUpNext');
         return;
       }
       if (!result.data.session) throw new Error();
@@ -273,7 +274,7 @@
       // The PKCE callback has no password with which to unlock the encrypted vault.
       await auth.signOut({ scope: 'local' });
       setMode(false);
-      feedback('Đã xác nhận email. Hãy đăng nhập UMH để mở nhật ký.');
+      feedback('cloud.confirmed');
     });
   }
 })();

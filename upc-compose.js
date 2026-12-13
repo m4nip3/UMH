@@ -4,6 +4,7 @@
   const UPC_SEND_MODE = 'manual';
   if (UPC_SEND_MODE !== 'manual') return;
 
+  const i18n = window.UMHI18n;
   const byId = id => document.getElementById(id);
   const form = byId('upc-compose');
   const api = window.UMHJournalExport;
@@ -54,12 +55,12 @@
     if (!wantsFiles() || !api) return { report: null };
     const { from, to } = range();
     if (scope.value === 'range' && (!from || !to || from > to)) {
-      return { report: null, issue: 'Hãy chọn đủ hai ngày theo thứ tự bắt đầu đến kết thúc.' };
+      return { report: null, issue: 'upc.rangeInvalid' };
     }
     const entries = records().filter(entry => !excludedDays.has(entry.day) && !excludedEntries.has(entry.id) &&
       (scope.value !== 'days' || dayFilter.has(entry.day)));
     const report = api.buildReport(entries, scope.value === 'range' ? { from, to } : undefined);
-    return { report, issue: report ? '' : 'Chưa có bài nhật ký trong phạm vi đã chọn.' };
+    return { report, issue: report ? '' : 'upc.emptyRange' };
   }
 
   function snapshot(report) {
@@ -100,7 +101,7 @@
     approved = null;
     consent.checked = false;
     clearFiles();
-    status.textContent = '';
+    i18n.write(status, '');
   }
 
   function renderCalendar() {
@@ -233,11 +234,13 @@
     mail.disabled = busy || (selected && (!isApproved || !prepared.length));
     share.hidden = !isApproved || !smartphoneCanShare();
     share.disabled = busy;
-    byId('compose-selection').textContent = report
-      ? 'Bạn sẽ chia sẻ dữ liệu từ ' + report.days.size + ' ngày, ' + report.entries.length + ' bài, từ ' +
+    const summary = byId('compose-selection');
+    if (report) {
+      i18n.write(summary, '');
+      summary.textContent = 'Bạn sẽ chia sẻ dữ liệu từ ' + report.days.size + ' ngày, ' + report.entries.length + ' bài, từ ' +
         upcDate(report.start.day) + ' đến ' + upcDate(report.end.day) + '. Dung lượng ước tính ~' + sizeEstimate(report) + ' KB.'
-        + (wantsNotes() ? ' Bản Word có nội dung chữ nhật ký.' : ' Tệp chỉ chứa biểu đồ hoặc số liệu.')
-      : issue || 'Bạn chưa chọn dữ liệu nhật ký.';
+        + (wantsNotes() ? ' Bản Word có nội dung chữ nhật ký.' : ' Tệp chỉ chứa biểu đồ hoặc số liệu.');
+    } else i18n.write(summary, issue || 'upc.noSelection');
     renderPreview(report);
   }
 
@@ -258,7 +261,7 @@
     if (matchesApproval(report)) return report;
     invalidate();
     refresh();
-    status.textContent = 'Dữ liệu hoặc bản soạn đã thay đổi. Hãy xem lại và xác nhận trước khi tiếp tục.';
+    i18n.write(status, 'upc.draftChanged');
     return null;
   }
 
@@ -302,7 +305,7 @@
     const result = [];
     busy = true;
     refresh();
-    status.textContent = 'Đang tạo tệp…';
+    i18n.write(status, 'export.creating');
     try {
       const image = options.includeChart || options.png ? await api.chartPng(report) : null;
       if (expected !== revision || !active()) return;
@@ -317,10 +320,10 @@
       clearFiles();
       prepared = result;
       showFiles();
-      status.textContent = 'Tệp đã sẵn sàng. Bạn có thể tải về và tự đính kèm.';
+      i18n.write(status, 'upc.filesReady');
       if (downloadWord) download(prepared.find(file => file.name.endsWith('.docx')));
     } catch {
-      if (expected === revision && active()) status.textContent = 'Chưa tạo được tệp. Bạn có thể thử lại hoặc bỏ đính kèm để tiếp tục.';
+      if (expected === revision && active()) i18n.write(status, 'upc.filesFailed');
     } finally {
       busy = false;
       if (active()) refresh();
@@ -394,9 +397,7 @@
     if (busy || !active() || (wantsFiles() && (!approvedReport() || !prepared.length))) return;
     const draft = mailDraft();
     launch(draft.url);
-    status.textContent = draft.shortened
-      ? 'Bản email đã rút gọn. Bạn có thể chép phần còn thiếu từ bản soạn trước khi gửi.'
-      : 'Hãy kiểm tra bản email trong ứng dụng. Nếu có tệp, hãy tải về và đính kèm trước khi gửi.';
+    i18n.write(status, draft.shortened ? 'upc.mailShortened' : 'upc.mailCheck');
   });
   share.onclick = async () => {
     if (busy || !smartphoneCanShare() || !approvedReport()) return;
@@ -407,7 +408,7 @@
       await navigator.share({ files: prepared, title: 'Tệp đính kèm UMH', text: 'Tệp bạn đã chọn trong UMH. Hãy kiểm tra người nhận trước khi gửi.' });
       if (expected === revision) reset();
     } catch (error) {
-      if (expected === revision && error.name !== 'AbortError') status.textContent = 'Chưa mở được chia sẻ tệp. Bạn có thể tải tệp và tự đính kèm.';
+      if (expected === revision && error.name !== 'AbortError') i18n.write(status, 'upc.shareFailed');
     } finally {
       busy = false;
       if (active()) refresh();
@@ -419,7 +420,7 @@
       if (scope.value === 'days') renderCalendar();
       invalidate();
       refresh();
-      status.textContent = 'Nhật ký vừa thay đổi. Hãy xem lại lựa chọn.';
+      i18n.write(status, 'upc.diaryChanged');
     }
   });
   window.addEventListener('hashchange', event => {

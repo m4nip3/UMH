@@ -209,6 +209,7 @@
     return Packer.toBlob(doc);
   }
 
+  const i18n = window.UMHI18n;
   const byId = id => document.getElementById(id);
   const word = byId('export-word');
   const png = byId('export-png');
@@ -225,7 +226,7 @@
       revision++;
       chart.hidden = true;
       byId('export-plot').replaceChildren();
-      status.textContent = '';
+      i18n.write(status, '');
       notes.checked = false;
       return;
     }
@@ -235,10 +236,11 @@
     chart.hidden = !report;
     byId('export-plot').innerHTML = report ? chartSvg(report) : '';
     byId('export-method').textContent = report?.method || '';
-    if (!busy) status.textContent = [
-      !report && 'Chưa có dữ liệu để tạo biểu đồ.',
-      !libraryAvailable && 'Chưa tải được thư viện Word. Bạn có thể tải lại trang để thử.'
-    ].filter(Boolean).join(' ');
+    if (!busy) {
+      const key = !report && !libraryAvailable ? 'export.bothUnavailable'
+        : !report ? 'export.empty' : !libraryAvailable ? 'export.wordUnavailable' : '';
+      i18n.write(status, key);
+    }
   }
 
   async function download(format) {
@@ -249,7 +251,7 @@
     const includeNotes = notes.checked;
     busy = true;
     word.disabled = png.disabled = true;
-    status.textContent = 'Đang tạo tệp…';
+    i18n.write(status, 'export.creating');
     await yieldToBrowser();
     try {
       const exportedDay = localDay();
@@ -262,13 +264,13 @@
         link.download = 'UMH-' + (format === 'docx' ? 'nhat-ky' : 'bieu-do') + '_' + exportedDay + '.' + format;
         document.body.append(link);
         link.click();
-        status.textContent = 'Đã tạo tệp tải xuống.';
+        i18n.write(status, 'export.downloadReady');
       } finally {
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
     } catch {
-      if (revision === initialRevision && inHistory()) status.textContent = 'Chưa thể tạo tệp. Hãy thử lại.';
+      if (revision === initialRevision && inHistory()) i18n.write(status, 'export.failed');
     } finally {
       busy = false;
       if (inHistory()) word.disabled = png.disabled = !records().length;

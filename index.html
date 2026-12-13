@@ -3,6 +3,376 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ULIS Mental Hub — Bản demo</title>
+<meta name="description" content="ULIS Mental Hub là bản demo ghi nhật ký cảm xúc và tìm thông tin hỗ trợ tại ULIS." data-i18n-attr="content:site.description">
+<script>
+(() => {
+  'use strict';
+  const messages = {
+    "site.title": ["ULIS Mental Hub — Bản demo", "ULIS Mental Hub — Demo"],
+    "site.description": ["ULIS Mental Hub là bản demo ghi nhật ký cảm xúc và tìm thông tin hỗ trợ tại ULIS.", "ULIS Mental Hub is a demo for journaling about your feelings and finding support at ULIS."],
+    "nav.menu": ["Menu", "Menu"],
+    "nav.primary": ["Điều hướng", "Main navigation"],
+    "nav.home": ["Trang chủ", "Home"],
+    "nav.diary": ["Nhật ký", "Journal"],
+    "nav.care": ["Chăm sóc bản thân", "Self-care"],
+    "nav.upc": ["Kết nối UPC", "Connect with UPC"],
+    "nav.about": ["Giới thiệu", "About"],
+    "nav.support": ["Hỗ trợ", "Support"],
+    "nav.guide": ["Hướng dẫn", "Guide"],
+    "nav.terms": ["Điều khoản sử dụng", "Terms of use"],
+    "nav.contact": ["Liên hệ UPC", "Contact UPC"],
+    "nav.language": ["Ngôn ngữ giao diện", "Site language"],
+    "nav.changedVi": ["Đã chuyển sang Tiếng Việt.", "Switched to Vietnamese."],
+    "nav.changedEn": ["Đã chuyển sang English.", "Switched to English."],
+    "footer.credit": ["© Nhóm 5 · ULIS Mental Hub", "© Team 5 · ULIS Mental Hub"],
+    "common.cancel": ["Hủy", "Cancel"],
+    "common.close": ["Đóng", "Close"],
+    "common.preview": ["Xem trước", "Preview"],
+    "common.working": ["Đang xử lý…", "Working…"],
+    "common.vietnamese": ["Tiếng Việt", "Vietnamese"],
+    "reminder.openJournal": ["Mở nhật ký", "Open journal"],
+    "reminder.pickExercise": ["Chọn bài tập", "Choose an exercise"],
+    "reminder.both": ["Đến giờ nghỉ và viết nhật ký.", "Time for a break and a journal entry."],
+    "reminder.journal": ["Đến giờ ghi lại cảm xúc.", "Time to check in with how you feel."],
+    "reminder.care": ["Đến giờ nghỉ thư giãn.", "Time for a relaxing break."],
+    "account.heading": ["Tài khoản cá nhân", "Your account"],
+    "account.settings": ["Cài đặt tài khoản", "Account settings"],
+    "account.settingsFor": ["Cài đặt tài khoản của {name}", "Account settings for {name}"],
+    "account.short": ["Tài khoản", "Account"],
+    "account.legacy": ["Tài khoản cũ hoặc tài khoản chỉ lưu trên máy", "Legacy or device-only account"],
+    "account.legacyHeading": ["Một góc riêng cho bạn", "A space of your own"],
+    "account.legacyIntro": ["Đăng nhập để xem nhật ký của riêng bạn, cài giờ nhắc và chọn cách sử dụng dữ liệu khi thử kết nối UPC.", "Log in to read your journal, set reminders, and choose which data to use in the UPC demo."],
+    "account.legacyStorage": ["Tài khoản chỉ dùng trong trình duyệt này, với cùng tệp UMH. Mật khẩu dùng để mở dữ liệu đã mã hóa. Bạn có thể dùng mã khôi phục đã kích hoạt để đặt lại mật khẩu. Xóa dữ liệu trình duyệt cũng xóa nhật ký trên thiết bị.", "This account works only in this browser with the same UMH file. Your password unlocks the encrypted data. If you have activated a recovery code, you can use it to reset your password. Clearing browser data also removes the journal on this device."],
+    "account.privacyLearn": ["Tìm hiểu về quyền riêng tư", "Learn about privacy"],
+    "account.login": ["Đăng nhập", "Log in"],
+    "account.register": ["Đăng ký", "Sign up"],
+    "account.create": ["Tạo tài khoản", "Create account"],
+    "account.displayName": ["Tên hiển thị", "Display name"],
+    "account.nameHint": ["Tên hoặc biệt danh", "Name or nickname"],
+    "account.username": ["Tên đăng nhập", "Username"],
+    "account.usernameTitle": ["Dùng 3–40 chữ cái không dấu, chữ số, dấu chấm, gạch dưới hoặc gạch ngang", "Use 3–40 characters: unaccented letters, numbers, periods, underscores, or hyphens"],
+    "account.usernameHelp": ["Dùng 3–40 ký tự gồm chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang. Tên này được lưu công khai trên thiết bị.", "Use 3–40 characters: unaccented letters, numbers, periods, underscores, or hyphens. The username is stored unencrypted on this device."],
+    "account.password": ["Mật khẩu", "Password"],
+    "account.minEight": ["Tối thiểu 8 ký tự", "At least 8 characters"],
+    "account.repeat": ["Nhập lại mật khẩu", "Confirm password"],
+    "account.guestContinue": ["Tiếp tục với tư cách khách", "Continue as a guest"],
+    "account.recoverQuestion": ["Quên mật khẩu tài khoản trên máy?", "Forgot your device-only account password?"],
+    "account.recoverIntro": ["Dùng mã bạn đã cất để đặt mật khẩu mới trên thiết bị đang lưu tài khoản.", "Use the code you saved to choose a new password on the device that holds your account."],
+    "account.recovery": ["Mã khôi phục", "Recovery code"],
+    "account.newPassword": ["Mật khẩu mới", "New password"],
+    "account.repeatNew": ["Nhập lại mật khẩu mới", "Confirm new password"],
+    "account.resetPassword": ["Đặt lại mật khẩu", "Reset password"],
+    "account.profile": ["Hồ sơ", "Profile"],
+    "account.dateLanguage": ["Ngôn ngữ ngày tháng", "Date language"],
+    "account.reminders": ["Thông báo", "Reminders"],
+    "account.privacy": ["Quyền riêng tư", "Privacy"],
+    "account.changePassword": ["Đổi mật khẩu", "Change password"],
+    "account.logout": ["Đăng xuất", "Log out"],
+    "account.info": ["Thông tin tài khoản", "Account details"],
+    "account.type": ["Loại tài khoản", "Account type"],
+    "account.contactEmail": ["Email liên hệ (tùy chọn)", "Contact email (optional)"],
+    "account.faculty": ["Khoa hoặc ngành học (tùy chọn)", "Faculty or field of study (optional)"],
+    "account.profileStorage": ["Hồ sơ này được lưu trên thiết bị. Email liên hệ chỉ dùng trong hồ sơ.", "Your profile is stored on this device. The contact email is only used in your profile."],
+    "account.saveProfile": ["Lưu thông tin", "Save profile"],
+    "account.dateFormat": ["Định dạng ngày và giờ", "Date and time format"],
+    "account.dateEffect": ["Áp dụng cho ngày giờ trong nhật ký, lịch sử và bản xem trước UPC trên thiết bị này.", "This format applies to dates and times in your journal, history, and UPC preview on this device."],
+    "account.savePreferences": ["Lưu tùy chọn", "Save preferences"],
+    "account.daily": ["Nhắc nhở hằng ngày", "Daily reminders"],
+    "account.reminderLimits": ["Thông báo xuất hiện trong trang khi bạn đăng nhập và mở UMH vào giờ đã chọn, theo giờ thiết bị.", "Reminders appear in UMH when you are logged in and have the page open at the chosen time on your device."],
+    "account.remindJournal": ["Nhắc viết nhật ký", "Remind me to journal"],
+    "account.journalTime": ["Giờ viết nhật ký", "Journal reminder time"],
+    "account.remindCare": ["Nhắc nghỉ và thư giãn", "Remind me to take a break"],
+    "account.careTime": ["Giờ nghỉ", "Break reminder time"],
+    "account.saveReminders": ["Lưu thông báo", "Save reminders"],
+    "account.previewReminder": ["Xem thử thông báo", "Preview reminder"],
+    "account.hideName": ["Ẩn tên trên thanh điều hướng", "Hide my name in the navigation"],
+    "account.allowUpc": ["Cho phép chọn nhật ký cá nhân trong mục mô phỏng UPC", "Allow my journal entries to be selected in the UPC demo"],
+    "account.upcPrivacy": ["Khi tắt, mục mô phỏng chỉ dùng dữ liệu mẫu. UMH không gửi bài viết đến UPC.", "When this is off, the demo uses only sample data. UMH does not send entries to UPC."],
+    "account.idle": ["Tự đăng xuất sau khi không hoạt động", "Log out automatically after inactivity"],
+    "account.idle5": ["5 phút", "5 minutes"],
+    "account.idle15": ["15 phút", "15 minutes"],
+    "account.idle30": ["30 phút", "30 minutes"],
+    "account.idleClose": ["Chỉ khi đóng hoặc tải lại trang", "Only when closing or reloading the page"],
+    "account.saveBeforeLeaving": ["Hãy lưu bài trước khi rời máy. Khi phiên kết thúc, UMH xóa nội dung chưa lưu khỏi biểu mẫu.", "Save your entry before leaving your device. UMH clears unsaved text from the form when the session ends."],
+    "account.savePrivacy": ["Lưu quyền riêng tư", "Save privacy settings"],
+    "account.dataGuide": ["Cách UMH lưu dữ liệu", "How UMH stores data"],
+    "account.currentPassword": ["Mật khẩu hiện tại", "Current password"],
+    "account.recoveryWarning": ["Ai có mã và bản dữ liệu đã mã hóa đều có thể giải mã nhật ký. Hãy cất mã riêng. Mỗi tài khoản chỉ có một mã đang hoạt động.", "Anyone with the code and your encrypted data can unlock your journal. Keep the code private. Each account can have one active code."],
+    "account.newRecovery": ["Tạo mã khôi phục mới", "Create a new recovery code"],
+    "account.savedRecovery": ["Tôi đã cất mã. Kích hoạt mã này sẽ thay mã cũ.", "I have saved the code. Activating it replaces the previous code."],
+    "account.activateRecovery": ["Kích hoạt mã", "Activate code"],
+    "account.import": ["Chép nhật ký từ tài khoản trên máy", "Copy journal entries from a device-only account"],
+    "account.importHelp": ["Nhập thông tin tài khoản cũ trên trình duyệt này. Bản cũ vẫn được giữ.", "Enter the credentials for the old account in this browser. The original entries will be kept."],
+    "account.oldUsername": ["Tên đăng nhập cũ", "Old username"],
+    "account.oldPassword": ["Mật khẩu cũ", "Old password"],
+    "account.copyOld": ["Chép nhật ký cũ", "Copy old journal entries"],
+    "account.emailType": ["Tài khoản email UMH", "UMH email account"],
+    "account.localType": ["Tài khoản trên máy", "Device-only account"],
+    "account.loginEmail": ["Email đăng nhập", "Login email"],
+    "account.encryptedMode": ["Nhật ký tài khoản được mã hóa và lưu trên thiết bị này.", "Your account journal is encrypted and stored on this device."],
+    "account.guestMode": ["Chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.", "Guest mode. Anyone who shares this browser can read this entry."],
+    "account.sessionEnded": ["Phiên đã kết thúc.", "Your session has ended."],
+    "account.dataChanged": ["Dữ liệu vừa thay đổi. Hãy mở lại tài khoản trước khi lưu.", "Your data just changed. Reopen your account before saving."],
+    "account.logoutConfirm": ["Đăng xuất và bỏ nội dung nhật ký chưa lưu?", "Log out and discard the unsaved journal entry?"],
+    "account.loggedOut": ["Bạn đã đăng xuất.", "You have been logged out."],
+    "account.storageFailed": ["Không thể lưu hoặc mở dữ liệu. Kiểm tra quyền lưu trữ của trình duyệt.", "UMH could not save or open the data. Check your browser storage permissions."],
+    "account.cryptoUnavailable": ["Trình duyệt cần hỗ trợ Web Crypto. Hãy mở tệp bằng Edge hoặc Chrome.", "Your browser needs Web Crypto support. Try opening UMH in Edge or Chrome."],
+    "account.switchGuest": ["Chuyển tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?", "Switching accounts will discard your unsaved guest entry. Continue?"],
+    "account.switchCancelled": ["Đã hủy chuyển tài khoản.", "Account switch canceled."],
+    "account.nameRequired": ["Hãy nhập tên hiển thị.", "Enter a display name."],
+    "account.usernameTaken": ["Tên đăng nhập đã có trên thiết bị này.", "That username is already used on this device."],
+    "account.passwordMismatch": ["Hai mật khẩu chưa trùng nhau.", "The passwords do not match."],
+    "account.usernameRace": ["Tên đăng nhập vừa được sử dụng.", "That username was just taken."],
+    "account.badCredentials": ["Tên đăng nhập hoặc mật khẩu chưa đúng trên thiết bị này.", "The username or password for this device is incorrect."],
+    "account.accountChanged": ["Tài khoản vừa thay đổi. Hãy đăng nhập lại.", "Your account just changed. Please log in again."],
+    "account.upgradeFailed": ["Đã mở tài khoản cũ. UMH sẽ thử nâng cấp khi bạn đăng nhập lại. Hãy kiểm tra dung lượng lưu trữ.", "Your old account is open. UMH will try to upgrade it the next time you log in. Check the available storage."],
+    "account.createdRecovery": ["Đã tạo tài khoản. Bạn có thể tạo mã trong mục Mã khôi phục.", "Your account is ready. You can create a code under Recovery code."],
+    "account.upgradedRecovery": ["Đã nâng cấp tài khoản và giữ toàn bộ nhật ký. Bạn có thể tạo mã trong mục Mã khôi phục.", "Your account was upgraded and all journal entries were kept. You can create a code under Recovery code."],
+    "account.loggedIn": ["Đăng nhập thành công.", "You are logged in."],
+    "account.profileSaved": ["Đã lưu hồ sơ.", "Profile saved."],
+    "account.chooseDateFormat": ["Hãy chọn định dạng ngày và giờ.", "Choose a date and time format."],
+    "account.dateSaved": ["Đã lưu định dạng ngày và giờ.", "Date and time format saved."],
+    "account.privacySaved": ["Đã lưu cài đặt quyền riêng tư.", "Privacy settings saved."],
+    "account.newMismatch": ["Hai mật khẩu mới chưa trùng nhau.", "Your new passwords do not match."],
+    "account.oldPasswordWrong": ["Mật khẩu hiện tại chưa đúng.", "Your current password is incorrect."],
+    "account.sessionChanged": ["Phiên đã thay đổi. Hãy thử lại.", "Your session changed. Please try again."],
+    "account.passwordChanged": ["Đã đổi mật khẩu và mã hóa lại dữ liệu.", "Password changed and your data was encrypted again."],
+    "account.recoveryActive": ["Tài khoản này đã có mã khôi phục.", "This account has an active recovery code."],
+    "account.recoveryMissing": ["Tài khoản này chưa có mã khôi phục. Hãy tạo mã và cất ở nơi riêng tư.", "This account has no recovery code. Create a code and store it somewhere private."],
+    "account.reopenForUpgrade": ["Hãy mở lại tài khoản để hoàn tất nâng cấp.", "Reopen your account to finish the upgrade."],
+    "account.saveCodeFirst": ["Hãy cất mã rồi xác nhận để kích hoạt.", "Save the code, then confirm to activate it."],
+    "account.regenerateCode": ["Phiên đã thay đổi. Hãy tạo mã lại.", "Your session changed. Create a new code."],
+    "account.confirmCodeSaved": ["Hãy xác nhận bạn đã cất mã.", "Confirm that you saved the code."],
+    "account.recoveryActivated": ["Đã kích hoạt mã khôi phục.", "Recovery code activated."],
+    "account.recoveryCancelled": ["Đã hủy tạo mã.", "Recovery code creation canceled."],
+    "account.logoutToRecover": ["Hãy đăng xuất tài khoản trên máy trước khi khôi phục.", "Log out of your device-only account before starting recovery."],
+    "account.recoverGuestConfirm": ["Khôi phục tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?", "Recovering an account will discard your unsaved guest entry. Continue?"],
+    "account.recoverMismatch": ["Nhập hai mật khẩu mới giống nhau, tối thiểu 10 ký tự.", "Enter the same new password in both fields, using at least 10 characters."],
+    "account.passwordReset": ["Đã đặt mật khẩu mới. Hãy đăng nhập lại.", "New password set. Please log in again."],
+    "account.cannotRecover": ["Không thể khôi phục tài khoản trên máy. Hãy kiểm tra tên, mã đã lưu và quyền lưu trữ của trình duyệt.", "UMH could not recover your device-only account. Check your username, saved code, and browser storage permissions."],
+    "account.idleLocked": ["Phiên đã tự khóa do không hoạt động. Hãy đăng nhập lại.", "Your session was locked because you were inactive. Please log in again."],
+    "account.remindersSaved": ["Đã lưu giờ nhắc trên thiết bị này.", "Reminder times saved on this device."],
+    "account.changedOtherTab": ["Dữ liệu đã thay đổi trong tab khác. Vui lòng đăng nhập lại.", "Your data changed in another tab. Please log in again."],
+    "account.switchDraftConfirm": ["Đổi tài khoản sẽ bỏ phần nhật ký chưa lưu. Tiếp tục?", "Switching accounts will discard the unsaved journal entry. Continue?"],
+    "account.umhRequired": ["Hãy đăng nhập bằng tài khoản UMH trước.", "Log in with your UMH account first."],
+    "account.legacyLoginFailed": ["Không mở được tài khoản cũ trên trình duyệt này. Kiểm tra tên và mật khẩu.", "UMH could not open the old account in this browser. Check the username and password."],
+    "account.oldAlreadyCopied": ["Các bài trong tài khoản cũ đã có trong tài khoản UMH.", "The entries from the old account are already in your UMH account."],
+    "account.offlineOpened": ["Đã mở bản lưu trên máy. Đăng nhập lại khi có mạng để đồng bộ.", "Your local copy is open. Log in again when you are online to sync."],
+    "cloud.heading": ["Tài khoản UMH", "UMH account"],
+    "cloud.intro": ["Dùng cùng email và mật khẩu UMH trên máy tính và điện thoại để mở nhật ký đã đồng bộ. Supabase xác thực email và lưu bản mã nhật ký.", "Use the same UMH email and password on your computer and phone to open your synced journal. Supabase verifies your email and stores the encrypted journal."],
+    "cloud.modes": ["Chọn thao tác với tài khoản email", "Email account options"],
+    "cloud.help": ["Sau khi tạo tài khoản, mở thư xác nhận rồi quay lại đăng nhập UMH.", "After creating an account, open the confirmation email, then return to UMH and log in."],
+    "cloud.consent": ["Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.", "I agree to email verification and encrypted journal sync through Supabase."],
+    "cloud.login": ["Đăng nhập UMH", "Log in to UMH"],
+    "cloud.create": ["Tạo tài khoản UMH", "Create UMH account"],
+    "cloud.guest": ["Dùng thử với tư cách khách", "Try as a guest"],
+    "cloud.logout": ["Đăng xuất tài khoản email", "Log out of email account"],
+    "cloud.offline": ["Bạn đang ngoại tuyến. Bạn vẫn có thể dùng chế độ khách hoặc tài khoản trên máy.", "You are offline. You can still use guest mode or a device-only account."],
+    "cloud.emailUnavailable": ["Email này chưa được máy chủ gửi thư cho phép. Để thử UMH, hãy dùng email thuộc tổ chức UMH Lab.", "The mail server does not allow this address. To try UMH, use an email address from the UMH Lab organization."],
+    "cloud.rateLimited": ["Supabase đang giới hạn số lần gửi hoặc thử đăng nhập. Hãy đợi rồi thử lại.", "Supabase has temporarily limited email or login attempts. Wait a while and try again."],
+    "cloud.confirmEmail": ["Hãy mở thư xác nhận UMH rồi quay lại đăng nhập.", "Open your UMH confirmation email, then return to log in."],
+    "cloud.badCredentials": ["Email hoặc mật khẩu UMH chưa đúng. Nếu chưa có tài khoản, chọn Đăng ký.", "Your UMH email or password is incorrect. If you do not have an account, choose Sign up."],
+    "cloud.signupDisabled": ["Đăng ký đang bị tắt trong dự án Supabase.", "Sign-ups are disabled in the Supabase project."],
+    "cloud.badEmail": ["Địa chỉ email chưa hợp lệ. Hãy kiểm tra và nhập lại.", "The email address is invalid. Check it and try again."],
+    "cloud.expired": ["Liên kết xác nhận đã hết hạn hoặc đã dùng. Nếu đã xác nhận email, chọn Đăng nhập.", "The confirmation link has expired or already been used. If you have confirmed your email, choose Log in."],
+    "cloud.noSession": ["UMH không mở được phiên từ liên kết này. Nếu bạn đã xác nhận email, hãy đăng nhập bằng email và mật khẩu vừa đặt.", "UMH could not start a session from this link. If you have confirmed your email, log in with the email and password you just set."],
+    "cloud.authFailed": ["Chưa thể xác thực qua email. Kiểm tra kết nối, thông tin đăng nhập và xác nhận email trước khi thử lại.", "Email authentication could not be completed. Check your connection, credentials, and confirmation email before trying again."],
+    "cloud.authenticated": ["Đã xác thực tài khoản email. Nhật ký vẫn lưu trên thiết bị này.", "Email account authenticated. Your journal is still stored on this device."],
+    "cloud.loggedOut": ["Đã đăng xuất tài khoản email.", "You have been logged out of the email account."],
+    "cloud.minPassword": ["Mật khẩu email cần ít nhất 10 ký tự.", "Use at least 10 characters for your UMH account password."],
+    "cloud.signUpNext": ["Nếu đây là tài khoản mới, hãy mở liên kết xác nhận trong email bằng trình duyệt đã đăng ký. Nếu email đã xác nhận, hãy đăng nhập bằng mật khẩu đã đặt.", "If this is a new account, open the email confirmation link in the browser where you signed up. If your email is already confirmed, log in with the password you set."],
+    "cloud.confirmed": ["Đã xác nhận email. Hãy đăng nhập UMH để mở nhật ký.", "Email confirmed. Log in to UMH to open your journal."],
+    "sync.heading": ["Đồng bộ đám mây", "Cloud sync"],
+    "sync.help": ["Đăng nhập cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.", "Log in with the same UMH account on another device to open your synced journal."],
+    "sync.password": ["Mật khẩu tài khoản UMH", "UMH account password"],
+    "sync.legacyPassword": ["Mật khẩu kho S3 cũ (chỉ nhập khi chuyển kho cũ)", "Old S3 vault password (only for migration)"],
+    "sync.consent": ["Tôi đồng ý bật đồng bộ bản mã nhật ký cho tài khoản này.", "I agree to enable encrypted journal sync for this account."],
+    "sync.enable": ["Mở hoặc bật lại đồng bộ", "Open or re-enable sync"],
+    "sync.now": ["Đồng bộ ngay", "Sync now"],
+    "sync.stop": ["Tắt đồng bộ", "Turn off sync"],
+    "sync.erase": ["Xóa dữ liệu đám mây", "Delete cloud data"],
+    "sync.off": ["Đồng bộ đang tắt trên thiết bị này.", "Sync is off on this device."],
+    "sync.pending": ["Đã lưu trên máy. Đang chờ đồng bộ…", "Saved on this device. Waiting to sync…"],
+    "sync.upgradeRequired": ["Hãy mở tài khoản trên máy đã nâng cấp lên v2.", "Open the device-only account that was upgraded to version 2."],
+    "sync.emailRequired": ["Hãy đăng nhập tài khoản email ở trang Tài khoản.", "Log in with your email account on the Account page."],
+    "sync.emailChanged": ["Tài khoản email đã thay đổi.", "The email account changed."],
+    "sync.synced": ["Đã đồng bộ lúc {time}.", "Synced at {time}."],
+    "sync.busy": ["Đang đồng bộ…", "Syncing…"],
+    "sync.replaced": ["Bản đám mây đã bị xóa hoặc thay thế. Nhật ký trên máy vẫn còn. Hãy chủ động kết nối lại nếu muốn.", "The cloud copy was deleted or replaced. Your journal is still on this device. Reconnect if you want to sync it again."],
+    "sync.tooLarge": ["Bản mã vượt dung lượng kho đồng bộ. Nhật ký vẫn được giữ trên máy.", "The encrypted journal exceeds the cloud storage limit. It is still saved on this device."],
+    "sync.offlineRetry": ["Ngoại tuyến. UMH sẽ thử lại khi có mạng.", "You are offline. UMH will try again when you reconnect."],
+    "sync.retry": ["Đồng bộ chưa hoàn tất. Nhật ký vẫn ở trên máy. UMH sẽ thử lại.", "Sync is incomplete. The journal stays on this device. UMH will try again."],
+    "sync.opening": ["Đang mở kho đồng bộ…", "Opening cloud storage…"],
+    "sync.oldVault": ["Kho S3 cũ cần mật khẩu kho đã đặt trước đây. Nhập mật khẩu kho cũ và mật khẩu UMH để chuyển đổi một lần.", "Your old S3 vault needs the password you previously set. Enter the old vault password and your UMH password to migrate it once."],
+    "sync.alreadyErased": ["Kho đám mây đã bị xóa. Bạn có thể bật lại đồng bộ khi muốn tạo kho mới.", "Your cloud vault was deleted. Turn sync back on if you want to create a new vault."],
+    "sync.createConfirm": ["Tạo kho đồng bộ từ nhật ký trên máy này?", "Create a cloud vault from the journal on this device?"],
+    "sync.cancelled": ["Đã hủy kết nối kho.", "Cloud vault connection canceled."],
+    "sync.mergeConfirm": ["Kho đám mây đã thay đổi. Dùng kho này và gộp với nhật ký còn trên máy?", "Your cloud vault changed. Use it and merge it with the journal on this device?"],
+    "sync.changed": ["Kho đã thay đổi. Hãy bật lại đồng bộ nếu bạn muốn gộp nhật ký trên máy.", "Your cloud vault changed. Turn sync back on if you want to merge the journal on this device."],
+    "sync.openFailed": ["Chưa mở được kho đồng bộ. Kiểm tra mật khẩu và kết nối. Bạn vẫn có thể viết nhật ký trên máy.", "UMH could not open your cloud vault. Check your password and connection. You can still write on this device."],
+    "sync.badPassword": ["Mật khẩu tài khoản UMH chưa đúng.", "Your UMH account password is incorrect."],
+    "sync.tryOpen": ["Chưa mở được kho đồng bộ. Hãy thử lại.", "UMH could not open your cloud vault. Please try again."],
+    "sync.stopNotSaved": ["Đã tắt đồng bộ trong phiên này. Chưa lưu được lựa chọn cho lần sau.", "Sync is off for this session. UMH could not save your choice for next time."],
+    "sync.eraseConfirm": ["Xóa bản mã nhật ký trên đám mây? Nhật ký trên các thiết bị vẫn được giữ.", "Delete the encrypted journal from the cloud? Copies on your devices will be kept."],
+    "sync.erasing": ["Đang xóa bản đám mây…", "Deleting the cloud copy…"],
+    "sync.erased": ["Đám mây hiện không giữ bản mã. Nhật ký vẫn ở trên máy.", "The cloud no longer stores an encrypted copy. Your journal is still on this device."],
+    "sync.eraseFailed": ["Chưa xác nhận được việc xóa. Hãy thử lại khi có mạng.", "Deletion could not be confirmed. Try again when you reconnect."],
+    "sync.offline": ["Ngoại tuyến. Nhật ký vẫn lưu trên máy.", "You are offline. The journal is still saved on this device."],
+    "diary.discardForAnother": ["Bỏ phần đang viết để mở bài khác?", "Discard what you are writing to open a different entry?"],
+    "diary.deleteConfirm": ["Xóa bài viết này khỏi nhật ký? Thao tác này không thể hoàn tác.", "Delete this journal entry? This cannot be undone."],
+    "diary.changedTab": ["Bài đã thay đổi ở tab khác. Hãy kiểm tra lại.", "The entry changed in another tab. Check it again."],
+    "diary.deleted": ["Đã xóa bài viết.", "Journal entry deleted."],
+    "diary.deleteFailed": ["Trình duyệt chưa cho phép xóa bài.", "Your browser did not allow this entry to be deleted."],
+    "diary.storageBlocked": ["Trình duyệt đang chặn truy cập bộ nhớ.", "Your browser is blocking access to local storage."],
+    "diary.legacyReadFailed": ["Không đọc được dữ liệu cũ.", "UMH could not read the old entries."],
+    "diary.saveBeforeTurning": ["Hãy lưu phần đang viết trước khi chuyển ngày.", "Save what you are writing before changing the date."],
+    "diary.changedBeforeSave": ["Bài gốc đã thay đổi hoặc bị xóa. Hãy sao chép phần bạn vừa viết trước khi mở lại lịch sử.", "The original entry changed or was deleted. Copy your new text before reopening history."],
+    "diary.saveFailed": ["Chưa lưu được. Hãy kiểm tra dung lượng và quyền lưu trữ của trình duyệt, hoặc sao chép bài trước khi đóng trang.", "UMH could not save the entry. Check available storage and your browser permissions, or copy your text before closing the page."],
+    "diary.updated": ["Đã cập nhật bài viết.", "Journal entry updated."],
+    "diary.saved": ["Đã lưu nhật ký.", "Journal entry saved."],
+    "diary.resetConfirm": ["Xóa các lần thử cũ? Nhật ký cá nhân vẫn được giữ lại.", "Remove the old sample entries? Your personal journal will be kept."],
+    "diary.samplesCleared": ["Đã xóa các lần thử cũ.", "Old sample entries removed."],
+    "diary.storageDeleteBlocked": ["Trình duyệt đang chặn thao tác xóa.", "Your browser is blocking deletion."],
+    "upc.selectionChanged": ["Nhật ký đã thay đổi. Hãy kiểm tra và chọn lại nội dung.", "Your journal changed. Check the data and select it again."],
+    "upc.selectionChangedTab": ["Nhật ký vừa thay đổi ở tab khác. Hãy chọn lại nội dung.", "Your journal changed in another tab. Select the data again."],
+    "upc.rangeInvalid": ["Hãy chọn đủ hai ngày theo thứ tự bắt đầu đến kết thúc.", "Choose both dates, with the start date before or on the end date."],
+    "upc.emptyRange": ["Chưa có bài nhật ký trong phạm vi đã chọn.", "There are no journal entries in the selected range."],
+    "upc.draftChanged": ["Dữ liệu hoặc bản soạn đã thay đổi. Hãy xem lại và xác nhận trước khi tiếp tục.", "The data or draft changed. Review and confirm it before continuing."],
+    "upc.filesReady": ["Tệp đã sẵn sàng. Bạn có thể tải về và tự đính kèm.", "Your files are ready to download and attach yourself."],
+    "upc.filesFailed": ["Chưa tạo được tệp. Bạn có thể thử lại hoặc bỏ đính kèm để tiếp tục.", "UMH could not create the files. Try again or continue without attachments."],
+    "upc.mailShortened": ["Bản email đã rút gọn. Bạn có thể chép phần còn thiếu từ bản soạn trước khi gửi.", "The email was shortened. You can copy the missing text from your draft before sending it."],
+    "upc.mailCheck": ["Hãy kiểm tra bản email trong ứng dụng. Nếu có tệp, hãy tải về và đính kèm trước khi gửi.", "Review the email in your mail app. Download and attach any files before sending."],
+    "upc.shareFailed": ["Chưa mở được chia sẻ tệp. Bạn có thể tải tệp và tự đính kèm.", "UMH could not open file sharing. You can download the file and attach it yourself."],
+    "upc.diaryChanged": ["Nhật ký vừa thay đổi. Hãy xem lại lựa chọn.", "Your journal just changed. Review your selection."],
+    "export.empty": ["Chưa có dữ liệu để tạo biểu đồ.", "There is no data for a chart yet."],
+    "export.wordUnavailable": ["Chưa tải được thư viện Word. Bạn có thể tải lại trang để thử.", "UMH could not load the Word export tool. Reload the page and try again."],
+    "export.creating": ["Đang tạo tệp…", "Creating files…"],
+    "export.downloadReady": ["Đã tạo tệp tải xuống.", "Your download is ready."],
+    "export.failed": ["Chưa thể tạo tệp. Hãy thử lại.", "UMH could not create the file. Please try again."],
+    "common.email": ["Email", "Email"],
+    "common.englishUS": ["English (US)", "English (US)"],
+    "nav.viLabel": ["Tiếng Việt", "Vietnamese"],
+    "nav.enLabel": ["Tiếng Anh", "English"],
+    "reminder.previewBoth": ["Xem thử · Đến giờ nghỉ và viết nhật ký.", "Preview · Time for a break and a journal entry."],
+    "reminder.previewJournal": ["Xem thử · Đến giờ ghi lại cảm xúc.", "Preview · Time to check in with how you feel."],
+    "reminder.previewCare": ["Xem thử · Đến giờ nghỉ thư giãn.", "Preview · Time for a relaxing break."],
+    "sync.syncedConflicts": ["Đã đồng bộ lúc {time}. Đã giữ riêng {n} bản xung đột trong Lịch sử.", {"one": "Synced at {time}. Kept {n} conflicting version in History.", "other": "Synced at {time}. Kept {n} conflicting versions in History."}],
+    "account.oldCopied": ["Đã chép {n} bài. Bản cũ vẫn còn trên máy.", {"one": "Copied {n} entry. The original is still on this device.", "other": "Copied {n} entries. The originals are still on this device."}],
+    "export.bothUnavailable": ["Chưa có dữ liệu để tạo biểu đồ. Chưa tải được thư viện Word. Bạn có thể tải lại trang để thử.", "There is no data for a chart yet. UMH could not load the Word export tool. Reload the page and try again."],
+    "upc.noSelection": ["Bạn chưa chọn dữ liệu nhật ký.", "You have not selected any journal data."],
+    "upc.blockedStorage": ["Trình duyệt đang chặn bộ nhớ. Bạn có thể thử với dữ liệu mẫu.", "Your browser is blocking storage. You can still try the demo with sample data."],
+    "upc.noPersonalEntries": ["Bạn chưa có bài viết cá nhân. Hãy ghi nhật ký hoặc chọn Dùng dữ liệu mẫu để thử.", "You have no personal entries yet. Write an entry or choose Use sample data to try the demo."],
+    "diary.emptyDay": ["Bạn chưa viết gì cho ngày này.", "You have not written anything for this day."],
+    "site.brand": ["ULIS Mental Hub", "ULIS Mental Hub"],
+    "site.mark": ["UMH", "UMH"]
+  };
+  const I18N = {
+    vi: Object.fromEntries(Object.entries(messages).map(([key, [vi]]) => [key, vi])),
+    en: Object.fromEntries(Object.entries(messages).map(([key, [, en]]) => [key, en]))
+  };
+  const localKey = 'umh-prefs-v1';
+  const root = document.documentElement;
+  const paramsByNode = new WeakMap();
+  const missing = new Set();
+  const validLanguage = value => typeof value === 'string' && Object.hasOwn(I18N, value);
+
+  function getPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(localKey));
+      if (saved?.version === 1 && validLanguage(saved.language)) {
+        return { version: 1, language: saved.language };
+      }
+    } catch {
+      // The browser may disable local storage, or an older value may be invalid.
+    }
+    const browserLanguage = navigator.language?.toLowerCase() || '';
+    return { version: 1, language: ['vi', 'en'].find(code => browserLanguage.startsWith(code)) || 'vi' };
+  }
+
+  let prefs = getPrefs();
+  const locale = () => prefs.language === 'en' ? 'en-US' : 'vi-VN';
+
+  function t(key, params = {}) {
+    let message = I18N[prefs.language][key];
+    if (message === undefined) {
+      const id = prefs.language + ':' + key;
+      if (!missing.has(id)) {
+        missing.add(id);
+        console.warn('UMH: missing translation', id);
+      }
+      message = I18N.vi[key] ?? '';
+    }
+    if (typeof message === 'object') {
+      const form = new Intl.PluralRules(locale()).select(params.n);
+      message = message[form] ?? message.other;
+    }
+    return message.replace(/\{([a-zA-Z]+)\}/g, (_, name) => {
+      const value = params[name];
+      if (typeof value === 'number') return new Intl.NumberFormat(locale()).format(value);
+      if (value instanceof Date) {
+        return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(value);
+      }
+      return value == null ? '' : String(value);
+    });
+  }
+
+  function paintText(node) {
+    const text = t(node.dataset.i18n, paramsByNode.get(node));
+    if (node.textContent !== text) node.textContent = text;
+  }
+
+  function write(node, key, params) {
+    if (!key) {
+      delete node.dataset.i18n;
+      paramsByNode.delete(node);
+      if (node.textContent) node.textContent = '';
+      return;
+    }
+    node.dataset.i18n = key;
+    paramsByNode.set(node, params);
+    paintText(node);
+  }
+
+  function apply() {
+    root.lang = prefs.language;
+    document.title = t('site.title');
+    for (const node of document.querySelectorAll('[data-i18n]')) paintText(node);
+    for (const node of document.querySelectorAll('[data-i18n-attr]')) {
+      for (const pair of node.dataset.i18nAttr.split(';')) {
+        const [attribute, key] = pair.split(':');
+        node.setAttribute(attribute, t(key));
+      }
+    }
+    for (const button of document.querySelectorAll('[data-language]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.language === prefs.language));
+    }
+    delete root.dataset.i18nPending;
+  }
+
+  function setPrefs(changes) {
+    prefs = { ...prefs, ...changes };
+    try { localStorage.setItem(localKey, JSON.stringify(prefs)); }
+    catch { /* Keep the preference for the current visit. */ }
+    apply();
+  }
+
+  function setLanguage(language) {
+    if (!validLanguage(language) || language === prefs.language) return;
+    setPrefs({ language });
+    write(document.getElementById('language-announcement'), language === 'en' ? 'nav.changedEn' : 'nav.changedVi');
+    window.dispatchEvent(new Event('umh-language-change'));
+  }
+
+  function error(key) {
+    return Object.assign(new Error(t(key)), { i18nKey: key });
+  }
+
+  root.lang = prefs.language;
+  if (prefs.language === 'en') root.dataset.i18nPending = '';
+  document.title = t('site.title');
+  window.UMHI18n = Object.freeze({ t, write, apply, error, locale, setLanguage });
+})();
+</script>
 <link rel="preload" href="./fonts/umh-display-medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{color-scheme:light;--ink:#152925;--muted:#4b6159;--line:#d3e1d9;--paper:#fff;--base:#f4f8f4;--green:#205746;--deep:#153e34;--lime:#e0f2b8;--mint:#e6f1e8;font:16px/1.55 system-ui,sans-serif}
@@ -322,7 +692,7 @@ footer nav{gap:2px 20px}
  header .brand{grid-column:1;grid-row:1;width:fit-content}
  header .account{grid-column:2;grid-row:1;max-width:140px;line-height:24px;padding:9px 13px}
  .menu-switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:24px;min-height:44px;padding:8px 14px;font-weight:600;grid-column:3;grid-row:1}
- .menu-switch span{width:16px;height:2px;background:currentColor;box-shadow:0 -5px,0 5px}
+ .menu-switch [aria-hidden="true"]{width:16px;height:2px;background:currentColor;box-shadow:0 -5px,0 5px}
  .menu-switch[aria-expanded=true]{background:var(--mint)}
  #primary-nav{grid-column:1/-1;display:none;padding:7px 0;border-top:1px solid var(--line);gap:4px;justify-content:start}
  .menu-switch[aria-expanded=true]+#primary-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
@@ -1107,15 +1477,29 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+/* Language controls share the navigation's paper and ink. */
+html[data-i18n-pending] [data-i18n]{visibility:hidden}
+.language-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;align-self:center;justify-self:start;padding:2px;gap:2px}
+.language-switch button{min-width:42px;min-height:34px;padding:3px 7px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:.85rem}
+.language-switch button[aria-pressed="true"]{background:var(--green);color:#fff;font-weight:700}
+.language-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:980px){
+  .language-switch{margin:3px 0 4px 8px}
+  .language-switch button{min-height:44px;min-width:44px}
+}
 </style>
 <body>
 <header><div class="wrap">
-<a class="brand" href="#trang-chu"><span class="mark">UMH</span><span class="brand-name">ULIS Mental Hub</span></a>
-<button class="menu-switch" id="menu-switch" type="button" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span>Menu</button>
-<nav class="nav" id="primary-nav" aria-label="Điều hướng"><a href="#trang-chu">Trang chủ</a>
-<a href="#nhat-ky">Nhật ký</a><a href="#tu-cham-soc">Chăm sóc bản thân</a><a href="#upc">Kết nối UPC</a><a href="#gioi-thieu">Giới thiệu</a>
-</nav><a class="secondary account" href="#tai-khoan">Đăng nhập</a></div></header>
-<aside class="wrap" hidden id="reminder-bar" aria-live="polite"><div class="tools"><strong id="reminder-text"></strong><a href="#nhat-ky" id="journal-link">Mở nhật ký</a><a href="#tu-cham-soc" id="care-link">Chọn bài tập</a><button class="secondary" id="dismiss-reminder">Đóng</button></div></aside>
+<a class="brand" href="#trang-chu"><span class="mark" data-i18n="site.mark">UMH</span><span class="brand-name" data-i18n="site.brand">ULIS Mental Hub</span></a>
+<button class="menu-switch" id="menu-switch" type="button" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true"></span><span data-i18n="nav.menu">Menu</span></button>
+<nav class="nav" id="primary-nav" aria-label="Điều hướng" data-i18n-attr="aria-label:nav.primary"><a href="#trang-chu" data-i18n="nav.home">Trang chủ</a>
+<a href="#nhat-ky" data-i18n="nav.diary">Nhật ký</a><a href="#tu-cham-soc" data-i18n="nav.care">Chăm sóc bản thân</a><a href="#upc" data-i18n="nav.upc">Kết nối UPC</a><a href="#gioi-thieu" data-i18n="nav.about">Giới thiệu</a>
+<div class="language-switch" role="group" aria-label="Ngôn ngữ giao diện" data-i18n-attr="aria-label:nav.language">
+  <button type="button" data-language="vi" aria-label="Tiếng Việt" data-i18n-attr="aria-label:nav.viLabel" aria-pressed="true">VI</button>
+  <button type="button" data-language="en" aria-label="Tiếng Anh" data-i18n-attr="aria-label:nav.enLabel" aria-pressed="false">EN</button>
+</div></nav><a class="secondary account" href="#tai-khoan" data-i18n="account.login">Đăng nhập</a></div></header>
+<p id="language-announcement" class="language-announcement" role="status" aria-live="polite"></p>
+<aside class="wrap" hidden id="reminder-bar" aria-live="polite"><div class="tools"><strong id="reminder-text"></strong><a href="#nhat-ky" id="journal-link" data-i18n="reminder.openJournal">Mở nhật ký</a><a href="#tu-cham-soc" id="care-link" data-i18n="reminder.pickExercise">Chọn bài tập</a><button class="secondary" id="dismiss-reminder" data-i18n="common.close">Đóng</button></div></aside>
 <main class="wrap" id="main">
 <section id="trang-chu">
 <div class="hero"><div class="stack home-front">
@@ -1147,162 +1531,162 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <address><div><b>Email tham vấn</b><a href="mailto:upc.tlgd.ulis@gmail.com">upc.tlgd.ulis@gmail.com</a></div><div><b>Địa điểm</b>Tầng 4, giảng đường B2, Trường Đại học Ngoại ngữ – ĐHQGHN</div><div><b>Facebook</b><a href="https://www.facebook.com/UPC.ulis.vnu" target="_blank" rel="noopener noreferrer">Nhắn tin cho UPC</a></div></address></section>
 </section>
 <section id="tai-khoan" class="stack" hidden>
-<h2 id="account-heading">Tài khoản cá nhân</h2>
+<h2 id="account-heading" data-i18n="account.heading">Tài khoản cá nhân</h2>
 <p id="account-status" role="status" aria-live="polite"></p>
-<details id="legacy-account" open><summary>Tài khoản cũ hoặc tài khoản chỉ lưu trên máy</summary>
+<details id="legacy-account" open><summary data-i18n="account.legacy">Tài khoản cũ hoặc tài khoản chỉ lưu trên máy</summary>
 <div id="auth-area" class="account-layout">
   <div class="account-intro stack">
-    <h3>Một góc riêng cho bạn</h3>
-    <p>Đăng nhập để xem nhật ký của riêng bạn, cài giờ nhắc và chọn cách sử dụng dữ liệu khi thử kết nối UPC.</p>
-    <p>Tài khoản chỉ dùng trong trình duyệt này, với cùng tệp UMH. Mật khẩu dùng để mở dữ liệu đã mã hóa. Bạn có thể dùng mã khôi phục đã kích hoạt để đặt lại mật khẩu. Xóa dữ liệu trình duyệt cũng xóa nhật ký trên thiết bị.</p>
-    <a href="#quyen-rieng-tu">Tìm hiểu về quyền riêng tư</a>
+    <h3 data-i18n="account.legacyHeading">Một góc riêng cho bạn</h3>
+    <p data-i18n="account.legacyIntro">Đăng nhập để xem nhật ký của riêng bạn, cài giờ nhắc và chọn cách sử dụng dữ liệu khi thử kết nối UPC.</p>
+    <p data-i18n="account.legacyStorage">Tài khoản chỉ dùng trong trình duyệt này, với cùng tệp UMH. Mật khẩu dùng để mở dữ liệu đã mã hóa. Bạn có thể dùng mã khôi phục đã kích hoạt để đặt lại mật khẩu. Xóa dữ liệu trình duyệt cũng xóa nhật ký trên thiết bị.</p>
+    <a href="#quyen-rieng-tu" data-i18n="account.privacyLearn">Tìm hiểu về quyền riêng tư</a>
   </div>
   <div class="panel stack">
-    <div class="tools"><button id="sign-in" class="secondary" aria-pressed="true">Đăng nhập</button><button id="sign-up" class="secondary" aria-pressed="false">Đăng ký</button></div>
+    <div class="tools"><button id="sign-in" class="secondary" aria-pressed="true" data-i18n="account.login">Đăng nhập</button><button id="sign-up" class="secondary" aria-pressed="false" data-i18n="account.register">Đăng ký</button></div>
     <form id="auth-form" class="stack">
-      <label class="field" id="registration-name" hidden>Tên hiển thị<input id="new-name" maxlength="60" autocomplete="nickname" placeholder="Tên hoặc biệt danh"></label>
-      <label class="field">Tên đăng nhập<input id="username" autocomplete="username" autocapitalize="none" required minlength="3" maxlength="40" pattern="[A-Za-z0-9._\-]{3,40}" title="Dùng 3–40 chữ cái không dấu, chữ số, dấu chấm, gạch dưới hoặc gạch ngang"></label>
-      <small class="muted" id="username-info" hidden>Dùng 3–40 ký tự gồm chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang. Tên này được lưu công khai trên thiết bị.</small>
-      <label class="field">Mật khẩu<input id="password" required type="password" autocomplete="current-password" minlength="8" placeholder="Tối thiểu 8 ký tự"></label>
-      <label class="field" id="repeat-label" hidden>Nhập lại mật khẩu<input id="repeat-password" type="password" autocomplete="new-password"></label>
-      <button class="cta" id="auth-submit">Đăng nhập</button>
-      <a href="#nhat-ky">Tiếp tục với tư cách khách</a>
+      <label class="field" id="registration-name" hidden><span data-i18n="account.displayName">Tên hiển thị</span><input id="new-name" maxlength="60" autocomplete="nickname" placeholder="Tên hoặc biệt danh" data-i18n-attr="placeholder:account.nameHint"></label>
+      <label class="field"><span data-i18n="account.username">Tên đăng nhập</span><input id="username" autocomplete="username" autocapitalize="none" required minlength="3" maxlength="40" pattern="[A-Za-z0-9._\-]{3,40}" title="Dùng 3–40 chữ cái không dấu, chữ số, dấu chấm, gạch dưới hoặc gạch ngang" data-i18n-attr="title:account.usernameTitle"></label>
+      <small class="muted" id="username-info" hidden data-i18n="account.usernameHelp">Dùng 3–40 ký tự gồm chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang. Tên này được lưu công khai trên thiết bị.</small>
+      <label class="field"><span data-i18n="account.password">Mật khẩu</span><input id="password" required type="password" autocomplete="current-password" minlength="8" placeholder="Tối thiểu 8 ký tự" data-i18n-attr="placeholder:account.minEight"></label>
+      <label class="field" id="repeat-label" hidden><span data-i18n="account.repeat">Nhập lại mật khẩu</span><input id="repeat-password" type="password" autocomplete="new-password"></label>
+      <button class="cta" id="auth-submit" data-i18n="account.login">Đăng nhập</button>
+      <a href="#nhat-ky" data-i18n="account.guestContinue">Tiếp tục với tư cách khách</a>
     </form>
 <details id="recover-box">
-      <summary>Quên mật khẩu tài khoản trên máy?</summary>
+      <summary data-i18n="account.recoverQuestion">Quên mật khẩu tài khoản trên máy?</summary>
       <form id="recover-account" class="stack">
-        <p class="muted">Dùng mã bạn đã cất để đặt mật khẩu mới trên thiết bị đang lưu tài khoản.</p>
-        <label class="field">Tên đăng nhập<input id="recover-user" autocomplete="username" maxlength="40" required></label>
-        <label class="field">Mã khôi phục<input id="recover-code" type="password" maxlength="55" autocomplete="off" spellcheck="false" required></label>
-        <label class="field">Mật khẩu mới<input id="recover-next" type="password" autocomplete="new-password" minlength="10" required></label>
-        <label class="field">Nhập lại mật khẩu mới<input id="recover-repeat" type="password" autocomplete="new-password" required></label>
-        <button class="cta">Đặt lại mật khẩu</button>
+        <p class="muted" data-i18n="account.recoverIntro">Dùng mã bạn đã cất để đặt mật khẩu mới trên thiết bị đang lưu tài khoản.</p>
+        <label class="field"><span data-i18n="account.username">Tên đăng nhập</span><input id="recover-user" autocomplete="username" maxlength="40" required></label>
+        <label class="field"><span data-i18n="account.recovery">Mã khôi phục</span><input id="recover-code" type="password" maxlength="55" autocomplete="off" spellcheck="false" required></label>
+        <label class="field"><span data-i18n="account.newPassword">Mật khẩu mới</span><input id="recover-next" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label class="field"><span data-i18n="account.repeatNew">Nhập lại mật khẩu mới</span><input id="recover-repeat" type="password" autocomplete="new-password" required></label>
+        <button class="cta" data-i18n="account.resetPassword">Đặt lại mật khẩu</button>
       </form>
     </details>
   </div>
 </div></details>
 <section id="cloud-auth" class="panel stack" hidden aria-labelledby="cloud-heading">
-  <h3 id="cloud-heading">Tài khoản UMH</h3>
-  <p class="muted">Dùng cùng email và mật khẩu UMH trên máy tính và điện thoại để mở nhật ký đã đồng bộ. Supabase xác thực email và lưu bản mã nhật ký.</p>
-  <div id="cloud-modes" class="tools" aria-label="Chọn thao tác với tài khoản email">
-    <button type="button" id="cloud-login" class="secondary" aria-pressed="true">Đăng nhập</button>
-    <button type="button" id="cloud-register" class="secondary" aria-pressed="false">Đăng ký</button>
+  <h3 id="cloud-heading" data-i18n="cloud.heading">Tài khoản UMH</h3>
+  <p class="muted" data-i18n="cloud.intro">Dùng cùng email và mật khẩu UMH trên máy tính và điện thoại để mở nhật ký đã đồng bộ. Supabase xác thực email và lưu bản mã nhật ký.</p>
+  <div id="cloud-modes" class="tools" aria-label="Chọn thao tác với tài khoản email" data-i18n-attr="aria-label:cloud.modes">
+    <button type="button" id="cloud-login" class="secondary" aria-pressed="true" data-i18n="account.login">Đăng nhập</button>
+    <button type="button" id="cloud-register" class="secondary" aria-pressed="false" data-i18n="account.register">Đăng ký</button>
   </div>
   <form id="cloud-form" class="stack">
-    <label class="field">Email<input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label class="field">Mật khẩu<input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
-    <label class="field" id="cloud-confirm-row" hidden>Nhập lại mật khẩu<input id="cloud-confirm" type="password" autocomplete="new-password"></label>
-    <p id="cloud-email-help" class="muted" hidden>Sau khi tạo tài khoản, mở thư xác nhận rồi quay lại đăng nhập UMH.</p>
-    <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.</label>
-    <button class="cta" id="cloud-submit">Đăng nhập UMH</button>
-    <a href="#nhat-ky">Dùng thử với tư cách khách</a>
+    <label class="field"><span data-i18n="common.email">Email</span><input id="cloud-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field"><span data-i18n="account.password">Mật khẩu</span><input id="cloud-password" type="password" autocomplete="current-password" minlength="10" required></label>
+    <label class="field" id="cloud-confirm-row" hidden><span data-i18n="account.repeat">Nhập lại mật khẩu</span><input id="cloud-confirm" type="password" autocomplete="new-password"></label>
+    <p id="cloud-email-help" class="muted" hidden data-i18n="cloud.help">Sau khi tạo tài khoản, mở thư xác nhận rồi quay lại đăng nhập UMH.</p>
+    <label id="cloud-consent-row" hidden><input type="checkbox" id="cloud-consent"> <span data-i18n="cloud.consent">Tôi đồng ý xác thực email và đồng bộ nhật ký dưới dạng bản mã qua Supabase.</span></label>
+    <button class="cta" id="cloud-submit" data-i18n="cloud.login">Đăng nhập UMH</button>
+    <a href="#nhat-ky" data-i18n="cloud.guest">Dùng thử với tư cách khách</a>
   </form>
-  <button type="button" class="secondary" id="cloud-logout" hidden>Đăng xuất tài khoản email</button>
+  <button type="button" class="secondary" id="cloud-logout" hidden data-i18n="cloud.logout">Đăng xuất tài khoản email</button>
   <p id="cloud-status" class="status" role="status" aria-live="polite"></p>
 </section>
 <div class="account-layout" id="member-area" hidden>
   <div class="stack account-intro">
     <div class="account-avatar" aria-hidden="true" id="monogram"></div>
     <h3 id="member-title"></h3><p id="member-id"></p>
-    <nav id="member-nav" class="stack" aria-label="Cài đặt tài khoản">
-      <button class="secondary" data-view="profile">Hồ sơ</button>
-      <button class="secondary" data-view="preferences">Ngôn ngữ ngày tháng</button>
-      <button class="secondary" data-view="reminders">Thông báo</button>
-      <button class="secondary" data-view="privacy">Quyền riêng tư</button>
-      <button class="secondary" data-view="security">Đổi mật khẩu</button>
-      <button class="secondary" data-view="recovery-panel">Mã khôi phục</button>
-      <button class="secondary" id="sync-nav" data-view="sync-panel" hidden>Đồng bộ đám mây</button>
+    <nav id="member-nav" class="stack" aria-label="Cài đặt tài khoản" data-i18n-attr="aria-label:account.settings">
+      <button class="secondary" data-view="profile" data-i18n="account.profile">Hồ sơ</button>
+      <button class="secondary" data-view="preferences" data-i18n="account.dateLanguage">Ngôn ngữ ngày tháng</button>
+      <button class="secondary" data-view="reminders" data-i18n="account.reminders">Thông báo</button>
+      <button class="secondary" data-view="privacy" data-i18n="account.privacy">Quyền riêng tư</button>
+      <button class="secondary" data-view="security" data-i18n="account.changePassword">Đổi mật khẩu</button>
+      <button class="secondary" data-view="recovery-panel" data-i18n="account.recovery">Mã khôi phục</button>
+      <button class="secondary" id="sync-nav" data-view="sync-panel" hidden data-i18n="sync.heading">Đồng bộ đám mây</button>
     </nav>
-    <button type="button" class="secondary" id="logout">Đăng xuất</button>
+    <button type="button" class="secondary" id="logout" data-i18n="account.logout">Đăng xuất</button>
   </div>
   <div class="panel stack">
     <form class="stack" id="profile" data-account>
-      <h3>Thông tin tài khoản</h3>
+      <h3 data-i18n="account.info">Thông tin tài khoản</h3>
       <dl class="settings-details">
-        <div><dt id="profile-login-label">Tên đăng nhập</dt><dd id="profile-login"></dd></div>
-        <div><dt>Loại tài khoản</dt><dd id="profile-type"></dd></div>
+        <div><dt id="profile-login-label" data-i18n="account.username">Tên đăng nhập</dt><dd id="profile-login"></dd></div>
+        <div><dt data-i18n="account.type">Loại tài khoản</dt><dd id="profile-type"></dd></div>
       </dl>
-      <label class="field">Tên hiển thị<input id="display-name" required maxlength="60" autocomplete="nickname"></label>
-      <label class="field">Email liên hệ (tùy chọn)<input id="profile-email" type="email" autocomplete="email" maxlength="180"></label>
-      <label class="field">Khoa hoặc ngành học (tùy chọn)<input id="faculty" maxlength="120"></label>
-      <p class="muted">Hồ sơ này được lưu trên thiết bị. Email liên hệ chỉ dùng trong hồ sơ.</p>
-      <button class="cta">Lưu thông tin</button>
+      <label class="field"><span data-i18n="account.displayName">Tên hiển thị</span><input id="display-name" required maxlength="60" autocomplete="nickname"></label>
+      <label class="field"><span data-i18n="account.contactEmail">Email liên hệ (tùy chọn)</span><input id="profile-email" type="email" autocomplete="email" maxlength="180"></label>
+      <label class="field"><span data-i18n="account.faculty">Khoa hoặc ngành học (tùy chọn)</span><input id="faculty" maxlength="120"></label>
+      <p class="muted" data-i18n="account.profileStorage">Hồ sơ này được lưu trên thiết bị. Email liên hệ chỉ dùng trong hồ sơ.</p>
+      <button class="cta" data-i18n="account.saveProfile">Lưu thông tin</button>
     </form>
     <form class="stack" id="preferences" data-account hidden>
-      <h3>Ngôn ngữ ngày tháng</h3>
-      <label class="field">Định dạng ngày và giờ
+      <h3 data-i18n="account.dateLanguage">Ngôn ngữ ngày tháng</h3>
+      <label class="field"><span data-i18n="account.dateFormat">Định dạng ngày và giờ</span>
         <select id="dates-locale">
-          <option value="vi-VN">Tiếng Việt</option>
-          <option value="en-US" lang="en">English (US)</option>
+          <option value="vi-VN" data-i18n="common.vietnamese">Tiếng Việt</option>
+          <option value="en-US" lang="en" data-i18n="common.englishUS">English (US)</option>
         </select>
       </label>
-      <p class="settings-preview"><span class="muted">Xem trước</span><br><strong id="dates-preview"></strong></p>
-      <p class="muted">Áp dụng cho ngày giờ trong nhật ký, lịch sử và bản xem trước UPC trên thiết bị này. Các mục trên website hiển thị bằng tiếng Việt.</p>
-      <button class="cta">Lưu tùy chọn</button>
+      <p class="settings-preview"><span class="muted" data-i18n="common.preview">Xem trước</span><br><strong id="dates-preview"></strong></p>
+      <p class="muted" data-i18n="account.dateEffect">Áp dụng cho ngày giờ trong nhật ký, lịch sử và bản xem trước UPC trên thiết bị này.</p>
+      <button class="cta" data-i18n="account.savePreferences">Lưu tùy chọn</button>
     </form>
     <form class="stack" id="reminders" data-account hidden>
-      <h3>Nhắc nhở hằng ngày</h3>
-      <p>Thông báo xuất hiện trong trang khi bạn đăng nhập và mở UMH vào giờ đã chọn, theo giờ thiết bị.</p>
-      <label class="account-check"><input type="checkbox" id="journal-enabled"> Nhắc viết nhật ký</label>
-      <label class="field">Giờ viết nhật ký<input id="journal-time" type="time" required></label>
-      <label class="account-check"><input type="checkbox" id="care-enabled"> Nhắc nghỉ và thư giãn</label>
-      <label class="field">Giờ nghỉ<input id="care-time" type="time" required></label>
-      <div class="tools"><button class="cta">Lưu thông báo</button><button class="secondary" id="try-reminder" type="button">Xem thử thông báo</button></div>
+      <h3 data-i18n="account.daily">Nhắc nhở hằng ngày</h3>
+      <p data-i18n="account.reminderLimits">Thông báo xuất hiện trong trang khi bạn đăng nhập và mở UMH vào giờ đã chọn, theo giờ thiết bị.</p>
+      <label class="account-check"><input type="checkbox" id="journal-enabled"> <span data-i18n="account.remindJournal">Nhắc viết nhật ký</span></label>
+      <label class="field"><span data-i18n="account.journalTime">Giờ viết nhật ký</span><input id="journal-time" type="time" required></label>
+      <label class="account-check"><input type="checkbox" id="care-enabled"> <span data-i18n="account.remindCare">Nhắc nghỉ và thư giãn</span></label>
+      <label class="field"><span data-i18n="account.careTime">Giờ nghỉ</span><input id="care-time" type="time" required></label>
+      <div class="tools"><button class="cta" data-i18n="account.saveReminders">Lưu thông báo</button><button class="secondary" id="try-reminder" type="button" data-i18n="account.previewReminder">Xem thử thông báo</button></div>
     </form>
     <form class="stack" id="privacy" data-account hidden>
-      <h3>Quyền riêng tư</h3>
-      <label class="account-check"><input id="mask-name" type="checkbox">Ẩn tên trên thanh điều hướng</label>
-      <label class="account-check"><input id="allow-preview" type="checkbox">Cho phép chọn nhật ký cá nhân trong mục mô phỏng UPC</label>
-      <p class="muted">Khi tắt, mục mô phỏng chỉ dùng dữ liệu mẫu. UMH không gửi bài viết đến UPC.</p>
-      <label class="field">Tự đăng xuất sau khi không hoạt động<select id="idle-minutes"><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="0">Chỉ khi đóng hoặc tải lại trang</option></select></label>
-      <p class="muted">Hãy lưu bài trước khi rời máy. Khi phiên kết thúc, UMH xóa nội dung chưa lưu khỏi biểu mẫu.</p>
-      <button class="cta">Lưu quyền riêng tư</button><a href="#quyen-rieng-tu">Cách UMH lưu dữ liệu</a>
+      <h3 data-i18n="account.privacy">Quyền riêng tư</h3>
+      <label class="account-check"><input id="mask-name" type="checkbox"><span data-i18n="account.hideName">Ẩn tên trên thanh điều hướng</span></label>
+      <label class="account-check"><input id="allow-preview" type="checkbox"><span data-i18n="account.allowUpc">Cho phép chọn nhật ký cá nhân trong mục mô phỏng UPC</span></label>
+      <p class="muted" data-i18n="account.upcPrivacy">Khi tắt, mục mô phỏng chỉ dùng dữ liệu mẫu. UMH không gửi bài viết đến UPC.</p>
+      <label class="field"><span data-i18n="account.idle">Tự đăng xuất sau khi không hoạt động</span><select id="idle-minutes"><option value="5" data-i18n="account.idle5">5 phút</option><option value="15" data-i18n="account.idle15">15 phút</option><option value="30" data-i18n="account.idle30">30 phút</option><option value="0" data-i18n="account.idleClose">Chỉ khi đóng hoặc tải lại trang</option></select></label>
+      <p class="muted" data-i18n="account.saveBeforeLeaving">Hãy lưu bài trước khi rời máy. Khi phiên kết thúc, UMH xóa nội dung chưa lưu khỏi biểu mẫu.</p>
+      <button class="cta" data-i18n="account.savePrivacy">Lưu quyền riêng tư</button><a href="#quyen-rieng-tu" data-i18n="account.dataGuide">Cách UMH lưu dữ liệu</a>
     </form>
     <form class="stack" id="security" data-account hidden>
-      <h3>Đổi mật khẩu</h3>
-      <label class="field">Mật khẩu hiện tại<input type="password" id="old-pass" autocomplete="current-password" required></label>
-      <label class="field">Mật khẩu mới<input type="password" id="next-pass" required minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự"></label>
-      <label class="field">Nhập lại mật khẩu mới<input type="password" id="confirm-pass" required autocomplete="new-password"></label>
-      <button class="cta">Đổi mật khẩu</button>
+      <h3 data-i18n="account.changePassword">Đổi mật khẩu</h3>
+      <label class="field"><span data-i18n="account.currentPassword">Mật khẩu hiện tại</span><input type="password" id="old-pass" autocomplete="current-password" required></label>
+      <label class="field"><span data-i18n="account.newPassword">Mật khẩu mới</span><input type="password" id="next-pass" required minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" data-i18n-attr="placeholder:account.minEight"></label>
+      <label class="field"><span data-i18n="account.repeatNew">Nhập lại mật khẩu mới</span><input type="password" id="confirm-pass" required autocomplete="new-password"></label>
+      <button class="cta" data-i18n="account.changePassword">Đổi mật khẩu</button>
     </form>
     <section id="recovery-panel" class="stack" data-account hidden>
-      <h3>Mã khôi phục</h3>
+      <h3 data-i18n="account.recovery">Mã khôi phục</h3>
       <p id="recovery-state" class="muted"></p>
-      <p class="muted">Ai có mã và bản dữ liệu đã mã hóa đều có thể giải mã nhật ký. Hãy cất mã riêng. Mỗi tài khoản chỉ có một mã đang hoạt động.</p>
+      <p class="muted" data-i18n="account.recoveryWarning">Ai có mã và bản dữ liệu đã mã hóa đều có thể giải mã nhật ký. Hãy cất mã riêng. Mỗi tài khoản chỉ có một mã đang hoạt động.</p>
       <form id="recovery-create" class="stack">
-        <label class="field">Mật khẩu hiện tại<input type="password" id="recovery-password" autocomplete="current-password" required></label>
-        <button class="cta">Tạo mã khôi phục mới</button>
+        <label class="field"><span data-i18n="account.currentPassword">Mật khẩu hiện tại</span><input type="password" id="recovery-password" autocomplete="current-password" required></label>
+        <button class="cta" data-i18n="account.newRecovery">Tạo mã khôi phục mới</button>
       </form>
       <div id="recovery-confirm-box" class="stack" hidden>
         <code id="recovery-code" style="overflow-wrap:anywhere;font-size:1.05rem"></code>
         <form id="recovery-confirm-form" class="stack">
-          <label class="account-check"><input id="recovery-saved" type="checkbox" required>Tôi đã cất mã. Kích hoạt mã này sẽ thay mã cũ.</label>
-          <div class="tools"><button class="cta">Kích hoạt mã</button><button type="button" id="recovery-cancel" class="secondary">Hủy</button></div>
+          <label class="account-check"><input id="recovery-saved" type="checkbox" required><span data-i18n="account.savedRecovery">Tôi đã cất mã. Kích hoạt mã này sẽ thay mã cũ.</span></label>
+          <div class="tools"><button class="cta" data-i18n="account.activateRecovery">Kích hoạt mã</button><button type="button" id="recovery-cancel" class="secondary" data-i18n="common.cancel">Hủy</button></div>
         </form>
       </div>
     </section>
     <section id="sync-panel" class="stack" data-account hidden>
-      <h3>Đồng bộ đám mây</h3>
-      <p>Đăng nhập cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.</p>
+      <h3 data-i18n="sync.heading">Đồng bộ đám mây</h3>
+      <p data-i18n="sync.help">Đăng nhập cùng tài khoản UMH trên thiết bị khác để mở nhật ký đã đồng bộ.</p>
       <form id="sync-connect" class="stack">
-        <label class="field">Mật khẩu tài khoản UMH<input type="password" id="sync-password" required minlength="10" autocomplete="current-password"></label>
-        <label class="field" id="sync-legacy-label" hidden>Mật khẩu kho S3 cũ (chỉ nhập khi chuyển kho cũ)<input type="password" id="sync-legacy-password" autocomplete="off"></label>
-        <label class="account-check"><input type="checkbox" id="sync-consent" required>Tôi đồng ý bật đồng bộ bản mã nhật ký cho tài khoản này.</label>
-        <button type="submit" class="cta" id="sync-connect-button">Mở hoặc bật lại đồng bộ</button>
+        <label class="field"><span data-i18n="sync.password">Mật khẩu tài khoản UMH</span><input type="password" id="sync-password" required minlength="10" autocomplete="current-password"></label>
+        <label class="field" id="sync-legacy-label" hidden><span data-i18n="sync.legacyPassword">Mật khẩu kho S3 cũ (chỉ nhập khi chuyển kho cũ)</span><input type="password" id="sync-legacy-password" autocomplete="off"></label>
+        <label class="account-check"><input type="checkbox" id="sync-consent" required><span data-i18n="sync.consent">Tôi đồng ý bật đồng bộ bản mã nhật ký cho tài khoản này.</span></label>
+        <button type="submit" class="cta" id="sync-connect-button" data-i18n="sync.enable">Mở hoặc bật lại đồng bộ</button>
       </form>
       <div class="tools">
-        <button type="button" class="secondary" id="sync-now" disabled>Đồng bộ ngay</button>
-        <button type="button" class="secondary" id="sync-off" disabled>Tắt đồng bộ</button>
-        <button type="button" class="secondary" id="sync-erase">Xóa dữ liệu đám mây</button>
+        <button type="button" class="secondary" id="sync-now" disabled data-i18n="sync.now">Đồng bộ ngay</button>
+        <button type="button" class="secondary" id="sync-off" disabled data-i18n="sync.stop">Tắt đồng bộ</button>
+        <button type="button" class="secondary" id="sync-erase" data-i18n="sync.erase">Xóa dữ liệu đám mây</button>
       </div>
-      <p id="sync-status" role="status" aria-live="polite">Đồng bộ đang tắt trên thiết bị này.</p>
+      <p id="sync-status" role="status" aria-live="polite" data-i18n="sync.off">Đồng bộ đang tắt trên thiết bị này.</p>
       <details id="import-legacy">
-        <summary>Chép nhật ký từ tài khoản trên máy</summary>
+        <summary data-i18n="account.import">Chép nhật ký từ tài khoản trên máy</summary>
         <form id="import-legacy-form" class="stack">
-          <p class="muted">Nhập thông tin tài khoản cũ trên trình duyệt này. Bản cũ vẫn được giữ.</p>
-          <label class="field">Tên đăng nhập cũ<input id="import-username" autocomplete="off" required></label>
-          <label class="field">Mật khẩu cũ<input id="import-password" type="password" autocomplete="off" required></label>
-          <button class="secondary">Chép nhật ký cũ</button>
+          <p class="muted" data-i18n="account.importHelp">Nhập thông tin tài khoản cũ trên trình duyệt này. Bản cũ vẫn được giữ.</p>
+          <label class="field"><span data-i18n="account.oldUsername">Tên đăng nhập cũ</span><input id="import-username" autocomplete="off" required></label>
+          <label class="field"><span data-i18n="account.oldPassword">Mật khẩu cũ</span><input id="import-password" type="password" autocomplete="off" required></label>
+          <button class="secondary" data-i18n="account.copyOld">Chép nhật ký cũ</button>
         </form>
       </details>
     </section>
@@ -1369,7 +1753,7 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <h2>Lịch sử &amp; biểu đồ</h2><p class="status" id="feedback" role="status"></p>
 <div id="history-sync" class="tools" hidden>
   <span id="history-sync-status" class="muted" role="status"></span>
-  <button id="history-sync-now" class="secondary" type="button" disabled>Đồng bộ ngay</button>
+  <button id="history-sync-now" class="secondary" type="button" disabled data-i18n="sync.now">Đồng bộ ngay</button>
 </div>
 <div class="row"><a class="secondary" href="#nhat-ky">Ghi nhật ký</a><a class="cta" href="#lich-su" aria-current="page">Lịch sử &amp; biểu đồ</a></div>
 <div class="diary-grid">
@@ -1587,8 +1971,14 @@ main > section :is(.panel,.trainer,.account-intro,.about-purpose,.about-team,.ab
 <a href="#tai-khoan">Quản lý tài khoản</a>
 <h3>Xóa dữ liệu</h3><p>Vào <a href="#lich-su">Lịch sử và biểu đồ</a>, chọn ngày, bấm Xóa ở bài muốn xóa rồi xác nhận. Để xóa bản mã trên Supabase, vào <a href="#tai-khoan">Tài khoản</a> và chọn Xóa dữ liệu đám mây. Thao tác này giữ bản trên từng thiết bị.</p><button class="secondary" id="reset" type="button">Xóa các lần thử của phiên bản cũ</button><p id="reset-status" class="status" role="status"></p></div></section>
 </main>
-<footer><div class="wrap"><span>© Nhóm 5 · ULIS Mental Hub</span><nav aria-label="Hỗ trợ"><a href="#huong-dan">Hướng dẫn</a><a href="#quyen-rieng-tu">Quyền riêng tư</a><a href="#dieu-khoan">Điều khoản sử dụng</a><a href="#lien-he">Liên hệ UPC</a></nav></div></footer>
+<footer><div class="wrap"><span data-i18n="footer.credit">© Nhóm 5 · ULIS Mental Hub</span><nav aria-label="Hỗ trợ" data-i18n-attr="aria-label:nav.support"><a href="#huong-dan" data-i18n="nav.guide">Hướng dẫn</a><a href="#quyen-rieng-tu" data-i18n="account.privacy">Quyền riêng tư</a><a href="#dieu-khoan" data-i18n="nav.terms">Điều khoản sử dụng</a><a href="#lien-he" data-i18n="nav.contact">Liên hệ UPC</a></nav></div></footer>
 <script>
+const i18n=window.UMHI18n;
+const t=i18n.t;
+i18n.apply();
+for(const button of document.querySelectorAll('[data-language]')){
+  button.addEventListener('click',()=>i18n.setLanguage(button.dataset.language));
+}
 'use strict';
 const moods=['Rất buồn','Hơi buồn','Bình thường','Khá vui','Rất vui'];
 const bookMoodMouths=['M7 16q5-5 10 0','M8 15q4-3 8 0','M8 14h8','M8 13q4 5 8 0','M7 12h10q-1 5-5 5t-5-5z'];
@@ -1814,7 +2204,7 @@ function formatDates(locale){
   upcDateLabel=new Intl.DateTimeFormat(language,{day:'2-digit',month:'2-digit',year:'numeric'});
   calendarLabels=dateLocales[language];
 }
-formatDates('vi-VN');
+formatDates(i18n.locale());
 const prefix='umh-personal-v1:';
 let selected=localDay();
 let editing=null;
@@ -1845,7 +2235,7 @@ function records(){
 function initDraft(day,item=null,forceWrite=false){
   clearBookTextures();
   form.reset();
-  byId('book-feedback').textContent='';
+  i18n.write(byId('book-feedback'),'');
   readingEntry=null;
   writingMore=forceWrite;
   activePage=note;
@@ -1859,10 +2249,10 @@ function initDraft(day,item=null,forceWrite=false){
   showWrittenDate();
   byId('save-entry').textContent=item?'Lưu thay đổi':'Lưu nhật ký';
   byId('cancel-edit').hidden=!item;
-  byId('form-warning').textContent='';
+  i18n.write(byId('form-warning'),'');
 }
 function startWriting(day,item=null){
-  if((editing||hasBookDraft()||form.elements.mood.value)&&!confirm('Bỏ phần đang viết để mở bài khác?'))return;
+  if((editing||hasBookDraft()||form.elements.mood.value)&&!confirm(t('diary.discardForAnother')))return;
   cancelBookTurn();
   initDraft(day,item,true);
   location.hash=bookHash(day);
@@ -1889,7 +2279,7 @@ function action(text,handler){
 function selectDay(day){
   if(!day||day>localDay()||day<'0001-01-01'||localDay(toDate(day))!==day)return;
   selected=day;
-  byId('feedback').textContent='';
+  i18n.write(byId('feedback'),'');
   renderHistory();
 }
 function moveMonth(step){
@@ -1964,18 +2354,18 @@ function showWeek(days){
   byId('plot').innerHTML='<svg viewBox="0 0 590 240" role="group" font-size="19" fill="#27493d" aria-label="'+(descriptions.join(', ')||'Tuần này chưa có bài viết')+'">'+chart+'</svg>';
 }
 async function removeEntry(item){
-  if(!confirm('Xóa bài viết này khỏi nhật ký? Thao tác này không thể hoàn tác.'))return;
+  if(!confirm(t('diary.deleteConfirm')))return;
   try{
     if(entryRaw(item.id)!==item.raw){
-      byId('feedback').textContent='Bài đã thay đổi ở tab khác. Hãy kiểm tra lại.';
+      i18n.write(byId('feedback'),'diary.changedTab');
     }else{
       if(member)await writeEntry(item.id,null);
       else localStorage.removeItem(item.id);
       if(editing?.id===item.id)initDraft(selected);
-      byId('feedback').textContent='Đã xóa bài viết.';
+      i18n.write(byId('feedback'),'diary.deleted');
     }
     renderHistory();
-  }catch{byId('feedback').textContent='Trình duyệt chưa cho phép xóa bài.';}
+  }catch{i18n.write(byId('feedback'),'diary.deleteFailed');}
 }
 function renderHistory(){
   window.UMHJournalExport?.refresh();
@@ -1990,7 +2380,7 @@ function renderHistory(){
   const list=byId('entries');
   list.replaceChildren();
   const items=days.get(selected)||[];
-  if(!items.length)list.append(element('p',storageError?'Trình duyệt đang chặn truy cập bộ nhớ.':'Bạn chưa viết gì cho ngày này.'));
+  if(!items.length)list.append(element('p',storageError?t('diary.storageBlocked'):t('diary.emptyDay')));
   for(const item of items){
     const article=element('article','');
     const line=element('div','');
@@ -2021,7 +2411,7 @@ function renderHistory(){
     if(Array.isArray(legacy))for(const item of legacy){
       if(item&&Number.isFinite(item.time)&&moods[item.mood-1])old.append(element('p',dateFormat.format(item.time)+' · '+moods[item.mood-1]+' — '+item.note));
     }
-  }catch{old.append(element('p','Không đọc được dữ liệu cũ.'));}
+  }catch{old.append(element('p',t('diary.legacyReadFailed')));}
 }
 
 const careSources={
@@ -2263,7 +2653,8 @@ function resetUpc(){
   chosenNotes.clear();
   chosenDates.clear();
   upcDays.clear();
-  for(const id of ['upc-days','upc-payload','upc-date','upc-receipt','upc-alert','upc-origin'])byId(id).replaceChildren();
+  for(const id of ['upc-days','upc-payload','upc-date','upc-receipt','upc-origin'])byId(id).replaceChildren();
+  i18n.write(byId('upc-alert'),'');
   byId('upc-consent').checked=false;
   byId('upc-send').disabled=true;
   byId('upc-review').hidden=byId('upc-complete').hidden=true;
@@ -2326,7 +2717,7 @@ function populateUpc(sampleMode){
   if(restricted)hint.textContent='Chỉ dùng dữ liệu mẫu theo cài đặt quyền riêng tư của bạn.';
   byId('upc-date-nav').hidden=!upcDays.size;
   if(!upcDays.size){
-    hint.textContent=storageError?'Trình duyệt đang chặn bộ nhớ. Bạn có thể thử với dữ liệu mẫu.':'Bạn chưa có bài viết cá nhân. Hãy ghi nhật ký hoặc chọn Dùng dữ liệu mẫu để thử.';
+    hint.textContent=storageError?t('upc.blockedStorage'):t('upc.noPersonalEntries');
     const link=element('a','Ghi nhật ký');
     link.href='#nhat-ky';
     byId('upc-days').append(link);
@@ -2358,7 +2749,7 @@ function verifyUpcSelection(){
     const changed=items.some(item=>chosenNotes.has(item.id)&&current.get(item.id)!==item.raw);
     if(changed||(chosenDates.has(day)&&latest.find(item=>item.day===day)?.raw!==items[0].raw)){
       populateUpc(false);
-      byId('upc-alert').textContent='Nhật ký đã thay đổi. Hãy kiểm tra và chọn lại nội dung.';
+      i18n.write(byId('upc-alert'),'upc.selectionChanged');
       return false;
     }
   }
@@ -2446,7 +2837,7 @@ window.addEventListener('pagehide',()=>upcMode(false));
 window.addEventListener('storage',event=>{
   if(location.hash==='#upc'&&!useSamples&&!byId('upc-simulation').hidden&&byId('upc-complete').hidden&&(!event.key||event.key.startsWith(prefix))){
     populateUpc(false);
-    byId('upc-alert').textContent='Nhật ký vừa thay đổi ở tab khác. Hãy chọn lại nội dung.';
+    i18n.write(byId('upc-alert'),'upc.selectionChangedTab');
   }
 });
 const menuSwitch=byId('menu-switch');
@@ -2461,7 +2852,7 @@ document.addEventListener('keydown',event=>{
   }
 });
 document.addEventListener('click',event=>{
-  if(!menuSwitch.contains(event.target))setMenu(false);
+  if(!menuSwitch.contains(event.target)&&!event.target.closest('.language-switch'))setMenu(false);
 });
 function route(focus=false){
   setMenu(false);
@@ -2506,7 +2897,7 @@ function route(focus=false){
   }
   if(current==='lich-su'){
     renderHistory();
-    document.querySelector('#feedback').textContent=feedback;
+    i18n.write(byId('feedback'),feedback);
     feedback='';
   }
   const video=document.querySelector('.tour video');
@@ -3129,10 +3520,10 @@ function changeBookDay(day,{updateHash=true,animate=true,dragProgress=null,relea
     if(!updateHash&&isBookRoute())setBookHash(old,true);
     if(dragProgress===null)cancelBookTurn();
     else finishSheet(dragProgress,0,undefined,undefined,release);
-    byId('book-feedback').textContent='Hãy lưu phần đang viết trước khi chuyển ngày.';
+    i18n.write(byId('book-feedback'),'diary.saveBeforeTurning');
     return;
   }
-  if(old!==day)byId('book-feedback').textContent='';
+  if(old!==day)i18n.write(byId('book-feedback'),'');
   if(dragProgress===null)cancelBookTurn();
   if(updateHash&&isBookRoute())setBookHash(day);
   if(!animate||!old||old===day||!canAnimatePaper()){
@@ -3276,7 +3667,7 @@ byId('bk-edit').onclick=()=>{if(readingEntry)startWriting(writeDay.value,reading
 byId('bk-delete').onclick=async()=>{
   if(!readingEntry)return;
   await removeEntry(readingEntry);
-  byId('book-feedback').textContent=byId('feedback').textContent;
+  i18n.write(byId('book-feedback'),byId('feedback').dataset.i18n);
   showWrittenDate();
 };
 byId('bk-write-more').onclick=()=>{
@@ -3302,28 +3693,28 @@ form.addEventListener('submit',async event=>{
   const warning=byId('form-warning');
   try{
     if(editing && entryRaw(editing.id)!==editing.raw){
-      warning.textContent='Bài gốc đã thay đổi hoặc bị xóa. Hãy sao chép phần bạn vừa viết trước khi mở lại lịch sử.';
+      i18n.write(warning,'diary.changedBeforeSave');
       return;
     }
     const id=editing?.id??prefix+Date.now()+'-'+Math.random().toString(36).slice(2);
     if(member)await writeEntry(id,item);
     else localStorage.setItem(id,JSON.stringify(item));
   }catch{
-    warning.textContent='Chưa lưu được. Hãy kiểm tra dung lượng và quyền lưu trữ của trình duyệt, hoặc sao chép bài trước khi đóng trang.';
+    i18n.write(warning,'diary.saveFailed');
     return;
   }
-  const message=editing?'Đã cập nhật bài viết.':'Đã lưu nhật ký.';
+  const message=editing?'diary.updated':'diary.saved';
   selected=day;
   if(isBookRoute())setBookHash(day,true);
   initDraft(day);
-  byId('book-feedback').textContent=message;
+  i18n.write(byId('book-feedback'),message);
 });
 byId('reset').onclick=()=>{
-  if(!confirm('Xóa các lần thử cũ? Nhật ký cá nhân vẫn được giữ lại.'))return;
+  if(!confirm(t('diary.resetConfirm')))return;
   try{
     localStorage.removeItem(key);
-    byId('reset-status').textContent='Đã xóa các lần thử cũ.';
-  }catch{byId('reset-status').textContent='Trình duyệt đang chặn thao tác xóa.';}
+    i18n.write(byId('reset-status'),'diary.samplesCleared');
+  }catch{i18n.write(byId('reset-status'),'diary.storageDeleteBlocked');}
 };
 window.addEventListener('storage',()=>{
   clearBookTextures();
@@ -3338,9 +3729,9 @@ let reminderTimer=null;
 let lastReminder='';
 const accountButton=document.querySelector('header .account');
 const authForm=byId('auth-form');
-function accountMessage(message,isError=false){
+function accountMessage(message,isError=false,params){
   const status=byId('account-status');
-  status.textContent=message;
+  i18n.write(status,message,params);
   status.classList.toggle('error',isError);
   if(message&&location.hash==='#tai-khoan'&&status.getBoundingClientRect().top<0)status.scrollIntoView({block:'nearest'});
 }
@@ -3447,10 +3838,10 @@ async function upgradeVault(previous,password,isCurrent){
 }
 async function saveMember(changes,newKeys={},isCurrent=()=>true){
   const previous=member;
-  if(!previous)throw Error('Phiên đã kết thúc.');
+  if(!previous)throw i18n.error('account.sessionEnded');
   const updated={...previous,...newKeys,data:{...previous.data,...changes}};
   updated.raw=await seal(updated,updated.data);
-  if(!isCurrent()||member!==previous||localStorage.getItem(previous.id)!==previous.raw)throw Error('Dữ liệu vừa thay đổi. Hãy mở lại tài khoản trước khi lưu.');
+  if(!isCurrent()||member!==previous||localStorage.getItem(previous.id)!==previous.raw)throw i18n.error('account.dataChanged');
   localStorage.setItem(updated.id,updated.raw);
   member=updated;
 }
@@ -3469,7 +3860,7 @@ function setAuthMode(register){
   byId('password').autocomplete=register?'new-password':'current-password';
   byId('sign-in').setAttribute('aria-pressed',String(!register));
   byId('sign-up').setAttribute('aria-pressed',String(register));
-  byId('auth-submit').textContent=register?'Tạo tài khoản':'Đăng nhập';
+  i18n.write(byId('auth-submit'),register?'account.create':'account.login');
   accountMessage('');
 }
 byId('sign-in').onclick=()=>setAuthMode(false);
@@ -3487,16 +3878,20 @@ document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>swit
 function updateIdentity(){
   const data=member?.data;
   const unified=!!member?.unified;
-  byId('account-heading').textContent=data?'Cài đặt tài khoản':'Tài khoản cá nhân';
-  accountButton.textContent=data?(data.mask?'Tài khoản':data.name):'Đăng nhập';
-  accountButton.setAttribute('aria-label',data?(data.mask?'Cài đặt tài khoản':'Cài đặt tài khoản của '+data.name):accountButton.textContent);
+  i18n.write(byId('account-heading'),data?'account.settings':'account.heading');
+  if(!data||data.mask)i18n.write(accountButton,data?'account.short':'account.login');
+  else{
+    i18n.write(accountButton,'');
+    accountButton.textContent=data.name;
+  }
+  accountButton.setAttribute('aria-label',data?t(data.mask?'account.settings':'account.settingsFor',{name:data.name}):t('account.login'));
   byId('member-title').textContent=data?.name||'';
   byId('monogram').textContent=data?Array.from(data.name)[0].toUpperCase():'';
-  byId('member-id').textContent=data?(unified?'Tài khoản email UMH':'Tài khoản trên máy'):'';
-  byId('profile-login-label').textContent=unified?'Email đăng nhập':'Tên đăng nhập';
+  i18n.write(byId('member-id'),data?(unified?'account.emailType':'account.localType'):'');
+  i18n.write(byId('profile-login-label'),unified?'account.loginEmail':'account.username');
   byId('profile-login').textContent=(unified?member.loginEmail:data?.user)||'';
-  byId('profile-type').textContent=byId('member-id').textContent;
-  byId('journal-mode').textContent=data?'Nhật ký tài khoản được mã hóa và lưu trên thiết bị này.':'Chế độ khách. Người dùng chung trình duyệt có thể đọc bài này.';
+  i18n.write(byId('profile-type'),data?(unified?'account.emailType':'account.localType'):'');
+  i18n.write(byId('journal-mode'),data?'account.encryptedMode':'account.guestMode');
   byId('reset').hidden=!!data;
   for(const view of ['security','recovery-panel']){
     document.querySelector('[data-view="'+view+'"]').hidden=!!member?.unified;
@@ -3510,7 +3905,8 @@ function resetPrivateViews(){
   feedback='';
   initDraft(selected);
   upcMode(false);
-  for(const id of ['entries','plot','calendar','old-samples','day-label','feedback','reset-status','reminder-text'])byId(id).replaceChildren();
+  for(const id of ['entries','plot','calendar','old-samples','day-label'])byId(id).replaceChildren();
+  for(const id of ['feedback','reset-status','reminder-text'])i18n.write(byId(id),'');
   byId('read-day').value='';
   byId('reminder-bar').hidden=true;
   byId('member-area').hidden=!member;
@@ -3553,15 +3949,15 @@ function endSession(message,navigate=true){
   byId('import-legacy-form').reset();
   byId('import-legacy').open=false;
   clearRecovery();
-  formatDates('vi-VN');
+  formatDates(i18n.locale());
   resetPrivateViews();
   setAuthMode(false);
   if(navigate)location.hash='tai-khoan';
   accountMessage(message);
 }
 byId('logout').onclick=()=>{
-  if((hasBookDraft()||editing||form.elements.mood.value)&&!confirm('Đăng xuất và bỏ nội dung nhật ký chưa lưu?'))return;
-  endSession('Bạn đã đăng xuất.');
+  if((hasBookDraft()||editing||form.elements.mood.value)&&!confirm(t('account.logoutConfirm')))return;
+  endSession('account.loggedOut');
 };
 function accountSubmit(id,handler){
   byId(id).addEventListener('submit',async event=>{
@@ -3570,57 +3966,57 @@ function accountSubmit(id,handler){
     accountBusy=true;
     const submit=event.target.querySelector('button:not([type=button])');
     submit.disabled=true;
-    accountMessage('Đang xử lý…');
+    accountMessage('common.working');
     try{await handler();}
-    catch(error){accountMessage(error.name==='Error'?error.message:'Không thể lưu hoặc mở dữ liệu. Kiểm tra quyền lưu trữ của trình duyệt.',true);}
+    catch(error){accountMessage(error?.i18nKey||'account.storageFailed',true);}
     finally{accountBusy=false;submit.disabled=false;}
   });
 }
 accountSubmit('auth-form',async()=>{
-  if(!window.crypto?.subtle)throw Error('Trình duyệt cần hỗ trợ Web Crypto. Hãy mở tệp bằng Edge hoặc Chrome.');
+  if(!window.crypto?.subtle)throw i18n.error('account.cryptoUnavailable');
   const user=byId('username').value.trim().toLowerCase();
   const password=byId('password').value;
   const id='umh-account-v1:'+user;
   const raw=localStorage.getItem(id);
   const creating=registering;
-  if((note.value||otherPage.value||editing||form.elements.mood.value)&&!confirm('Chuyển tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))throw Error('Đã hủy chuyển tài khoản.');
+  if((note.value||otherPage.value||editing||form.elements.mood.value)&&!confirm(t('account.switchGuest')))throw i18n.error('account.switchCancelled');
   let session,migrationFailed=false,migrated=false;
   if(creating){
     const name=byId('new-name').value.trim();
-    if(!name)throw Error('Hãy nhập tên hiển thị.');
-    if(raw!==null)throw Error('Tên đăng nhập đã có trên thiết bị này.');
-    if(password!==byId('repeat-password').value)throw Error('Hai mật khẩu chưa trùng nhau.');
+    if(!name)throw i18n.error('account.nameRequired');
+    if(raw!==null)throw i18n.error('account.usernameTaken');
+    if(password!==byId('repeat-password').value)throw i18n.error('account.passwordMismatch');
     const data={user,name,email:'',faculty:'',entries:{},mask:false,allowPreview:false,idle:15,
       journal:{enabled:false,time:'20:00'},care:{enabled:false,time:'15:00'}};
     session=await newVault(id,data,password);
-    if(localStorage.getItem(id)!==null)throw Error('Tên đăng nhập vừa được sử dụng.');
+    if(localStorage.getItem(id)!==null)throw i18n.error('account.usernameRace');
     if(location.hash!=='#tai-khoan'||!registering)return;
     localStorage.setItem(id,session.raw);
   }else{
-    if(!raw)throw Error('Tên đăng nhập hoặc mật khẩu chưa đúng trên thiết bị này.');
+    if(!raw)throw i18n.error('account.badCredentials');
     try{session=await unlock(id,raw,password);}
-    catch{throw Error('Tên đăng nhập hoặc mật khẩu chưa đúng trên thiết bị này.');}
+    catch{throw i18n.error('account.badCredentials');}
     if(location.hash!=='#tai-khoan'||registering)return;
-    if(localStorage.getItem(id)!==raw)throw Error('Tài khoản vừa thay đổi. Hãy đăng nhập lại.');
+    if(localStorage.getItem(id)!==raw)throw i18n.error('account.accountChanged');
     if(!session.envelope){
       const isCurrent=()=>location.hash==='#tai-khoan'&&!registering;
       try{session=await upgradeVault(session,password,isCurrent);migrated=true;}
       catch{migrationFailed=true;}
       if(!isCurrent())return;
-      if(localStorage.getItem(id)!==session.raw)throw Error('Tài khoản vừa thay đổi. Hãy đăng nhập lại.');
+      if(localStorage.getItem(id)!==session.raw)throw i18n.error('account.accountChanged');
     }
   }
   beginSession(session);
-  if(migrationFailed)accountMessage('Đã mở tài khoản cũ. UMH sẽ thử nâng cấp khi bạn đăng nhập lại. Hãy kiểm tra dung lượng lưu trữ.');
-  else if(creating||migrated)accountMessage((creating?'Đã tạo tài khoản.':'Đã nâng cấp tài khoản và giữ toàn bộ nhật ký.')+' Bạn có thể tạo mã trong mục Mã khôi phục.');
-  else accountMessage('Đăng nhập thành công.');
+  if(migrationFailed)accountMessage('account.upgradeFailed');
+  else if(creating||migrated)accountMessage(creating?'account.createdRecovery':'account.upgradedRecovery');
+  else accountMessage('account.loggedIn');
 });
 accountSubmit('profile',async()=>{
   const name=byId('display-name').value.trim();
-  if(!name)throw Error('Hãy nhập tên hiển thị.');
+  if(!name)throw i18n.error('account.nameRequired');
   await saveMember({name,email:byId('profile-email').value.trim(),faculty:byId('faculty').value.trim()});
   updateIdentity();
-  accountMessage('Đã lưu hồ sơ.');
+  accountMessage('account.profileSaved');
 });
 function showDatePreview(){
   const locale=byId('dates-locale').value;
@@ -3632,42 +4028,42 @@ function showDatePreview(){
 byId('dates-locale').onchange=showDatePreview;
 accountSubmit('preferences',async()=>{
   const datesLocale=byId('dates-locale').value;
-  if(!Object.hasOwn(dateLocales,datesLocale))throw Error('Hãy chọn định dạng ngày và giờ.');
+  if(!Object.hasOwn(dateLocales,datesLocale))throw i18n.error('account.chooseDateFormat');
   await saveMember({datesLocale});
   formatDates(datesLocale);
   showWrittenDate();
   renderHistory();
-  accountMessage('Đã lưu định dạng ngày và giờ.');
+  accountMessage('account.dateSaved');
 });
 accountSubmit('privacy',async()=>{
   await saveMember({mask:byId('mask-name').checked,allowPreview:byId('allow-preview').checked,idle:Number(byId('idle-minutes').value)});
   updateIdentity();
   upcMode(false);
-  accountMessage('Đã lưu cài đặt quyền riêng tư.');
+  accountMessage('account.privacySaved');
 });
 accountSubmit('security',async()=>{
   const original=member;
   const next=byId('next-pass').value;
-  if(next!==byId('confirm-pass').value)throw Error('Hai mật khẩu mới chưa trùng nhau.');
+  if(next!==byId('confirm-pass').value)throw i18n.error('account.newMismatch');
   const old=byId('old-pass').value;
   if(original.envelope){
     let dek;
     try{dek=await openDek(original.id,original.envelope,old,'password');}
-    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    catch{throw i18n.error('account.oldPasswordWrong');}
     try{
       const password=await passwordWrap(original.id,next,dek);
-      if(member!==original)throw Error('Phiên đã thay đổi. Hãy thử lại.');
+      if(member!==original)throw i18n.error('account.sessionChanged');
       await saveMember({},{envelope:{...original.envelope,password}});
     }finally{dek.fill(0);}
   }else{
     try{await unlock(original.id,original.raw,old);}
-    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    catch{throw i18n.error('account.oldPasswordWrong');}
     const salt=vaultRandom(16),secret=await deriveKey(next,salt);
-    if(member!==original)throw Error('Phiên đã thay đổi. Hãy thử lại.');
+    if(member!==original)throw i18n.error('account.sessionChanged');
     await saveMember({},{salt,secret});
   }
   byId('security').reset();
-  accountMessage('Đã đổi mật khẩu và mã hóa lại dữ liệu.');
+  accountMessage('account.passwordChanged');
 });
 let pendingRecovery=null;
 function clearRecovery(){
@@ -3678,12 +4074,12 @@ function clearRecovery(){
 }
 function recoveryStatus(){
   byId('recovery-state').textContent=member?.envelope?.recovery
-    ?'Tài khoản này đã có mã khôi phục.'
-    :'Tài khoản này chưa có mã khôi phục. Hãy tạo mã và cất ở nơi riêng tư.';
+    ?t('account.recoveryActive')
+    :t('account.recoveryMissing');
 }
 accountSubmit('recovery-create',async()=>{
   const previous=member;
-  if(!previous?.envelope)throw Error('Hãy mở lại tài khoản để hoàn tất nâng cấp.');
+  if(!previous?.envelope)throw i18n.error('account.reopenForUpgrade');
   const password=byId('recovery-password').value;
   byId('recovery-create').reset();
   clearRecovery();
@@ -3691,7 +4087,7 @@ accountSubmit('recovery-create',async()=>{
   let rawDek;
   try{
     try{rawDek=await openDek(previous.id,previous.envelope,password,'password');}
-    catch{throw Error('Mật khẩu hiện tại chưa đúng.');}
+    catch{throw i18n.error('account.oldPasswordWrong');}
     const salt=vaultRandom(16);
     const key=await getRecoveryKey(code,salt);
     const wrap={salt:bytes64(salt),...await encryptPart(key,vaultAad(previous.id,'recovery'),rawDek)};
@@ -3700,26 +4096,26 @@ accountSubmit('recovery-create',async()=>{
     pendingRecovery={previous,wrap};
     byId('recovery-code').textContent=Array.from(code,byte=>byte.toString(16).padStart(2,'0')).join('').match(/.{4}/g).join('-').toUpperCase();
     byId('recovery-confirm-box').hidden=false;
-    accountMessage('Hãy cất mã rồi xác nhận để kích hoạt.');
+    accountMessage('account.saveCodeFirst');
   }finally{code.fill(0);rawDek?.fill(0);}
 });
 accountSubmit('recovery-confirm-form',async()=>{
   const draft=pendingRecovery;
-  if(!draft||member!==draft.previous)throw Error('Phiên đã thay đổi. Hãy tạo mã lại.');
-  if(!byId('recovery-saved').checked)throw Error('Hãy xác nhận bạn đã cất mã.');
+  if(!draft||member!==draft.previous)throw i18n.error('account.regenerateCode');
+  if(!byId('recovery-saved').checked)throw i18n.error('account.confirmCodeSaved');
   await saveMember({},{envelope:{...member.envelope,recovery:draft.wrap}},()=>pendingRecovery===draft&&location.hash==='#tai-khoan');
   clearRecovery();
   recoveryStatus();
-  accountMessage('Đã kích hoạt mã khôi phục.');
+  accountMessage('account.recoveryActivated');
 });
-byId('recovery-cancel').onclick=()=>{clearRecovery();accountMessage('Đã hủy tạo mã.');};
+byId('recovery-cancel').onclick=()=>{clearRecovery();accountMessage('account.recoveryCancelled');};
 accountSubmit('recover-account',async()=>{
-  if(member)throw Error('Hãy đăng xuất tài khoản trên máy trước khi khôi phục.');
-  if((hasBookDraft()||form.elements.mood.value)&&!confirm('Khôi phục tài khoản sẽ bỏ phần nhật ký khách chưa lưu. Tiếp tục?'))return;
+  if(member)throw i18n.error('account.logoutToRecover');
+  if((hasBookDraft()||form.elements.mood.value)&&!confirm(t('account.recoverGuestConfirm')))return;
   const user=byId('recover-user').value.trim().toLowerCase();
   const id='umh-account-v1:'+user;
   const password=byId('recover-next').value;
-  if(password.length<10||password!==byId('recover-repeat').value)throw Error('Nhập hai mật khẩu mới giống nhau, tối thiểu 10 ký tự.');
+  if(password.length<10||password!==byId('recover-repeat').value)throw i18n.error('account.recoverMismatch');
   const raw=localStorage.getItem(id);
   let code,dek;
   try{
@@ -3736,14 +4132,15 @@ accountSubmit('recover-account',async()=>{
     byId('recover-box').open=false;
     setAuthMode(false);
     byId('username').value=user;
-    accountMessage('Đã đặt mật khẩu mới. Hãy đăng nhập lại.');
+    accountMessage('account.passwordReset');
   }catch{
-    throw Error('Không thể khôi phục tài khoản trên máy. Hãy kiểm tra tên, mã đã lưu và quyền lưu trữ của trình duyệt.');
+    throw i18n.error('account.cannotRecover');
   }finally{code?.fill(0);dek?.fill(0);byId('recover-code').value='';}
 });
 
 function notify(journal,care,preview=false){
-  byId('reminder-text').textContent=(preview?'Xem thử · ':'')+(journal&&care?'Đến giờ nghỉ và viết nhật ký.':journal?'Đến giờ ghi lại cảm xúc.':'Đến giờ nghỉ thư giãn.');
+  const reminder=journal&&care?'Both':journal?'Journal':'Care';
+  i18n.write(byId('reminder-text'),'reminder.'+(preview?'preview'+reminder:reminder.toLowerCase()));
   byId('journal-link').hidden=!journal;
   byId('care-link').hidden=!care;
   byId('reminder-bar').hidden=false;
@@ -3752,7 +4149,7 @@ function checkSession(){
   if(!member)return;
   const d=member.data;
   if(d.idle&&Date.now()-lastActivity>=d.idle*60000){
-    endSession('Phiên đã tự khóa do không hoạt động. Hãy đăng nhập lại.');
+    endSession('account.idleLocked');
     return;
   }
   const now=new Date();
@@ -3769,7 +4166,7 @@ accountSubmit('reminders',async()=>{
   for(const kind of ['journal','care'])settings[kind]={enabled:byId(kind+'-enabled').checked,time:byId(kind+'-time').value};
   await saveMember(settings);
   byId('reminder-bar').hidden=true;
-  accountMessage('Đã lưu giờ nhắc trên thiết bị này.');
+  accountMessage('account.remindersSaved');
   checkSession();
 });
 byId('try-reminder').onclick=()=>{
@@ -3784,7 +4181,7 @@ for(const type of ['pointerdown','keydown','input','wheel']){
 document.addEventListener('visibilitychange',checkSession);
 window.addEventListener('storage',event=>{
   if(member&&(event.key===null||event.key===member.id)&&localStorage.getItem(member.id)!==member.raw){
-    endSession('Dữ liệu đã thay đổi trong tab khác. Vui lòng đăng nhập lại.');
+    endSession('account.changedOtherTab');
   }
 });
 window.addEventListener('pagehide',()=>{if(member)endSession('',false);});
@@ -3797,11 +4194,11 @@ async function unifiedLocator(email){
 }
 function canOpenUnified(){
   const hasDraft=hasBookDraft()||editing||form.elements.mood.value;
-  return !hasDraft||confirm('Đổi tài khoản sẽ bỏ phần nhật ký chưa lưu. Tiếp tục?');
+  return !hasDraft||confirm(t('account.switchDraftConfirm'));
 }
 accountSubmit('import-legacy-form',async()=>{
   const previous=member;
-  if(!previous?.unified)throw Error('Hãy đăng nhập bằng tài khoản UMH trước.');
+  if(!previous?.unified)throw i18n.error('account.umhRequired');
   const user=byId('import-username').value.trim().toLowerCase();
   const id='umh-account-v1:'+user;
   const raw=localStorage.getItem(id);
@@ -3809,7 +4206,7 @@ accountSubmit('import-legacy-form',async()=>{
   byId('import-password').value='';
   let old;
   try{old=await unlock(id,raw,password);}
-  catch{throw Error('Không mở được tài khoản cũ trên trình duyệt này. Kiểm tra tên và mật khẩu.');}
+  catch{throw i18n.error('account.legacyLoginFailed');}
   if(member!==previous||location.hash!=='#tai-khoan')return;
   const entries=new Map(Object.entries(previous.data.entries));
   const matches=(a,b)=>a&&['day','time','note','mood','breakAt'].every(key=>a[key]===b[key]);
@@ -3828,7 +4225,7 @@ accountSubmit('import-legacy-form',async()=>{
   if(count)await saveMember({entries:Object.fromEntries(entries)},{},()=>location.hash==='#tai-khoan');
   window.dispatchEvent(new Event('umh-local-entry'));
   byId('import-legacy-form').reset();
-  accountMessage(count?'Đã chép '+count+' bài. Bản cũ vẫn còn trên máy.':'Các bài trong tài khoản cũ đã có trong tài khoản UMH.');
+  accountMessage(count?'account.oldCopied':'account.oldAlreadyCopied',false,{n:count});
 });
 
 window.UMHLocalVault=Object.freeze({
@@ -3860,7 +4257,7 @@ window.UMHLocalVault=Object.freeze({
     const session=await unlock(id,raw,password);
     if(!isCurrent()||member!==previous||localStorage.getItem(id)!==raw)return;
     beginSession({...session,unified:true,loginEmail:email});
-    accountMessage('Đã mở bản lưu trên máy. Đăng nhập lại khi có mạng để đồng bộ.');
+    accountMessage('account.offlineOpened');
   },
   async persist(expected,changes,isCurrent){
     if(member!==expected||!isCurrent())return false;
@@ -3893,14 +4290,22 @@ window.UMHLocalVault=Object.freeze({
 
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);route(true);});
 route();
+window.addEventListener('umh-language-change',()=>{
+  updateIdentity();
+  recoveryStatus();
+  if(!member)formatDates(i18n.locale());
+  clearBookTextures();
+  if(isBookRoute()&&!byId('nhat-ky').hidden)showWrittenDate();
+  if(location.hash==='#lich-su')renderHistory();
+});
 </script>
 <script src="supabase-config.js" defer></script>
-<script src="cloud-auth.js" defer></script>
+<script src="cloud-auth.js?v=c1" defer></script>
 <script src="cloud-merge.js" defer></script>
-<script src="cloud-sync.js?v=20261213" defer></script>
+<script src="cloud-sync.js?v=c1" defer></script>
 <script src="vendor/docx-9.5.1.umd.js" defer></script>
-<script src="journal-export.js" defer></script>
-<script src="upc-compose.js" defer></script>
+<script src="journal-export.js?v=c1" defer></script>
+<script src="upc-compose.js?v=c1" defer></script>
 </body></html>
 
 

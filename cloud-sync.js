@@ -1,22 +1,22 @@
 (() => {
   'use strict';
+  const i18n = window.UMHI18n;
   const byId = id => document.getElementById(id);
   const local = window.UMHLocalVault;
   const merge = window.UMHCloudMerge;
   const panel = byId('sync-panel');
   const pullInterval = 20000;
-  const pendingMessage = 'Đã lưu trên máy. Đang chờ đồng bộ…';
+  const pendingMessage = 'sync.pending';
   let active = null, timer, busy = false, retryDelay = 3000;
   let revision = 0;
-  function feedback(message) {
+  function feedback(key, params) {
     for (const id of ['sync-status','write-sync-status','history-sync-status']) {
-      const node = byId(id);
-      if (node.textContent !== message) node.textContent = message;
+      i18n.write(byId(id), key, params);
     }
   }
   function localAccount() {
     const account = local.current();
-    if (!account?.envelope) throw new Error('Hãy mở tài khoản trên máy đã nâng cấp lên v2.');
+    if (!account?.envelope) throw i18n.error('sync.upgradeRequired');
     return account;
   }
   function refresh() {
@@ -40,7 +40,7 @@
     byId('sync-connect').reset();
     byId('sync-legacy-label').hidden = true;
     byId('sync-legacy-password').required = false;
-    feedback('Đồng bộ đang tắt trên thiết bị này.');
+    feedback('sync.off');
     refresh();
   }
   function current(context) {
@@ -48,12 +48,12 @@
   }
   async function emailSession() {
     const session = await window.UMHEmailSession?.forSync();
-    if (!session) throw new Error('Hãy đăng nhập tài khoản email ở trang Tài khoản.');
+    if (!session) throw i18n.error('sync.emailRequired');
     return session;
   }
   const authorised = async (email, send) => {
     const check = await emailSession();
-    if (check.uid !== email.uid) throw new Error('Tài khoản email đã thay đổi.');
+    if (check.uid !== email.uid) throw i18n.error('sync.emailChanged');
     return send(check.client);
   };
   async function read(email) {
@@ -84,8 +84,7 @@
     if (active) timer = setTimeout(() => busy ? schedule() : void runSync(), delay);
   }
   function reportSynced(conflicts) {
-    feedback('Đã đồng bộ lúc ' + new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' }) +
-      (conflicts ? '. Đã giữ riêng ' + conflicts + ' bản xung đột trong Lịch sử.' : '.'));
+    feedback(conflicts ? 'sync.syncedConflicts' : 'sync.synced', { time: new Date(), n: conflicts });
   }
   async function apply(context, row) {
     const account = localAccount();
@@ -122,7 +121,7 @@
     if (!context || busy) return;
     busy = true;
     refresh();
-    if (!context.lastEntries || local.current().data.entries !== context.lastEntries) feedback('Đang đồng bộ…');
+    if (!context.lastEntries || local.current().data.entries !== context.lastEntries) feedback('sync.busy');
     try {
       if (navigator.onLine === false) throw new Error('offline');
       for (let attempt = 0; attempt < 3 && current(context); attempt++) {
@@ -130,7 +129,7 @@
         if (!current(context)) return;
         if (!row?.blob || row.generation !== context.generation) {
           stop();
-          feedback('Bản đám mây đã bị xóa hoặc thay thế. Nhật ký trên máy vẫn còn. Hãy chủ động kết nối lại nếu muốn.');
+          feedback('sync.replaced');
           return;
         }
         if (row.version === context.lastVersion && local.current()?.data.entries === context.lastEntries) {
@@ -157,11 +156,11 @@
     } catch (error) {
       if (current(context)) {
         if (error instanceof RangeError) {
-          feedback('Bản mã vượt dung lượng kho đồng bộ. Nhật ký vẫn được giữ trên máy.');
+          feedback('sync.tooLarge');
           return;
         }
-        feedback(navigator.onLine === false ? 'Ngoại tuyến. UMH sẽ thử lại khi có mạng.' :
-          'Đồng bộ chưa hoàn tất. Nhật ký vẫn ở trên máy. UMH sẽ thử lại.');
+        feedback(navigator.onLine === false ? 'sync.offlineRetry' :
+          'sync.retry');
         schedule(retryDelay);
         retryDelay = Math.min(retryDelay * 2, 120000);
       }
@@ -171,7 +170,7 @@
     if (busy || active) return;
     busy = true;
     refresh();
-    feedback('Đang mở kho đồng bộ…');
+    feedback('sync.opening');
     const request = revision;
     byId('sync-legacy-label').hidden = true;
     byId('sync-legacy-password').required = false;
@@ -191,7 +190,7 @@
           if (!legacyPassword) {
             byId('sync-legacy-label').hidden = false;
             byId('sync-legacy-password').required = true;
-            feedback('Kho S3 cũ cần mật khẩu kho đã đặt trước đây. Nhập mật khẩu kho cũ và mật khẩu UMH để chuyển đổi một lần.');
+            feedback('sync.oldVault');
             return;
           }
           const original = await local.unlockCloud(email.uid, row.blob, legacyPassword);
@@ -204,11 +203,11 @@
         }
       } else {
         if (automatic && row) {
-          feedback('Kho đám mây đã bị xóa. Bạn có thể bật lại đồng bộ khi muốn tạo kho mới.');
+          feedback('sync.alreadyErased');
           return;
         }
-        if (!automatic && !confirm('Tạo kho đồng bộ từ nhật ký trên máy này?')) {
-          feedback('Đã hủy kết nối kho.');
+        if (!automatic && !confirm(i18n.t('sync.createConfirm'))) {
+          feedback('sync.cancelled');
           return;
         }
         cloud = await local.createCloud(email.uid, password);
@@ -224,8 +223,8 @@
       const { id, secret, envelope } = cloud;
       const context = { cloud: { id, secret, envelope }, email, generation: row.generation, localId: account.id };
       if (previous && previous.generation !== row.generation) {
-        if (automatic || !confirm('Kho đám mây đã thay đổi. Dùng kho này và gộp với nhật ký còn trên máy?')) {
-          feedback('Kho đã thay đổi. Hãy bật lại đồng bộ nếu bạn muốn gộp nhật ký trên máy.');
+        if (automatic || !confirm(i18n.t('sync.mergeConfirm'))) {
+          feedback('sync.changed');
           return;
         }
         if (!await local.persist(local.current(), { cloudSync: emptyBinding(context) }, stillAllowed)) throw new Error('Changed');
@@ -235,14 +234,14 @@
       byId('sync-connect').reset();
       schedule(0);
     } catch {
-      if (revision === request) feedback('Chưa mở được kho đồng bộ. Kiểm tra mật khẩu và kết nối. Bạn vẫn có thể viết nhật ký trên máy.');
+      if (revision === request) feedback('sync.openFailed');
     } finally { busy = false; refresh(); }
   }
   window.UMHSync = Object.freeze({
     async open(password) {
       byId('sync-nav').click();
       if (local.current()?.data.syncPaused) {
-        feedback('Đồng bộ đang tắt trên thiết bị này.');
+        feedback('sync.off');
         return;
       }
       await connect(password, { automatic: true });
@@ -258,13 +257,13 @@
     const account = local.current();
     try {
       if (!await local.verifyPassword(account, password)) {
-        feedback('Mật khẩu tài khoản UMH chưa đúng.');
+        feedback('sync.badPassword');
         return;
       }
       if (account.data.syncPaused && !await local.persist(account, { syncPaused: false }, () => local.current()===account)) return;
       await connect(password, { legacyPassword });
     } catch {
-      feedback('Chưa mở được kho đồng bộ. Hãy thử lại.');
+      feedback('sync.tryOpen');
     }
   });
   const syncNow = () => { clearTimeout(timer); void runSync(); };
@@ -275,14 +274,14 @@
     const account = local.current();
     if (!account) return;
     try { await local.persist(account, { syncPaused: true }, () => local.current() === account); }
-    catch { feedback('Đã tắt đồng bộ trong phiên này. Chưa lưu được lựa chọn cho lần sau.'); }
+    catch { feedback('sync.stopNotSaved'); }
   };
   byId('sync-erase').onclick = async () => {
-    if (busy || !confirm('Xóa bản mã nhật ký trên đám mây? Nhật ký trên các thiết bị vẫn được giữ.')) return;
+    if (busy || !confirm(i18n.t('sync.eraseConfirm'))) return;
     stop();
     busy = true;
     refresh();
-    feedback('Đang xóa bản đám mây…');
+    feedback('sync.erasing');
     const request = revision;
     try {
       const account = localAccount();
@@ -292,8 +291,8 @@
       if (row?.blob && !await change(email, 'erase', row, null, () => revision === request && local.current()?.id === account.id)) {
         throw new Error();
       }
-      if (revision === request) feedback('Đám mây hiện không giữ bản mã. Nhật ký vẫn ở trên máy.');
-    } catch { if (revision === request) feedback('Chưa xác nhận được việc xóa. Hãy thử lại khi có mạng.'); }
+      if (revision === request) feedback('sync.erased');
+    } catch { if (revision === request) feedback('sync.eraseFailed'); }
     finally { busy = false; refresh(); }
   };
   for (const type of ['umh-local-lock', 'umh-email-session', 'pagehide']) window.addEventListener(type, stop);
@@ -307,7 +306,7 @@
   window.addEventListener('offline', () => {
     if (!active) return;
     clearTimeout(timer);
-    feedback('Ngoại tuyến. Nhật ký vẫn lưu trên máy.');
+    feedback('sync.offline');
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && navigator.onLine !== false) schedule(0);
