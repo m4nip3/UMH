@@ -2344,6 +2344,13 @@ html[data-theme="dark"] #entry-form #bk-topics button{background:var(--mint);bor
 html[data-theme="dark"] #entry-form .bk-bar button{background:var(--paper);color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] #entry-form .bk-bar :is(button:enabled,.bk-date):hover{background:var(--mint)}
 html[data-theme="dark"] #nhat-ky :is(.bk-date,.row a){color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] :is(#nhat-ky .bk-head,#lich-su) > .row{padding-bottom:5px}
+html[data-theme="dark"] :is(#nhat-ky .bk-head,#lich-su) > .row a{
+  border-radius:999px;padding-inline:.65em
+}
+html[data-theme="dark"] :is(#nhat-ky .bk-head,#lich-su) > .row a[aria-current="page"]{
+  box-shadow:none;color:var(--action-text)
+}
 @media(max-width:460px){
   html:is([data-font-size="large"],[data-font-size="extra"]) #nhat-ky .bk-bar{
     display:grid;grid-template-columns:44px minmax(0,1fr) 44px
