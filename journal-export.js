@@ -3,13 +3,21 @@
   const DAY = 86400000;
   const WIDTH = 840;
   const HEIGHT = 320;
-  const LEVELS = ['Rất buồn', 'Hơi buồn', 'Bình thường', 'Khá vui', 'Rất vui'];
-  const TITLE = 'Nhật ký tâm trạng, chia sẻ tự nguyện với UPC';
-  const shortDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'UTC' });
-  const fullDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'full', timeZone: 'UTC' });
-  const time = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' });
-  const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
-  const dayLabel = day => shortDate.format(Date.parse(day));
+  const i18n = window.UMHI18n;
+  const formats = new Map();
+  function formatting(language = document.documentElement.lang) {
+    if (!formats.has(language)) {
+      const locale = i18n.locale(language);
+      const shortDate = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeZone: 'UTC' });
+      const fullDate = new Intl.DateTimeFormat(locale, { dateStyle: 'full', timeZone: 'UTC' });
+      const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
+      const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+      const t = (key, params) => i18n.t(key, params, language);
+      formats.set(language, { t, shortDate, fullDate, time, number, dayLabel: day => shortDate.format(Date.parse(day)),
+        moods: moodKeys.map(key => t(key)) });
+    }
+    return formats.get(language);
+  }
   const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
 
   function buildReport(records, { from = '', to = '' } = {}) {
@@ -27,8 +35,9 @@
     const anniversary = new Date(start.stamp);
     anniversary.setUTCFullYear(anniversary.getUTCFullYear() + 1);
     const group = end.stamp > +anniversary ? 'month' : daily.length > 60 ? 'week' : 'day';
-    const method = group === 'day' ? 'Mỗi điểm là mức cảm xúc của bài cuối cùng trong ngày.'
-      : 'Mỗi điểm là trung bình theo ' + (group === 'week' ? 'tuần' : 'tháng') + ' của mức cảm xúc cuối ngày. Chỉ tính ngày có ghi.';
+    const language = document.documentElement.lang;
+    const { dayLabel, t } = formatting(language);
+    const method = t({ day: 'export.methodDay', week: 'export.methodWeek', month: 'export.methodMonth' }[group]);
     const counts = [0, 0, 0, 0, 0];
     const buckets = new Map();
     let total = 0;
@@ -51,7 +60,7 @@
     const lowest = counts.findIndex(Boolean) + 1;
     const highest = counts.findLastIndex(Boolean) + 1;
     return {
-      entries, days, start, end, points, counts, method, group, lowest, highest,
+      entries, days, start, end, points, counts, method, group, lowest, highest, language,
       average: total / days.size,
       lowDay: daily.find(day => day.score === lowest).day,
       highDay: daily.find(day => day.score === highest).day
@@ -59,6 +68,7 @@
   }
 
   function chartSvg(report) {
+    const { shortDate, number, t } = formatting(report.language);
     const range = report.end.stamp - report.start.stamp;
     const x = stamp => range ? 70 + 700 * (stamp - report.start.stamp) / range : 420;
     const y = score => 34 + (5 - score) * 57;
@@ -82,7 +92,7 @@
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="'+WIDTH+'" height="'+HEIGHT+'" viewBox="0 0 '+WIDTH+' '+HEIGHT+
       '" role="img" aria-labelledby="umh-export-title umh-export-desc" font-family="Georgia, Times New Roman, serif" font-size="16" fill="#302b24">'+
-      '<title id="umh-export-title">Biểu đồ tâm trạng</title><desc id="umh-export-desc">'+report.method+' Thang 1 đến 5.</desc>'+
+      '<title id="umh-export-title">'+t('export.chart')+'</title><desc id="umh-export-desc">'+report.method+' '+t('export.scaleShort')+'</desc>'+
       '<rect width="'+WIDTH+'" height="'+HEIGHT+'" fill="#fbf5e7"/>'+marks.join('')+'</svg>';
   }
 
@@ -109,33 +119,40 @@
   }
 
   function reportText(report, { fullName = '', studentCode = '', exportedDay = localDay() } = {}) {
+    const { dayLabel, moods, number, t } = formatting(report.language);
     return {
-      title: TITLE,
+      title: t('export.title'),
       metadata: [
-        fullName.trim() && 'Họ tên ' + fullName.trim(),
-        studentCode.trim() && 'Mã sinh viên ' + studentCode.trim(),
-        'Khoảng ngày ' + dayLabel(report.start.day) + ' – ' + dayLabel(report.end.day),
-        'Ngày xuất ' + dayLabel(exportedDay)
+        fullName.trim() && t('export.fullName', { name: fullName.trim() }),
+        studentCode.trim() && t('export.studentId', { id: studentCode.trim() }),
+        t('export.dateRange', { from: dayLabel(report.start.day), to: dayLabel(report.end.day) }),
+        t('export.date', { date: dayLabel(exportedDay) })
       ].filter(Boolean),
       summary: [
-        report.days.size + ' ngày có ghi, ' + report.entries.length + ' bài. Trung bình các mức cuối ngày là ' + number.format(report.average) + '/5.',
-        'Mức thấp nhất ' + report.lowest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.lowDay) + '.',
-        'Mức cao nhất ' + report.highest + '/5, ghi nhận lần đầu ngày ' + dayLabel(report.highDay) + '.'
+        t('export.summary', { days: t('export.nDays', { n: report.days.size }),
+          entries: t('history.entryCount', { n: report.entries.length }), average: number.format(report.average) }),
+        t('export.lowest', { level: report.lowest, date: dayLabel(report.lowDay) }),
+        t('export.highest', { level: report.highest, date: dayLabel(report.highDay) })
       ],
-      counts: report.counts.map((count, index) => [(index + 1) + ' ' + LEVELS[index], count]),
+      counts: report.counts.map((count, index) => [(index + 1) + ' ' + moods[index], count]),
       points: report.points.map(point => [point.label, number.format(point.score), point.count]),
-      scale: 'Thang cảm xúc gồm ' + LEVELS.map((label, i) => (i + 1) + ' ' + label.toLowerCase()).join(', ') + '.'
+      scale: t('export.scale', { levels: moods.map((label, i) => (i + 1) + ' ' + label.toLowerCase()).join(', ') })
     };
   }
 
-  const entryDate = day => fullDate.format(Date.parse(day));
-  function entryTitle(item) {
-    const topic = typeof item.topic === 'string' && item.topic.trim() ? ', chủ đề ' + item.topic.trim() : '';
-    return time.format(item.time) + ', ' + LEVELS[item.mood - 1] + topic;
+  const entryDate = (day, language) => formatting(language).fullDate.format(Date.parse(day));
+  function entryTitle(item, language) {
+    const { t, time, moods } = formatting(language);
+    const rawTopic = typeof item.topic === 'string' ? item.topic.trim() : '';
+    const topicKey = ['study','friends','family','health','relationships','self'].map(code => 'topic.' + code)
+      .find(key => key === rawTopic || i18n.t(key, {}, 'vi') === rawTopic);
+    const topic = rawTopic ? t('export.topic', { topic: topicKey ? t(topicKey) : rawTopic }) : '';
+    return time.format(item.time) + ', ' + moods[item.mood - 1] + topic;
   }
 
   async function createWord(report, { png, includeChart = true, includeNotes = false, fullName = '', studentCode = '', exportedDay } = {}) {
     if (!report || !window.docx) throw new Error('Word export unavailable');
+    const { t } = formatting(report.language);
     const { Document, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, Footer,
       PageNumber, HeadingLevel, WidthType, Packer } = window.docx;
     const heading = (text, level = HeadingLevel.HEADING_1) => new Paragraph({ text, heading: level });
@@ -150,38 +167,38 @@
     const children = [
       heading(text.title, HeadingLevel.TITLE),
       ...text.metadata.map(line),
-      heading('Tổng quan'),
+      heading(t('export.overview')),
       ...text.summary.map(line),
       table([5000, 4060], [
-        row(['Mức cảm xúc', 'Số ngày'], true),
+        row([t('export.moodLevel'), t('export.dayCount')], true),
         ...text.counts.map(values => row(values))
       ])
     ];
     if (includeChart) {
       const image = png || await chartPng(report);
       children.push(
-        heading('Biểu đồ tâm trạng'),
+        heading(t('export.chart')),
         line(report.method),
         line(text.scale),
         new Paragraph({ children: [new ImageRun({
           type: 'png', data: new Uint8Array(await image.arrayBuffer()),
           transformation: { width: 590, height: Math.round(590 * HEIGHT / WIDTH) },
-          altText: { name: 'Biểu đồ UMH', title: 'Biểu đồ tâm trạng', description: report.method }
+          altText: { name: t('export.imageName'), title: t('export.chart'), description: report.method }
         })] }),
-        table([5050, 1650, 2360], [row(['Ngày hoặc khoảng ngày', 'Mức / 5', 'Số ngày có ghi'], true), ...text.points.map(values => row(values))])
+        table([5050, 1650, 2360], [row([t('export.period'), t('export.score'), t('export.daysWithEntries')], true), ...text.points.map(values => row(values))])
       );
     }
 
     if (includeNotes) {
-      children.push(new Paragraph({ text: 'Nhật ký chi tiết', heading: HeadingLevel.HEADING_1, pageBreakBefore: true }));
+      children.push(new Paragraph({ text: t('export.details'), heading: HeadingLevel.HEADING_1, pageBreakBefore: true }));
       let processed = 0;
       for (const [day, items] of report.days) {
-        children.push(heading(entryDate(day), HeadingLevel.HEADING_2));
+        children.push(heading(entryDate(day, report.language), HeadingLevel.HEADING_2));
         for (const item of items) {
           children.push(new Paragraph({ keepNext: true, children: [
-            new TextRun({ text: entryTitle(item), bold: true })
+            new TextRun({ text: entryTitle(item, report.language), bold: true })
           ] }));
-          for (const paragraph of (item.note || 'Chỉ ghi cảm xúc.').split(/\r?\n/)) children.push(line(paragraph));
+          for (const paragraph of (item.note || t('export.moodOnly')).split(/\r?\n/)) children.push(line(paragraph));
           if (++processed % 40 === 0) await yieldToBrowser();
         }
       }
@@ -191,7 +208,7 @@
     const headingStyle = size => ({ run: { ...run(size), bold: true }, paragraph: { keepNext: true, spacing: { before: 220, after: 110 } } });
     const doc = new Document({
       creator: 'UMH',
-      title: TITLE,
+      title: text.title,
       styles: { default: {
         document: { run: run(24), paragraph: { spacing: { after: 105, line: 264 } } },
         title: headingStyle(36), heading1: headingStyle(30), heading2: headingStyle(26)
@@ -199,8 +216,8 @@
       sections: [{
         properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1417, right: 1417, bottom: 1417, left: 1417 } } },
         footers: { default: new Footer({ children: [
-          new Paragraph({ children: [new TextRun({ ...run(18), text: 'Tài liệu do người dùng tự nguyện chia sẻ, tạo bởi UMH. Đây không phải chẩn đoán.' })] }),
-          new Paragraph({ children: [new TextRun({ ...run(18), children: ['Trang ', PageNumber.CURRENT] })] })
+          new Paragraph({ children: [new TextRun({ ...run(18), text: t('export.footer') })] }),
+          new Paragraph({ children: [new TextRun({ ...run(18), children: [t('export.page') + ' ', PageNumber.CURRENT] })] })
         ] }) },
         children
       }]
@@ -209,7 +226,6 @@
     return Packer.toBlob(doc);
   }
 
-  const i18n = window.UMHI18n;
   const byId = id => document.getElementById(id);
   const word = byId('export-word');
   const png = byId('export-png');
@@ -261,7 +277,7 @@
       const url = URL.createObjectURL(blob);
       try {
         link.href = url;
-        link.download = 'UMH-' + (format === 'docx' ? 'nhat-ky' : 'bieu-do') + '_' + exportedDay + '.' + format;
+        link.download = fileName(format, exportedDay, report.language);
         document.body.append(link);
         link.click();
         i18n.write(status, 'export.downloadReady');
@@ -282,6 +298,12 @@
   window.addEventListener('hashchange', () => { if (!inHistory()) refresh(); });
   window.addEventListener('umh-local-lock', () => { revision++; });
   window.addEventListener('umh-local-open', () => { revision++; });
-  window.UMHJournalExport = Object.freeze({ buildReport, chartSvg, chartPng, createWord, reportText, entryDate, entryTitle, refresh });
+  function fileName(format, day, language) {
+    const key = format === 'docx' ? 'export.wordName' : 'export.chartName';
+    return 'UMH-' + i18n.t(key, {}, language) + '_' + day + '.' + format;
+  }
+
+  window.UMHJournalExport = Object.freeze({ buildReport, chartSvg, chartPng, createWord, reportText,
+    entryDate, entryTitle, fileName, refresh });
   refresh();
 })();

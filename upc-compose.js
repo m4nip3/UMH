@@ -5,6 +5,7 @@
   if (UPC_SEND_MODE !== 'manual') return;
 
   const i18n = window.UMHI18n;
+  const t = i18n.t;
   const byId = id => document.getElementById(id);
   const form = byId('upc-compose');
   const api = window.UMHJournalExport;
@@ -124,7 +125,7 @@
         invalidate();
         refresh();
       });
-      label.append(input, element('span', 'Chọn ngày ' + upcDate(day)));
+      label.append(input, element('span', t('upc.chooseDate', { date: upcDate(day) })));
       group.append(label);
     });
   }
@@ -167,14 +168,15 @@
   }
 
   function renderPreview(report) {
+    const openDates = new Set([...previewBody.querySelectorAll('details[open]')].map(group => group.dataset.day));
     previewBody.replaceChildren();
     preview.hidden = !previewOpen || !report;
     if (preview.hidden) return;
     const text = api.reportText(report, fields());
     if (word.checked) {
       previewBody.append(element('h4', text.title), ...text.metadata.map(value => element('p', value)),
-        element('h4', 'Tổng quan'), ...text.summary.map(value => element('p', value)),
-        previewTable(['Mức cảm xúc', 'Số ngày'], text.counts));
+        element('h4', t('export.overview')), ...text.summary.map(value => element('p', value)),
+        previewTable([t('export.moodLevel'), t('export.dayCount')], text.counts));
     }
     if (wantsChart() || png.checked) {
       const figure = element('figure', '');
@@ -182,16 +184,18 @@
       const svg = element('div', '');
       svg.innerHTML = api.chartSvg(report).replaceAll('umh-export-', 'umh-compose-');
       figure.append(svg, element('figcaption', report.method));
-      previewBody.append(element('h4', 'Biểu đồ tâm trạng'), figure);
+      previewBody.append(element('h4', t('export.chart')), figure);
       if (wantsChart() && word.checked) previewBody.append(element('p', text.scale),
-        previewTable(['Ngày hoặc khoảng ngày', 'Mức / 5', 'Số ngày có ghi'], text.points));
+        previewTable([t('export.period'), t('export.score'), t('export.daysWithEntries')], text.points));
     }
     const canReadNotes = wantsNotes();
-    previewBody.append(element('h4', canReadNotes ? 'Nhật ký chi tiết' : 'Điều chỉnh phạm vi dữ liệu'));
+    previewBody.append(element('h4', t(canReadNotes ? 'export.details' : 'upc.adjustScope')));
     for (const [day, entries] of report.days) {
       const group = element('details', '');
-      group.append(element('summary', api.entryDate(day) + ' (' + entries.length + ' bài)'),
-        skipButton('Bỏ ngày ' + upcDate(day), () => {
+      group.dataset.day = day;
+      group.open = openDates.has(day);
+      group.append(element('summary', api.entryDate(day) + ' (' + t('history.entryCount', { n: entries.length }) + ')'),
+        skipButton(t('upc.skipDay', { date: upcDate(day) }), () => {
           excludedDays.add(day);
           dayFilter.delete(day);
           if (scope.value === 'days') renderCalendar();
@@ -199,13 +203,13 @@
       for (const entry of entries) {
         const article = element('article', '');
         article.append(element('b', api.entryTitle(entry)));
-        if (canReadNotes) article.append(element('p', entry.note || 'Chỉ ghi cảm xúc.'));
-        article.append(skipButton('Bỏ bài này', () => excludedEntries.add(entry.id)));
+        if (canReadNotes) article.append(element('p', entry.note || t('export.moodOnly')));
+        article.append(skipButton(t('upc.skipEntry'), () => excludedEntries.add(entry.id)));
         group.append(article);
       }
       previewBody.append(group);
     }
-    if (word.checked) previewBody.append(element('p', 'Tài liệu do người dùng tự nguyện chia sẻ, tạo bởi UMH. Đây không phải chẩn đoán.'));
+    if (word.checked) previewBody.append(element('p', t('export.footer')));
   }
 
   function sizeEstimate(report) {
@@ -222,9 +226,7 @@
     byId('compose-range').hidden = scope.value !== 'range';
     byId('compose-calendar').hidden = scope.value !== 'days';
     byId('compose-consent-label').hidden = !selected;
-    byId('compose-consent-text').textContent = word.checked
-      ? 'Tôi hiểu file Word KHÔNG được mã hóa và UPC sẽ đọc được nội dung tôi đã chọn.'
-      : 'Tôi hiểu ảnh PNG không được mã hóa và UPC sẽ đọc được biểu đồ tôi đã chọn.';
+    i18n.write(byId('compose-consent-text'), word.checked ? 'upc.unencryptedWord' : 'upc.unencryptedPng');
     consent.disabled = !report || busy;
     byId('compose-preview').disabled = !report || busy;
     byId('compose-download-preview').hidden = !word.checked;
@@ -237,9 +239,10 @@
     const summary = byId('compose-selection');
     if (report) {
       i18n.write(summary, '');
-      summary.textContent = 'Bạn sẽ chia sẻ dữ liệu từ ' + report.days.size + ' ngày, ' + report.entries.length + ' bài, từ ' +
-        upcDate(report.start.day) + ' đến ' + upcDate(report.end.day) + '. Dung lượng ước tính ~' + sizeEstimate(report) + ' KB.'
-        + (wantsNotes() ? ' Bản Word có nội dung chữ nhật ký.' : ' Tệp chỉ chứa biểu đồ hoặc số liệu.');
+      summary.textContent = t('upc.shareSummary', { days: t('export.nDays', { n: report.days.size }),
+        entries: t('history.entryCount', { n: report.entries.length }), from: upcDate(report.start.day),
+        to: upcDate(report.end.day), size: sizeEstimate(report) })
+        + ' ' + t(wantsNotes() ? 'upc.wordHasNotes' : 'upc.filesWithoutNotes');
     } else i18n.write(summary, issue || 'upc.noSelection');
     renderPreview(report);
   }
@@ -286,7 +289,7 @@
   function showFiles() {
     byId('compose-files').replaceChildren(...prepared.map(file => {
       const li = element('li', '');
-      const button = element('button', 'Tải về ' + file.name + ' (' + Math.ceil(file.size / 1024) + ' KB)');
+      const button = element('button', t('upc.downloadFile', { name: file.name, size: Math.ceil(file.size / 1024) }));
       button.type = 'button';
       button.className = 'secondary';
       button.onclick = () => download(file);
@@ -311,11 +314,11 @@
       if (expected !== revision || !active()) return;
       if (options.word) {
         const document = await api.createWord(report, { ...options, png: image });
-        result.push(new File([document], 'UMH-nhat-ky_' + options.exportedDay + '.docx', {
+        result.push(new File([document], api.fileName('docx', options.exportedDay, report.language), {
           type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         }));
       }
-      if (options.png) result.push(new File([image], 'UMH-bieu-do_' + options.exportedDay + '.png', { type: 'image/png' }));
+      if (options.png) result.push(new File([image], api.fileName('png', options.exportedDay, report.language), { type: 'image/png' }));
       if (expected !== revision || !active() || !approvedReport()) return;
       clearFiles();
       prepared = result;
@@ -333,22 +336,22 @@
   function mailDraft() {
     const data = fields();
     const lead = [
-      'Em chào anh/chị UPC,',
-      'Em muốn đăng ký một buổi tham vấn cá nhân.',
-      data.fullName && 'Họ tên: ' + data.fullName,
-      data.studentCode && 'Mã sinh viên: ' + data.studentCode,
-      data.contact && 'Liên hệ: ' + data.contact,
-      data.availability && 'Thời gian thuận tiện: ' + data.availability,
-      data.message && 'Điều muốn trao đổi:'
+      t('upc.mailHello'),
+      t('upc.mailRequest'),
+      data.fullName && t('upc.fullName') + ': ' + data.fullName,
+      data.studentCode && t('upc.studentId') + ': ' + data.studentCode,
+      data.contact && t('upc.mailContact') + ': ' + data.contact,
+      data.availability && t('upc.availability') + ': ' + data.availability,
+      data.message && t('upc.discussion') + ':'
     ].filter(Boolean).join('\n');
-    const prefix = recipient + '?subject=' + encodeURIComponent('Đăng ký tham vấn cá nhân tại UPC') + '&body=';
-    const tail = '\nEm cảm ơn anh/chị.';
+    const prefix = recipient + '?subject=' + encodeURIComponent(t('upc.mailSubject')) + '&body=';
+    const tail = '\n' + t('upc.mailThanks');
     const encode = text => encodeURIComponent(text.toWellFormed?.() ?? text);
     let encoded = prefix + encode(lead + (data.message ? '\n' + data.message : '') + tail);
     if (encoded.length < 1800) return { url: encoded, shortened: false };
     let body = lead;
     const ending = '\n…\n' + tail;
-    if ((prefix + encode(body + ending)).length >= 1800) body = 'Em muốn đăng ký một buổi tham vấn cá nhân.';
+    if ((prefix + encode(body + ending)).length >= 1800) body = t('upc.mailRequest');
     for (const character of Array.from('\n' + data.message)) {
       if ((prefix + encode(body + character + ending)).length >= 1800) break;
       body += character;
@@ -405,7 +408,7 @@
     busy = true;
     share.disabled = true;
     try {
-      await navigator.share({ files: prepared, title: 'Tệp đính kèm UMH', text: 'Tệp bạn đã chọn trong UMH. Hãy kiểm tra người nhận trước khi gửi.' });
+      await navigator.share({ files: prepared, title: t('upc.shareTitle'), text: t('upc.shareMessage') });
       if (expected === revision) reset();
     } catch (error) {
       if (expected === revision && error.name !== 'AbortError') i18n.write(status, 'upc.shareFailed');
@@ -414,6 +417,14 @@
       if (active()) refresh();
     }
   };
+  window.addEventListener('umh-language-change', () => {
+    if (!active()) return;
+    const reviewed = approved || prepared.length;
+    if (reviewed || busy) invalidate();
+    if (scope.value === 'days') renderCalendar();
+    refresh();
+    if (reviewed) i18n.write(status, 'upc.draftChanged');
+  });
   for (const name of ['umh-local-lock', 'umh-local-open', 'pagehide']) window.addEventListener(name, reset);
   window.addEventListener('storage', event => {
     if (active() && wantsFiles() && (!event.key || event.key.startsWith(prefix))) {
